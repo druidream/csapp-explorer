@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Flip bits and compare unsigned and two's-complement interpretations on one interactive plate.">
+  <title>Integer Representation Explorer · CSAPP Lab</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="explorer.css">
+  <script type="module" src="explorer.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="../../" aria-label="CSAPP Lab home"><span aria-hidden="true">&lt;&gt;</span>CSAPP Lab</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../lectures/">Lectures</a>
+      <a href="../../labs/cache/">Experiment Preview</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="title-band">
+      <div>
+        <a class="crumb" href="../../#explorations">← All explorations</a>
+        <p class="label">Exploration 01 · Representation</p>
+        <h1>Integer Representation Explorer</h1>
+        <p class="lede">How can the same bit pattern represent different numbers?</p>
+      </div>
+      <span class="badge">Interactive plate</span>
+    </header>
+    <p class="static-note" id="static-example">The interactive plate needs JavaScript. In a 4-bit example, <code>1001</code> represents 9 as unsigned and −7 in two’s complement: the leftmost bit contributes +8 in one reading and −8 in the other.</p>
+    <div id="explorer" class="integer-atlas" hidden>
+      <section class="plate integer-plate" aria-labelledby="plate-title">
+        <div class="plate-head"><span class="figure-id">Plate 01</span><span class="figure-id" id="plate-width">4-bit register</span></div>
+        <div class="plate-intro">
+          <h2 id="plate-title">One pattern, two readings</h2>
+          <p class="muted">Flip any bit. The two weight rows show what that position contributes when its bit is 1.</p>
+        </div>
+        <fieldset class="width-control">
+          <legend>Bit width</legend>
+          <label><input type="radio" name="width" value="4" checked> 4-bit</label>
+          <label><input type="radio" name="width" value="8"> 8-bit</label>
+          <label><input type="radio" name="width" value="16"> 16-bit</label>
+        </fieldset>
+        <div class="weight-legend">
+          <span><abbr title="Unsigned">U</abbr> Unsigned weight</span>
+          <span><abbr title="Two’s complement">T</abbr> Two’s-complement weight</span>
+          <span class="msb-key">MSB = most significant bit</span>
+        </div>
+        <div id="bits" class="nibbles" aria-label="Bit toggles"></div>
+        <dl class="readings" aria-label="Four representations of the current bits">
+          <div><dt>Binary</dt><dd id="binary"></dd></div>
+          <div><dt>Hexadecimal</dt><dd id="hexadecimal"></dd></div>
+          <div><dt>Unsigned</dt><dd id="unsigned"></dd></div>
+          <div><dt>Two’s complement</dt><dd id="signed"></dd></div>
+        </dl>
+        <div class="action-band">
+          <fieldset class="step-control">
+            <legend>Fixed-width steps</legend>
+            <button type="button" data-step="1" aria-label="Add one">+1</button>
+            <button type="button" data-step="-1" aria-label="Subtract one">−1</button>
+          </fieldset>
+          <fieldset class="boundary-control">
+            <legend>Boundary values</legend>
+            <button type="button" data-preset="tmin" title="Minimum two’s-complement value">TMin</button>
+            <button type="button" data-preset="tmax" title="Maximum two’s-complement value">TMax</button>
+            <button type="button" data-preset="umax" title="Maximum unsigned value">UMax</button>
+            <button type="button" data-preset="zero">Zero</button>
+          </fieldset>
+        </div>
+        <p class="plate-caption">Highest bit on the left. Binary is grouped in blocks of four for reading; spacing does not change the value.</p>
+      </section>
+
+      <aside class="reading-notes" aria-labelledby="reading-title">
+        <p class="label label--accent">Reading notes</p>
+        <h2 id="reading-title">What changed?</h2>
+        <div id="reading-status" role="status" aria-live="polite" aria-atomic="true">
+          <p id="transition" class="transition" hidden></p>
+          <p id="interpretation"></p>
+        </div>
+        <div class="contrast-note">
+          <h3>Wraparound is a model here</h3>
+          <p>The +1 and −1 buttons operate on a fixed-width bit pattern modulo 2<sup>n</sup>. Read the result as unsigned or two’s complement. Crossing the signed boundary in this model does not mean the same operation is defined in C.</p>
+          <p>In standard C, arithmetic whose signed result is outside the result type’s range has undefined behavior. Unsigned arithmetic reduces modulo the range of its unsigned result type; integer promotions can change that type.</p>
+          <a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf">C language reference: WG14 N1570 (§6.2.5, §6.3.1.1, §6.5)</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <span>CSAPP Lab · Independent, unofficial educational project</span>
+    <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html">CMU 15-213 Fall 2015 schedule</a>
+  </footer>
+</div>
+</body>
+</html>

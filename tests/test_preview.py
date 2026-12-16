@@ -82,12 +82,12 @@ class PreviewTests(unittest.TestCase):
                 )
 
     def test_page_links_and_stylesheets_resolve(self):
-        for route in ("/", "/lectures/", "/labs/cache/"):
+        for route in ("/", "/lectures/", "/labs/cache/", "/explorations/integer/"):
             for ref in Document(self.get(route)).references:
                 parsed = urlsplit(ref)
                 if parsed.netloc:
                     self.assertEqual(parsed.scheme, "https")
-                    self.assertEqual(parsed.hostname, "www.cs.cmu.edu")
+                    self.assertIn(parsed.hostname, {"www.cs.cmu.edu", "www.open-std.org"})
                     continue
                 self.assertFalse(ref.startswith("/"), "Use Pages-project-relative assets and links")
                 with self.subTest(route=route, ref=ref):
@@ -103,6 +103,15 @@ class PreviewTests(unittest.TestCase):
         self.assertFalse((Path(__file__).resolve().parents[1] /
                           "site" / "labs" / "lecture-1").exists())
         self.assertNotIn("../labs/lecture-1", Document(self.get("/lectures/")).references)
+
+    def test_integer_exploration_is_discoverable_outside_lecture_navigation(self):
+        self.assertIn("explorations/integer/", Document(self.get("/")).references)
+        self.assertNotIn("../explorations/integer/", Document(self.get("/lectures/")).references)
+        page = self.get("/explorations/integer/")
+        self.assertIn("Integer Representation Explorer", page)
+        self.assertIn("undefined behavior", page)
+        self.assertIn("model.js", self.get("/explorations/integer/explorer.js"))
+        self.assertIn("function interpret", self.get("/explorations/integer/model.js"))
 
     def test_unregistered_lab_returns_404(self):
         with self.assertRaises(HTTPError) as caught:

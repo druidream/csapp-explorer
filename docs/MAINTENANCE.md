@@ -19,8 +19,9 @@ Fetching via the connector is not the same as an authenticated Git CLI session.
 
 ## Add a lab
 
-Create `site/labs/<slug>/`, link it from the home page, and add deterministic test
-cases. Start with one question that a learner can answer by changing an input.
+Create a standalone Exploration under `site/explorations/<slug>/`, link it
+from the home page, and add deterministic test cases. Start with one question
+that a learner can answer by changing an input.
 State which real-world behavior is omitted. Use original text, assets, and
 examples; link to course materials rather than republishing them.
 
@@ -32,8 +33,9 @@ examples; link to course materials rather than republishing them.
   first experiment Intent.
 - Starting at P2, follow the official
   [CMU 15-213 Fall 2015 schedule](https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html)
-  from Lecture 1, in lecture order. A lecture may have no experiment or may
-  reuse an existing one; it need not get its own page.
+  as a course reference. Explorations do not need to map one-to-one to
+  lectures. Keep the existing Lecture Navigation unless a navigation redesign
+  is explicitly scoped. Do not reproduce official lab assignments or answers.
 - During review, the owner chooses whether an experiment is needed and approves
   its scope and acceptance criteria. Wait for that Intent before building.
 - Preserve the earlier Python Cache Simulator and its results as reference

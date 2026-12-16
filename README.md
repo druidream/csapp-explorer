@@ -1,11 +1,13 @@
 # CSAPP Lab
 
-A growing collection of browser-based experiments for computer systems. This is a previewable project baseline. No experiment has been selected for
-implementation yet.
+A growing collection of browser-based explorations for computer systems.
+Build intuition through small models, not official lab replicas or course
+assignment answers.
 
 ## Run or test
 
-Python 3.10+; no dependency install.
+Python 3.10+ for the local preview and test harness; Node.js 20+ for automated
+checks of the browser model. The site needs no dependency install.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
@@ -13,8 +15,11 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 python3 -m unittest discover -s tests -v
 ```
 
-- `site/` is the static web root. `site/lectures/` lists the Fall 2015
-  sequence, and each experiment owns a folder under `site/labs/`.
+- `site/` is the static web root. `site/lectures/` keeps the Fall 2015 sequence.
+- Independent explorations live under `site/explorations/`; the existing Cache
+  Experiment Preview remains under `site/labs/`.
+- [Integer Representation Explorer](site/explorations/integer/) is the first
+  interactive exploration.
 - `tests/` checks the served site. Add model vectors and behavior tests per lab.
 - [Visual foundation](docs/VISUAL_FOUNDATION.md) describes Systems Atlas.
 - [Project handoff](docs/MAINTENANCE.md) explains how to resume from a clean clone.
@@ -23,10 +28,10 @@ python3 -m unittest discover -s tests -v
 ## Deployment
 
 Once the repository is public and GitHub Pages is set to **GitHub Actions**,
-updates to `main` run the preview tests and deploy `site/` only if they pass.
-Use **Actions → Test and deploy GitHub Pages → Run workflow** for the first
-deployment after enabling Pages. The workflow skips private repositories and
-non-main branches and uses standard GitHub-hosted runners.
+pushes to `main` run the tests before deploying `site/`. Bot releases
+explicitly dispatch the same workflow after a verified fast-forward. It skips
+private repositories and non-main branches and uses standard GitHub-hosted
+runners.
 
 ## Acknowledgments
 
