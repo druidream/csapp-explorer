@@ -99,6 +99,22 @@ before updating main. Recheck the deployed commit, test run and live website
 after release. If identity cannot be kept private, stage validated changes
 and report the authorization blocker rather than publishing them anyway.
 
+### Relay v2
+
+Normal production releases use the owner-authenticated `Dot release request v2`
+issue protocol. Dot prepares the exact tested tree and supplies an English
+Conventional Commit via `message.subject` and optional `message.body`. Keep the
+subject to 72 characters, and the body to 720 characters, at most 10 lines of
+88 characters each. Use permitted printable ASCII punctuation; do not include
+metadata trailers, email addresses, secrets, or private information in a
+public release request. The complete JSON payload is limited to 1,500 bytes.
+
+Send the identical message object in Probe and Publish. The relay appends the
+fixed AI co-author trailer and compares the full commit message, tree, parent,
+and bot identity before promotion. A mismatch fails closed. The allowlist
+continues to prohibit changes to workflows: a future protocol upgrade needs a
+separately reviewed owner bootstrap, not a relay self-update.
+
 ## Native example verification
 
 [Stack Frame capture notes](STACK_FRAME_CAPTURE.md) explain how CI records and
