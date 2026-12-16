@@ -1,20 +1,64 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cache Simulator · CSAPP Lab</title>
-<link rel="stylesheet" href="../../style.css">
-<main>
-  <nav><a href="../../">Back to the experiment catalog</a></nav>
-  <p class="label">Reference experiment · Lecture 12</p>
-  <h1>Cache Simulator</h1>
-  <p>Both traversals read all 4,096 elements of the same matrix. How does reading by column instead of by row affect the cache hit rate?</p>
-  <p>This page shows results from the Python experiment. The browser simulator is not available yet.</p>
-  <details>
-    <summary>View the Python reference results</summary>
-    <p>The experiment uses a 64 × 64 matrix stored in row-major order. Each element is 4 bytes. The cache starts empty, holds 2 KiB, and is direct-mapped with 32-byte blocks.</p>
-    <p>Row-by-row traversal: 3,584 hits and 512 misses. Column-by-column traversal: 0 hits and 4,096 misses.</p>
-    <p>These are simulated cache results, not measurements of hardware latency.</p>
-  </details>
-</main>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cache Simulator · CSAPP Lab</title>
+  <link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="../../" aria-label="CSAPP Lab home"><span aria-hidden="true">&lt;&gt;</span>CSAPP Lab</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="../../">Home</a>
+      <a href="../../lectures/">Lectures</a>
+      <a href="../../labs/cache/" aria-current="page">Experiment Preview</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="title-band">
+      <div><a class="crumb" href="../../lectures/?topic=memory">← Lecture navigation</a>
+        <p class="label">Lecture 12 · Memory</p>
+        <h1>Cache Simulator</h1>
+        <p class="lede">Why does reading by column instead of by row change the cache hit rate?</p>
+      </div>
+      <span class="badge">Experiment Preview</span>
+    </header>
+    <div class="lab">
+      <article class="lab-brief">
+        <p class="label">The question</p>
+        <h2>Same matrix, different access pattern.</h2>
+        <p class="muted">Both traversals read 4,096 elements of a row-major matrix. This preview shows results from the earlier Python experiment. The browser simulator is not available yet.</p>
+        <p class="question">Before you compare the results, which traversal do you expect to make better use of each cache block?</p>
+        <details>
+          <summary>View the Python reference results</summary>
+          <p>64 × 64 row-major matrix; 4-byte elements; 2 KiB direct-mapped cache with 32-byte blocks, starting empty.</p>
+          <p>Row-first: 3,584 hits and 512 misses. Column-first: 0 hits and 4,096 misses.</p>
+        </details>
+      </article>
+      <section class="lab-visual" aria-label="Reference observations">
+        <figure class="plate">
+      <div class="plate-head"><span class="figure-id">Figure 12</span><span class="figure-id">Traversal schematic</span></div>
+      <svg class="diagram matrix" viewBox="0 0 500 184" role="img" aria-label="Traversal schematic. Row-first highlights adjacent cells in one row; column-first highlights one cell per row. This is not a simulator."><text x="147" y="34" text-anchor="middle" font-size="15">Row-first</text>
+<text x="370" y="34" text-anchor="middle" font-size="15">Column-first</text>
+<path class="wire" d="M103 57h82m-6-5 6 5-6 5M310 72v82m-5-6 5 6 5-6"/><rect class="hot" x="102" y="71" width="15" height="15" rx="1"/><rect class="hot" x="120" y="71" width="15" height="15" rx="1"/><rect class="hot" x="138" y="71" width="15" height="15" rx="1"/><rect class="hot" x="156" y="71" width="15" height="15" rx="1"/><rect class="hot" x="174" y="71" width="15" height="15" rx="1"/><rect class="outline" x="102" y="89" width="15" height="15" rx="1"/><rect class="outline" x="120" y="89" width="15" height="15" rx="1"/><rect class="outline" x="138" y="89" width="15" height="15" rx="1"/><rect class="outline" x="156" y="89" width="15" height="15" rx="1"/><rect class="outline" x="174" y="89" width="15" height="15" rx="1"/><rect class="outline" x="102" y="107" width="15" height="15" rx="1"/><rect class="outline" x="120" y="107" width="15" height="15" rx="1"/><rect class="outline" x="138" y="107" width="15" height="15" rx="1"/><rect class="outline" x="156" y="107" width="15" height="15" rx="1"/><rect class="outline" x="174" y="107" width="15" height="15" rx="1"/><rect class="outline" x="102" y="125" width="15" height="15" rx="1"/><rect class="outline" x="120" y="125" width="15" height="15" rx="1"/><rect class="outline" x="138" y="125" width="15" height="15" rx="1"/><rect class="outline" x="156" y="125" width="15" height="15" rx="1"/><rect class="outline" x="174" y="125" width="15" height="15" rx="1"/><rect class="outline" x="102" y="143" width="15" height="15" rx="1"/><rect class="outline" x="120" y="143" width="15" height="15" rx="1"/><rect class="outline" x="138" y="143" width="15" height="15" rx="1"/><rect class="outline" x="156" y="143" width="15" height="15" rx="1"/><rect class="outline" x="174" y="143" width="15" height="15" rx="1"/><rect class="hot" x="326" y="71" width="15" height="15" rx="1"/><rect class="outline" x="344" y="71" width="15" height="15" rx="1"/><rect class="outline" x="362" y="71" width="15" height="15" rx="1"/><rect class="outline" x="380" y="71" width="15" height="15" rx="1"/><rect class="outline" x="398" y="71" width="15" height="15" rx="1"/><rect class="hot" x="326" y="89" width="15" height="15" rx="1"/><rect class="outline" x="344" y="89" width="15" height="15" rx="1"/><rect class="outline" x="362" y="89" width="15" height="15" rx="1"/><rect class="outline" x="380" y="89" width="15" height="15" rx="1"/><rect class="outline" x="398" y="89" width="15" height="15" rx="1"/><rect class="hot" x="326" y="107" width="15" height="15" rx="1"/><rect class="outline" x="344" y="107" width="15" height="15" rx="1"/><rect class="outline" x="362" y="107" width="15" height="15" rx="1"/><rect class="outline" x="380" y="107" width="15" height="15" rx="1"/><rect class="outline" x="398" y="107" width="15" height="15" rx="1"/><rect class="hot" x="326" y="125" width="15" height="15" rx="1"/><rect class="outline" x="344" y="125" width="15" height="15" rx="1"/><rect class="outline" x="362" y="125" width="15" height="15" rx="1"/><rect class="outline" x="380" y="125" width="15" height="15" rx="1"/><rect class="outline" x="398" y="125" width="15" height="15" rx="1"/><rect class="hot" x="326" y="143" width="15" height="15" rx="1"/><rect class="outline" x="344" y="143" width="15" height="15" rx="1"/><rect class="outline" x="362" y="143" width="15" height="15" rx="1"/><rect class="outline" x="380" y="143" width="15" height="15" rx="1"/><rect class="outline" x="398" y="143" width="15" height="15" rx="1"/></svg>
+      <figcaption class="plate-caption">The diagram is illustrative. The numbers below come from the full Python reference run.</figcaption>
+    </figure>
+        <div class="metrics">
+          <p class="metric"><strong>87.5%</strong><small>Row-first hit rate</small></p>
+          <p class="metric"><strong>0%</strong><small>Column-first hit rate</small></p>
+        </div>
+        <p class="fine">Modeled hit rates, not hardware latency measurements.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">
+    <span>CSAPP Lab · Independent, unofficial educational project</span>
+    <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html">CMU 15-213 Fall 2015 schedule</a>
+  </footer>
+</div>
+</body>
 </html>

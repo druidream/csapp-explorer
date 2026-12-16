@@ -26,8 +26,10 @@ examples; link to course materials rather than republishing them.
 
 ## Course sequence and experiment approval
 
-- P1 ends after a verified Pages deployment. Pause and wait for the owner's
-  first experiment Intent. Do not implement an experiment as part of P1.
+- P1 established the verified Pages release workflow. P2A establishes
+  [Systems Atlas](VISUAL_FOUNDATION.md) without implementing a new experiment.
+  After Visual Foundation is accepted, P2B waits for the owner's explicit
+  first experiment Intent.
 - Starting at P2, follow the official
   [CMU 15-213 Fall 2015 schedule](https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html)
   from Lecture 1, in lecture order. A lecture may have no experiment or may
