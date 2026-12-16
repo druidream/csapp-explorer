@@ -1,6 +1,6 @@
 # Repository instructions
 
-- GitHub `druidream/csapp-lab` is the canonical remote once verified. Treat local
+- GitHub `druidream/csapp-lab` is the sole source of truth. Treat local
   checkouts as disposable; do not read or modify any other repository.
 - Start with README and docs/MAINTENANCE.md. Check status and sync with
   `git pull --ff-only` when clean. Never discard uncommitted work or force-push.
@@ -9,9 +9,9 @@
 - Run `python3 -m unittest discover -s tests -v` before handing off. Report the
   tests actually run, the commit SHA, remote state, and any verification gaps.
 - Use English commit messages and a truthful Co-authored-by trailer for AI
-  contributions. Use the verified GitHub-provided noreply identity for both
-  Author and Committer; do not fall back to the personal account email. Never
-  claim an unverified model name.
+  contributions. Prefer a verified GitHub App or bot for Author and Committer.
+  Do not impersonate the owner, expose a personal email, or claim an
+  unverified model name.
 - Default to at most one successful GitHub push per calendar day in Asia/Tokyo.
   Batch local commits. Preserve the last verified push date when resuming. Check
   with the maintainer if the date is uncertain, rather than assuming a new day.
@@ -24,3 +24,15 @@
 - After P1, wait for an owner-approved experiment Intent. Starting at P2,
   follow CMU 15-213 Fall 2015 from Lecture 1. Do not create a page by default.
   Keep Cache Simulator as reference material for possible reuse at Lecture 12.
+
+- Site UI is English-only: pages, navigation, experiments, controls, status,
+  error/help text, and accessibility labels. Declare `lang="en"`. Keep numbers,
+  symbols and code samples intact. Do not copy untranslated UI into new labs.
+- Keep the existing Cache Simulator reference page visible in the catalog.
+  Do not expand it until the owner reviews Lecture 12 and approves scope.
+
+- The owner defines Intents, makes product decisions, and accepts outcomes.
+  Dot implements, tests, submits and deploys, preferably via the GitHub
+  Connector. Use a direct update or a PR as appropriate. Do not make downloads,
+  archive extraction, or manual Git pushes a routine requirement for the owner.
+  Preserve tested content, not the SHA of a local staging commit.

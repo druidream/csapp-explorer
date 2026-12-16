@@ -1,19 +1,20 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cache Simulator · CSAPP Lab</title>
 <link rel="stylesheet" href="../../style.css">
 <main>
-  <nav><a href="../../">返回实验目录</a></nav>
-  <p class="label">参考资料 · Lecture 12 待评估 / 浏览器模拟器尚未接入</p>
+  <nav><a href="../../">Back to the experiment catalog</a></nav>
+  <p class="label">Reference experiment · Lecture 12</p>
   <h1>Cache Simulator</h1>
-  <p>同样访问 4,096 个元素，只把内层循环从列索引换成行索引，会发生什么？</p>
+  <p>Both traversals read all 4,096 elements of the same matrix. How does reading by column instead of by row affect the cache hit rate?</p>
+  <p>This page shows results from the Python experiment. The browser simulator is not available yet.</p>
   <details>
-    <summary>查看 Python 参考实验的结果</summary>
-    <p>64×64 行优先矩阵、4 字节元素、2 KiB 直接映射缓存、32 B 缓存块，冷启动。</p>
-    <p>按行遍历：3,584 次命中，512 次未命中。按列遍历：0 次命中，4,096 次未命中。</p>
-    <p>这是模型命中率，不是硬件延迟实测。</p>
+    <summary>View the Python reference results</summary>
+    <p>The experiment uses a 64 × 64 matrix stored in row-major order. Each element is 4 bytes. The cache starts empty, holds 2 KiB, and is direct-mapped with 32-byte blocks.</p>
+    <p>Row-by-row traversal: 3,584 hits and 512 misses. Column-by-column traversal: 0 hits and 4,096 misses.</p>
+    <p>These are simulated cache results, not measurements of hardware latency.</p>
   </details>
 </main>
 </html>
