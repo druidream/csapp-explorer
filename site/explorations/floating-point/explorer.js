@@ -1,0 +1,146 @@
+import { adjacent, decode, display, exactDecimal, gap, hex, midpointDecimal, toggle } from "./model.js";
+
+const el = id => document.getElementById(id);
+const fields = [
+  {name:"Sign", label:"Sign", key:"sign", high:15, low:15},
+  {name:"Exponent", label:"Exponent", key:"exponent", high:14, low:10},
+  {name:"Fraction", label:"Fraction", key:"fraction", high:9, low:0},
+];
+const presets = new Map([
+  [0x3C00,"1"],[0x6400,"1024"],[0x0000,"positive zero"],
+  [0x0001,"the smallest positive subnormal"],[0x0400,"the smallest positive normal"],
+  [0x7C00,"positive infinity"],[0x7E00,"a NaN encoding"],
+]);
+const buttons = [];
+let bits = 0x3C00;
+
+function element(tag, cls, text) {
+  const x = document.createElement(tag);
+  if (cls) x.className = cls;
+  if (text !== undefined) x.textContent = text;
+  return x;
+}
+
+function createFields() {
+  for (const field of fields) {
+    const fieldset = element("fieldset", "field " + field.key);
+    fieldset.append(element("legend", "", field.name + " · " + (field.high - field.low + 1) +
+      (field.high === field.low ? " bit" : " bits")));
+    const row = element("div", "bit-row");
+    for (let index = field.high; index >= field.low; index--) {
+      const cell = element("div", "bit-cell");
+      const position = element("p", "bit-index", String(index));
+      position.setAttribute("aria-hidden", "true");
+      const button = element("button", "bit-toggle");
+      button.type = "button";
+      button.setAttribute("aria-label", field.label + " bit " + index);
+      button.addEventListener("click", () => {
+        bits = toggle(bits, index);
+        render(field.label + " bit " + index + " is now " + ((bits >> index) & 1) + ".");
+      });
+      cell.append(position, button);
+      row.append(cell);
+      buttons.push({index, button});
+    }
+    const reading = element("p", "field-reading");
+    reading.id = field.key + "-reading";
+    fieldset.append(row, reading);
+    el("bits").append(fieldset);
+  }
+}
+
+function meaning(d) {
+  switch (d.kind) {
+    case "Normal":
+      return "The stored exponent is " + d.exponent + ", so the scale is 2 to the power " + d.power +
+        ". The significand is 1 + " + d.fraction + "/1024. Away from the subnormal range, increasing the effective exponent by one doubles the spacing.";
+    case "Subnormal":
+      return "A zero exponent field omits the leading 1 here. The fraction counts steps of 2⁻²⁴ from zero. The last subnormal and the first normal are still one step apart.";
+    case "Zero":
+      return "Two bit patterns encode zero. They occupy the same position on this number line, so stepping skips the duplicate and reaches a signed subnormal.";
+    case "Infinity":
+      return "All exponent bits are 1 and the fraction is zero. Infinity has no finite distance to its finite neighbor. Only the inward step is available.";
+    case "NaN":
+      return "All exponent bits are 1 and the fraction is not zero. NaN does not stand for a real number, so it has no previous or next value.";
+  }
+}
+
+function showLine(d, prev, next) {
+  const left = prev === null ? null : decode(prev);
+  const right = next === null ? null : decode(next);
+  el("prev-value").textContent = left ? display(left) : "None";
+  el("line-value").textContent = display(d);
+  el("next-value").textContent = right ? display(right) : "None";
+  const leftGap = left ? gap(prev, bits) : null;
+  const rightGap = right ? gap(bits, next) : null;
+  el("gap-prev").textContent = leftGap !== null ? exactDecimal(leftGap) : left ? "Not finite" : "Unavailable";
+  el("gap-next").textContent = rightGap !== null ? exactDecimal(rightGap) : right ? "Not finite" : "Unavailable";
+  const ruler = el("ruler");
+  ruler.hidden = leftGap === null || rightGap === null;
+  if (!ruler.hidden) {
+    ruler.style.setProperty("--current", String(100 * leftGap / (leftGap + rightGap)) + "%");
+    ruler.setAttribute("aria-label", "Linear spacing: " + exactDecimal(leftGap) + " to the previous value; " +
+      exactDecimal(rightGap) + " to the next value.");
+  }
+  el("ruler-caption").textContent = d.kind === "NaN"
+    ? "No ordering or spacing is defined for NaN."
+    : ruler.hidden ? "Order shown without a scaled ruler because one side has no finite gap."
+      : leftGap === rightGap ? "Equal gaps on either side at this position."
+        : "The two gaps differ here. The ruler shows their relative distances.";
+  const midpoint = right ? midpointDecimal(bits, next) : null;
+  el("midpoint").textContent = midpoint === null ? "" : "Midpoint to the next value: " + midpoint +
+    ". Round-to-nearest picks the closer endpoint. At an exact tie, ties-to-even selects the endpoint with a zero low bit.";
+  el("midpoint").hidden = midpoint === null;
+}
+
+function render(change = "") {
+  const d = decode(bits);
+  const prev = adjacent(bits, -1);
+  const next = adjacent(bits, 1);
+  el("current-value").textContent = display(d);
+  el("kind").textContent = d.kind;
+  el("hexadecimal").textContent = hex(bits);
+  for (const {index, button} of buttons) {
+    const one = (bits >> index) & 1;
+    button.textContent = String(one);
+    button.setAttribute("aria-pressed", String(Boolean(one)));
+  }
+  el("sign-reading").textContent = "Stored sign: " + d.sign + (d.kind === "NaN" ? " (raw bit)" : d.sign ? " (negative)" : " (positive)");
+  el("exponent-reading").textContent = d.exponent === 31 ? "Stored 31 · special encoding"
+    : d.exponent === 0 ? "Stored 0 · effective power −14" : "Stored " + d.exponent + " · effective power " + d.power;
+  el("fraction-reading").textContent = "Stored " + d.fraction +
+    (d.kind === "Normal" ? " · significand = 1 + " + d.fraction + "/1024"
+      : d.kind === "Subnormal" ? " · significand = " + d.fraction + "/1024"
+        : d.kind === "NaN" ? " · nonzero payload" : " · all fraction bits are zero");
+  el("previous").setAttribute("aria-disabled", String(prev === null));
+  el("next").setAttribute("aria-disabled", String(next === null));
+  showLine(d, prev, next);
+  el("transition").textContent = change;
+  el("transition").hidden = !change;
+  el("explanation").textContent = "Current: " + display(d) + " · " + d.kind + ". " + meaning(d);
+}
+
+for (const [id, direction] of [["previous", -1], ["next", 1]]) {
+  el(id).addEventListener("click", () => {
+    const next = adjacent(bits, direction);
+    if (next === null) return;
+    const old = bits;
+    const before = decode(old);
+    const after = decode(next);
+    bits = next;
+    const crossed = before.kind !== after.kind;
+    const bin = before.kind === "Normal" && after.kind === "Normal" && before.exponent !== after.exponent;
+    render(display(before) + " → " + display(after) + " (" + hex(old) + " → " + hex(next) + ")." +
+      (crossed ? " Class: " + before.kind + " → " + after.kind + "." : bin ? " Crossed an exponent boundary." : ""));
+  });
+}
+for (const button of document.querySelectorAll("[data-pattern]")) {
+  button.addEventListener("click", () => {
+    bits = Number.parseInt(button.dataset.pattern, 16);
+    render("Loaded " + presets.get(bits) + ".");
+  });
+}
+createFields();
+render();
+el("explorer").hidden = false;
+el("fallback").hidden = true;

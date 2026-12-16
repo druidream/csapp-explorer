@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the distance between binary16 floating-point numbers, including zero and subnormal values.">
+  <title>Floating Point Explorer · CSAPP Lab</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../related.css">
+  <link rel="stylesheet" href="explorer.css">
+  <script type="module" src="explorer.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="../../" aria-label="CSAPP Lab home"><span aria-hidden="true">&lt;&gt;</span>CSAPP Lab</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="../../">Home</a><a href="../../lectures/">Lectures</a><a href="../../labs/cache/">Experiment Preview</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="title-band">
+      <div><a class="crumb" href="../../#explorations">← All explorations</a>
+        <p class="label">Exploration 02 · Representation</p>
+        <h1>Floating Point Explorer</h1>
+        <p class="lede">Why can't computers represent every real number exactly?</p>
+      </div>
+      <span class="badge">Binary16 interactive plate</span>
+    </header>
+    <p id="fallback" class="static-note">This plate needs JavaScript for the bit switches. The next binary16 value above 1 is 1.0009765625; the next value above 1024 is 1025. The same format has different gaps at different scales.</p>
+    <div id="explorer" class="float-atlas" hidden>
+      <article class="plate float-plate" aria-labelledby="plate-title">
+        <div class="plate-head"><span class="figure-id">Plate 02</span><span class="figure-id">IEEE 754 · half precision</span></div>
+        <div class="plate-intro">
+          <h2 id="plate-title">Look between the numbers</h2>
+          <p class="muted">Compare the two gaps around one value. Then choose a larger magnitude: do the gaps stay the same?</p>
+        </div>
+        <div class="current" aria-label="Current binary16 value">
+          <p class="label">Exact value</p><p class="exact" id="current-value"></p>
+          <div class="current-meta"><span class="badge" id="kind"></span><span id="hexadecimal"></span></div>
+        </div>
+        <fieldset class="step-control">
+          <legend>Walk the number line</legend>
+          <button id="previous" type="button">← Previous representable value</button>
+          <button id="next" type="button">Next representable value →</button>
+        </fieldset>
+        <section class="number-line" aria-labelledby="line-title">
+          <h3 id="line-title">Adjacent representable values</h3>
+          <ol class="samples" aria-label="Previous, current, and next values">
+            <li><span class="label">Previous</span><strong id="prev-value"></strong></li>
+            <li><span class="label">Current</span><strong id="line-value"></strong></li>
+            <li><span class="label">Next</span><strong id="next-value"></strong></li>
+          </ol>
+          <div class="ruler" id="ruler" role="img" aria-label="Spacing between representable numbers">
+            <span class="tick start" aria-hidden="true"></span><span class="tick selected" aria-hidden="true"></span><span class="tick end" aria-hidden="true"></span>
+          </div>
+          <p id="ruler-caption" class="fine"></p>
+          <dl class="gaps">
+            <div><dt>Gap to previous</dt><dd id="gap-prev"></dd></div>
+            <div><dt>Gap to next</dt><dd id="gap-next"></dd></div>
+          </dl>
+          <p id="midpoint" class="fine"></p>
+        </section>
+        <fieldset class="bit-controls">
+          <legend>Or change the encoding</legend>
+          <div id="bits" class="fields"></div>
+        </fieldset>
+        <p class="plate-caption">An exact decimal is shown for each stored finite value. This plate does not accept decimal input.</p>
+      </article>
+      <aside class="float-notes" aria-labelledby="note-title">
+        <p class="label label--accent">Reading notes</p>
+        <h2 id="note-title">What changed?</h2>
+        <div role="status" id="reading-status" aria-live="polite" aria-atomic="true">
+          <p id="transition" class="transition" hidden></p>
+          <p id="explanation"></p>
+        </div>
+        <fieldset class="preset-controls">
+          <legend>Compare two scales</legend>
+          <button type="button" data-pattern="3c00">1</button>
+          <button type="button" data-pattern="6400">1024</button>
+        </fieldset>
+        <fieldset class="preset-controls">
+          <legend>Inspect a boundary</legend>
+          <button type="button" data-pattern="0000" aria-label="Positive zero">+0</button>
+          <button type="button" data-pattern="0001">Smallest subnormal</button>
+          <button type="button" data-pattern="0400">Smallest normal</button>
+          <button type="button" data-pattern="7c00">+Infinity</button>
+          <button type="button" data-pattern="7e00">NaN</button>
+        </fieldset>
+        <details class="decoding">
+          <summary>How the five classes are encoded</summary>
+          <dl>
+            <dt>Normal</dt><dd>Exponent bits 1–30. The leading significand bit is 1.</dd>
+            <dt>Subnormal</dt><dd>Exponent bits are all zero and fraction bits are not. The leading significand bit is 0.</dd>
+            <dt>Zero</dt><dd>Exponent and fraction are both zero. Two sign encodings share one numeric position.</dd>
+            <dt>Infinity</dt><dd>Exponent bits are all ones; fraction bits are all zero. The sign distinguishes the two infinities.</dd>
+            <dt>NaN</dt><dd>Exponent bits are all ones and the fraction is nonzero. NaN is unordered.</dd>
+          </dl>
+        </details>
+        <a class="fine" href="https://standards.ieee.org/ieee/754/6210/">IEEE 754 floating-point standard</a>
+      </aside>
+    </div>
+    <!-- RELATED-LECTURES:START -->
+    <nav class="related-lectures" aria-label="Related lectures">
+      <h2>Related Lectures</h2>
+      <ul>
+        <li><a href="../../lectures/#lecture-04">L04 · Floating Point</a></li>
+      </ul>
+    </nav>
+    <!-- RELATED-LECTURES:END -->
+  </main>
+  <footer class="footer">
+    <span>CSAPP Lab · Independent, unofficial educational project</span>
+    <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html">CMU 15-213 Fall 2015 schedule</a>
+  </footer>
+</div>
+</body>
+</html>

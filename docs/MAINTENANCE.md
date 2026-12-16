@@ -25,6 +25,15 @@ that a learner can answer by changing an input.
 State which real-world behavior is omitted. Use original text, assets, and
 examples; link to course materials rather than republishing them.
 
+## Related lectures
+
+Edit `docs/explorations.json` and run `python3 tests/course_links.py --write`
+when changing the links. This one catalog supports several lectures per
+exploration and several explorations per lecture; an empty list is valid.
+The generated bidirectional links are ordinary HTML and work without
+JavaScript. CI checks them against the catalog; the published site has no
+database, metadata fetch, or build-time dependency beyond the existing tests.
+
 ## Course sequence and experiment approval
 
 - P1 established the verified Pages release workflow. P2A establishes

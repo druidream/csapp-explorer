@@ -18,8 +18,9 @@ python3 -m unittest discover -s tests -v
 - `site/` is the static web root. `site/lectures/` keeps the Fall 2015 sequence.
 - Independent explorations live under `site/explorations/`; the existing Cache
   Experiment Preview remains under `site/labs/`.
-- [Integer Representation Explorer](site/explorations/integer/) is the first
-  interactive exploration.
+- [Integer Representation](site/explorations/integer/) and
+  [Floating Point](site/explorations/floating-point/) are interactive
+  explorations. The course index cross-links them where relevant.
 - `tests/` checks the served site. Add model vectors and behavior tests per lab.
 - [Visual foundation](docs/VISUAL_FOUNDATION.md) describes Systems Atlas.
 - [Project handoff](docs/MAINTENANCE.md) explains how to resume from a clean clone.

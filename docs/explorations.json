@@ -1,0 +1,15 @@
+{
+  "integer": {
+    "title": "Integer Representation",
+    "lectures": [
+      2,
+      3
+    ]
+  },
+  "floating-point": {
+    "title": "Floating Point",
+    "lectures": [
+      4
+    ]
+  }
+}

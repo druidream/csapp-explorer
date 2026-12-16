@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lectures · CSAPP Lab</title>
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../explorations/related.css">
   <script src="filters.js" defer></script>
 </head>
 <body>
@@ -42,112 +43,127 @@
         <p class="result-count" id="lecture-count" role="status" aria-atomic="true"></p>
       </div>
       <ol class="lectures" aria-label="Lecture sequence">
-      <li class="lecture" data-lecture="1" data-topic="representation">
+      <li class="lecture" id="lecture-01" data-lecture="1" data-topic="representation">
         <span class="number" aria-label="Lecture 1">01</span>
         <div><h2 class="lecture-name">Overview</h2><p class="topic">Representation</p></div>
       </li>
-      <li class="lecture" data-lecture="2" data-topic="representation">
+      <li class="lecture" id="lecture-02" data-lecture="2" data-topic="representation">
         <span class="number" aria-label="Lecture 2">02</span>
         <div><h2 class="lecture-name">Bits, Bytes, and Ints: Part 1</h2><p class="topic">Representation</p></div>
+        <!-- EXPLORATIONS:START -->
+        <div class="exploration-links" role="group" aria-label="Related explorations">
+          <a href="../explorations/integer/">Integer Representation</a>
+        </div>
+        <!-- EXPLORATIONS:END -->
       </li>
-      <li class="lecture" data-lecture="3" data-topic="representation">
+      <li class="lecture" id="lecture-03" data-lecture="3" data-topic="representation">
         <span class="number" aria-label="Lecture 3">03</span>
         <div><h2 class="lecture-name">Bits, Bytes, and Ints: Part 2</h2><p class="topic">Representation</p></div>
+        <!-- EXPLORATIONS:START -->
+        <div class="exploration-links" role="group" aria-label="Related explorations">
+          <a href="../explorations/integer/">Integer Representation</a>
+        </div>
+        <!-- EXPLORATIONS:END -->
       </li>
-      <li class="lecture" data-lecture="4" data-topic="representation">
+      <li class="lecture" id="lecture-04" data-lecture="4" data-topic="representation">
         <span class="number" aria-label="Lecture 4">04</span>
         <div><h2 class="lecture-name">Floating Point</h2><p class="topic">Representation</p></div>
+        <!-- EXPLORATIONS:START -->
+        <div class="exploration-links" role="group" aria-label="Related explorations">
+          <a href="../explorations/floating-point/">Floating Point</a>
+        </div>
+        <!-- EXPLORATIONS:END -->
       </li>
-      <li class="lecture" data-lecture="5" data-topic="machine-code">
+      <li class="lecture" id="lecture-05" data-lecture="5" data-topic="machine-code">
         <span class="number" aria-label="Lecture 5">05</span>
         <div><h2 class="lecture-name">Machine Programming: Basics</h2><p class="topic">Machine Code</p></div>
       </li>
-      <li class="lecture" data-lecture="6" data-topic="machine-code">
+      <li class="lecture" id="lecture-06" data-lecture="6" data-topic="machine-code">
         <span class="number" aria-label="Lecture 6">06</span>
         <div><h2 class="lecture-name">Machine Programming: Control</h2><p class="topic">Machine Code</p></div>
       </li>
-      <li class="lecture" data-lecture="7" data-topic="machine-code">
+      <li class="lecture" id="lecture-07" data-lecture="7" data-topic="machine-code">
         <span class="number" aria-label="Lecture 7">07</span>
         <div><h2 class="lecture-name">Machine Programming: Procedures</h2><p class="topic">Machine Code</p></div>
       </li>
-      <li class="lecture" data-lecture="8" data-topic="machine-code">
+      <li class="lecture" id="lecture-08" data-lecture="8" data-topic="machine-code">
         <span class="number" aria-label="Lecture 8">08</span>
         <div><h2 class="lecture-name">Machine Programming: Data</h2><p class="topic">Machine Code</p></div>
       </li>
-      <li class="lecture" data-lecture="9" data-topic="machine-code">
+      <li class="lecture" id="lecture-09" data-lecture="9" data-topic="machine-code">
         <span class="number" aria-label="Lecture 9">09</span>
         <div><h2 class="lecture-name">Machine Programming: Advanced</h2><p class="topic">Machine Code</p></div>
       </li>
-      <li class="lecture" data-lecture="10" data-topic="machine-code">
+      <li class="lecture" id="lecture-10" data-lecture="10" data-topic="machine-code">
         <span class="number" aria-label="Lecture 10">10</span>
         <div><h2 class="lecture-name">Code Optimization</h2><p class="topic">Machine Code</p></div>
       </li>
-      <li class="lecture" data-lecture="11" data-topic="memory">
+      <li class="lecture" id="lecture-11" data-lecture="11" data-topic="memory">
         <span class="number" aria-label="Lecture 11">11</span>
         <div><h2 class="lecture-name">The Memory Hierarchy</h2><p class="topic">Memory</p></div>
       </li>
-      <li class="lecture" data-lecture="12" data-topic="memory">
+      <li class="lecture" id="lecture-12" data-lecture="12" data-topic="memory">
         <span class="number" aria-label="Lecture 12">12</span>
         <div><h2 class="lecture-name">Cache Memories</h2><p class="topic">Memory</p></div>
         <a href="../labs/cache/">Experiment Preview</a>
       </li>
-      <li class="lecture" data-lecture="13" data-topic="system-software">
+      <li class="lecture" id="lecture-13" data-lecture="13" data-topic="system-software">
         <span class="number" aria-label="Lecture 13">13</span>
         <div><h2 class="lecture-name">Linking</h2><p class="topic">System Software</p></div>
       </li>
-      <li class="lecture" data-lecture="14" data-topic="system-software">
+      <li class="lecture" id="lecture-14" data-lecture="14" data-topic="system-software">
         <span class="number" aria-label="Lecture 14">14</span>
         <div><h2 class="lecture-name">Exceptional Control Flow: Exceptions &amp; Processes</h2><p class="topic">System Software</p></div>
       </li>
-      <li class="lecture" data-lecture="15" data-topic="system-software">
+      <li class="lecture" id="lecture-15" data-lecture="15" data-topic="system-software">
         <span class="number" aria-label="Lecture 15">15</span>
         <div><h2 class="lecture-name">Exceptional Control Flow: Signals</h2><p class="topic">System Software</p></div>
       </li>
-      <li class="lecture" data-lecture="16" data-topic="system-software">
+      <li class="lecture" id="lecture-16" data-lecture="16" data-topic="system-software">
         <span class="number" aria-label="Lecture 16">16</span>
         <div><h2 class="lecture-name">System-Level I/O</h2><p class="topic">System Software</p></div>
       </li>
-      <li class="lecture" data-lecture="17" data-topic="system-software">
+      <li class="lecture" id="lecture-17" data-lecture="17" data-topic="system-software">
         <span class="number" aria-label="Lecture 17">17</span>
         <div><h2 class="lecture-name">Virtual Memory: Concepts</h2><p class="topic">System Software</p></div>
       </li>
-      <li class="lecture" data-lecture="18" data-topic="system-software">
+      <li class="lecture" id="lecture-18" data-lecture="18" data-topic="system-software">
         <span class="number" aria-label="Lecture 18">18</span>
         <div><h2 class="lecture-name">Virtual Memory: Systems</h2><p class="topic">System Software</p></div>
       </li>
-      <li class="lecture" data-lecture="19" data-topic="system-software">
+      <li class="lecture" id="lecture-19" data-lecture="19" data-topic="system-software">
         <span class="number" aria-label="Lecture 19">19</span>
         <div><h2 class="lecture-name">Storage Allocation: Basic</h2><p class="topic">System Software</p></div>
       </li>
-      <li class="lecture" data-lecture="20" data-topic="system-software">
+      <li class="lecture" id="lecture-20" data-lecture="20" data-topic="system-software">
         <span class="number" aria-label="Lecture 20">20</span>
         <div><h2 class="lecture-name">Storage Allocation: Advanced</h2><p class="topic">System Software</p></div>
       </li>
-      <li class="lecture" data-lecture="21" data-topic="networks">
+      <li class="lecture" id="lecture-21" data-lecture="21" data-topic="networks">
         <span class="number" aria-label="Lecture 21">21</span>
         <div><h2 class="lecture-name">Network Programming: Part 1</h2><p class="topic">Networks &amp; Concurrency</p></div>
       </li>
-      <li class="lecture" data-lecture="22" data-topic="networks">
+      <li class="lecture" id="lecture-22" data-lecture="22" data-topic="networks">
         <span class="number" aria-label="Lecture 22">22</span>
         <div><h2 class="lecture-name">Network Programming: Part 2</h2><p class="topic">Networks &amp; Concurrency</p></div>
       </li>
-      <li class="lecture" data-lecture="23" data-topic="networks">
+      <li class="lecture" id="lecture-23" data-lecture="23" data-topic="networks">
         <span class="number" aria-label="Lecture 23">23</span>
         <div><h2 class="lecture-name">Concurrent Programming</h2><p class="topic">Networks &amp; Concurrency</p></div>
       </li>
-      <li class="lecture" data-lecture="24" data-topic="networks">
+      <li class="lecture" id="lecture-24" data-lecture="24" data-topic="networks">
         <span class="number" aria-label="Lecture 24">24</span>
         <div><h2 class="lecture-name">Synchronization: Basic</h2><p class="topic">Networks &amp; Concurrency</p></div>
       </li>
-      <li class="lecture" data-lecture="25" data-topic="networks">
+      <li class="lecture" id="lecture-25" data-lecture="25" data-topic="networks">
         <span class="number" aria-label="Lecture 25">25</span>
         <div><h2 class="lecture-name">Synchronization: Advanced</h2><p class="topic">Networks &amp; Concurrency</p></div>
       </li>
-      <li class="lecture" data-lecture="26" data-topic="networks">
+      <li class="lecture" id="lecture-26" data-lecture="26" data-topic="networks">
         <span class="number" aria-label="Lecture 26">26</span>
         <div><h2 class="lecture-name">Thread-Level Parallelism</h2><p class="topic">Networks &amp; Concurrency</p></div>
       </li>
-      <li class="lecture" data-lecture="27" data-topic="networks">
+      <li class="lecture" id="lecture-27" data-lecture="27" data-topic="networks">
         <span class="number" aria-label="Lecture 27">27</span>
         <div><h2 class="lecture-name">The Future of Computing</h2><p class="topic">Networks &amp; Concurrency</p></div>
       </li>

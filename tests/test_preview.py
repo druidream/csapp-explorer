@@ -82,12 +82,12 @@ class PreviewTests(unittest.TestCase):
                 )
 
     def test_page_links_and_stylesheets_resolve(self):
-        for route in ("/", "/lectures/", "/labs/cache/", "/explorations/integer/"):
+        for route in ("/", "/lectures/", "/labs/cache/", "/explorations/integer/", "/explorations/floating-point/"):
             for ref in Document(self.get(route)).references:
                 parsed = urlsplit(ref)
                 if parsed.netloc:
                     self.assertEqual(parsed.scheme, "https")
-                    self.assertIn(parsed.hostname, {"www.cs.cmu.edu", "www.open-std.org"})
+                    self.assertIn(parsed.hostname, {"www.cs.cmu.edu", "www.open-std.org", "standards.ieee.org"})
                     continue
                 self.assertFalse(ref.startswith("/"), "Use Pages-project-relative assets and links")
                 with self.subTest(route=route, ref=ref):
@@ -104,12 +104,19 @@ class PreviewTests(unittest.TestCase):
                           "site" / "labs" / "lecture-1").exists())
         self.assertNotIn("../labs/lecture-1", Document(self.get("/lectures/")).references)
 
-    def test_integer_exploration_is_discoverable_outside_lecture_navigation(self):
+    def test_explorations_are_discoverable_from_home_and_related_lectures(self):
         self.assertIn("explorations/integer/", Document(self.get("/")).references)
-        self.assertNotIn("../explorations/integer/", Document(self.get("/lectures/")).references)
+        self.assertIn("explorations/floating-point/", Document(self.get("/")).references)
+        lectures = Document(self.get("/lectures/")).references
+        self.assertEqual(lectures.count("../explorations/integer/"), 2)
+        self.assertEqual(lectures.count("../explorations/floating-point/"), 1)
+        self.assertIn("../../lectures/#lecture-04", Document(self.get("/explorations/floating-point/")).references)
         page = self.get("/explorations/integer/")
         self.assertIn("Integer Representation Explorer", page)
         self.assertIn("undefined behavior", page)
+        refs = Document(page).references
+        self.assertIn("../../lectures/#lecture-02", refs)
+        self.assertIn("../../lectures/#lecture-03", refs)
         self.assertIn("model.js", self.get("/explorations/integer/explorer.js"))
         self.assertIn("function interpret", self.get("/explorations/integer/model.js"))
 
