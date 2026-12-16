@@ -13,8 +13,10 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 python3 -m unittest discover -s tests -v
 ```
 
-- `site/` is the static web root. Each experiment owns a folder under `site/labs/`.
+- `site/` is the static web root. `site/lectures/` lists the Fall 2015
+  sequence, and each experiment owns a folder under `site/labs/`.
 - `tests/` checks the served site. Add model vectors and behavior tests per lab.
+- [Visual foundation](docs/VISUAL_FOUNDATION.md) describes Systems Atlas.
 - [Project handoff](docs/MAINTENANCE.md) explains how to resume from a clean clone.
 - [Cache reference experiment](docs/CACHE_SIMULATOR.md) is preserved for review at Lecture 12, not selected as the first experiment.
 

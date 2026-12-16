@@ -4,7 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from urllib.error import HTTPError
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 from urllib.request import urlopen
 import unittest
 from unicodedata import name
@@ -16,6 +16,7 @@ class Document(HTMLParser):
         self.references = []
         self.tags = []
         self.language = None
+        self.lecture_numbers = []
         self.feed(content)
 
     def handle_starttag(self, tag, attrs):
@@ -25,6 +26,10 @@ class Document(HTMLParser):
             self.language = attrs.get("lang")
         if tag in {"a", "link"}:
             self.references.append(attrs["href"])
+        if tag == "script" and "src" in attrs:
+            self.references.append(attrs["src"])
+        if "data-lecture" in attrs:
+            self.lecture_numbers.append(int(attrs["data-lecture"]))
 
 
 class PreviewTests(unittest.TestCase):
@@ -59,7 +64,10 @@ class PreviewTests(unittest.TestCase):
         self.assertIn("View the Python reference results", lab)
         self.assertIn("3,584 hits and 512 misses", lab)
         self.assertIn("0 hits and 4,096 misses", lab)
-        self.assertIn("details", Document(lab).tags)
+        parsed = Document(lab)
+        self.assertIn("Experiment Preview", lab)
+        self.assertIn("details", parsed.tags)
+        self.assertNotIn("script", parsed.tags)
 
     def test_public_pages_declare_english_and_contain_no_cjk_copy(self):
         site = Path(__file__).resolve().parents[1] / "site"
@@ -74,10 +82,27 @@ class PreviewTests(unittest.TestCase):
                 )
 
     def test_page_links_and_stylesheets_resolve(self):
-        for route in ("/", "/labs/cache/"):
+        for route in ("/", "/lectures/", "/labs/cache/"):
             for ref in Document(self.get(route)).references:
+                parsed = urlsplit(ref)
+                if parsed.netloc:
+                    self.assertEqual(parsed.scheme, "https")
+                    self.assertEqual(parsed.hostname, "www.cs.cmu.edu")
+                    continue
+                self.assertFalse(ref.startswith("/"), "Use Pages-project-relative assets and links")
                 with self.subTest(route=route, ref=ref):
                     self.get(urljoin(urljoin(self.base, route), ref))
+
+    def test_all_lectures_in_order_without_javascript(self):
+        page = self.get("/lectures/")
+        self.assertEqual(Document(page).lecture_numbers, list(range(1, 28)))
+        self.assertIn("Cache Memories", page)
+        self.assertEqual(Document(page).references.count("../labs/cache/"), 2)
+
+    def test_visual_foundation_has_no_lecture_one_experiment(self):
+        self.assertFalse((Path(__file__).resolve().parents[1] /
+                          "site" / "labs" / "lecture-1").exists())
+        self.assertNotIn("../labs/lecture-1", Document(self.get("/lectures/")).references)
 
     def test_unregistered_lab_returns_404(self):
         with self.assertRaises(HTTPError) as caught:

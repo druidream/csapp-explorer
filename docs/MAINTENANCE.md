@@ -12,7 +12,7 @@ Fetching via the connector is not the same as an authenticated Git CLI session.
    Stop on divergence or someone else's changes.
 3. Read README, AGENTS.md, this page, the target lab notes, and recent commits.
 4. Run the README test command and launch the preview. Change only the agreed lab.
-5. Record the actual test result locally. After an authorized daily push, verify
+5. Record the actual test result locally. After publishing a tested milestone, verify
    the remote ref, and record its SHA and Japan-local push date in the Activity.
    A local-only commit is not a remote source of truth. If it cannot be pushed
    yet, preserve a private Git bundle checkpoint and say so.
@@ -26,8 +26,10 @@ examples; link to course materials rather than republishing them.
 
 ## Course sequence and experiment approval
 
-- P1 ends after a verified Pages deployment. Pause and wait for the owner's
-  first experiment Intent. Do not implement an experiment as part of P1.
+- P1 established the verified Pages release workflow. P2A establishes
+  [Systems Atlas](VISUAL_FOUNDATION.md) without implementing a new experiment.
+  After Visual Foundation is accepted, P2B waits for the owner's explicit
+  first experiment Intent.
 - Starting at P2, follow the official
   [CMU 15-213 Fall 2015 schedule](https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html)
   from Lecture 1, in lecture order. A lecture may have no experiment or may
@@ -67,3 +69,12 @@ Keep the existing Cache Simulator reference accessible in the catalog. Do not
 expand it before the Lecture 12 review and owner-approved Intent. Its presence
 does not change the P2 sequence; Lecture 1 is still first, and no lecture
 requires a dedicated page.
+
+## Release cadence
+
+Publish a coherent milestone once it is complete, tested, and independently
+verifiable. Batch related changes and skip redundant deploys, but there is no
+daily limit or required release window. Dot may publish authorized work through
+the verified GitHub Actions Bot as soon as it is ready, without obtaining a
+separate release approval. The owner still decides experiment Intent and scope.
+Verify the deployed commit, CI, and live Pages output before reporting success.

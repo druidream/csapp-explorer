@@ -12,9 +12,11 @@
   contributions. Prefer a verified GitHub App or bot for Author and Committer.
   Do not impersonate the owner, expose a personal email, or claim an
   unverified model name.
-- Default to at most one successful GitHub push per calendar day in Asia/Tokyo.
-  Batch local commits. Preserve the last verified push date when resuming. Check
-  with the maintainer if the date is uncertain, rather than assuming a new day.
+- Release complete, tested, independently verifiable milestones. Group related
+  changes; avoid fragmented commits and redundant deployments. There is no
+  daily release cap. Publish verified milestones when ready without a scheduled
+  time or a separate release approval. This does not replace Intent approval
+  or authorize new scope.
 - Before first public release, review all reachable Git history and files for
   personal data, secrets, and unlicensed content. Do not change visibility or
   grant broad credentials without explicit authorization.

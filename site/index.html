@@ -1,20 +1,84 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CSAPP Lab</title>
-<link rel="stylesheet" href="style.css">
-<main>
-  <p class="label">SYSTEMS / EXPERIMENTS</p>
-  <h1>CSAPP Lab</h1>
-  <p>Explore computer systems through questions you can test for yourself.</p>
-  <section aria-labelledby="labs">
-    <h2 id="labs">Experiment catalog</h2>
-    <article>
-      <p class="label">Reference experiment · Lecture 12</p>
-      <h3><a href="labs/cache/">Cache Simulator</a></h3>
-      <p>Why does the way you traverse a matrix change the cache hit rate?</p>
-    </article>
-  </section>
-</main>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSAPP Lab</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="./" aria-label="CSAPP Lab home"><span aria-hidden="true">&lt;&gt;</span>CSAPP Lab</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="./" aria-current="page">Home</a>
+      <a href="lectures/">Lectures</a>
+      <a href="labs/cache/">Experiment Preview</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="home-heading">
+      <div class="hero-copy">
+        <p class="label label--accent">An interactive computer systems laboratory</p>
+        <h1 id="home-heading">Read the system. Then test it.</h1>
+        <p class="lede">A companion to CMU 15-213. Explore how code, data, and hardware behave through small, focused experiments.</p>
+        <a class="cta" href="lectures/">Browse lectures <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="plate">
+      <div class="plate-head"><span class="figure-id">Figure 01</span><span class="figure-id">Memory hierarchy</span></div>
+      <svg class="diagram " viewBox="0 0 500 286" role="img" aria-label="Schematic: the CPU can read from cache or reach farther into main memory and storage"><path class="wire" d="M110 125H152M263 125H296M412 125h35V230H390"/>
+<rect x="20" y="92" width="91" height="66" rx="5" class="outline"/>
+<rect x="154" y="81" width="111" height="88" rx="5" class="hot"/>
+<rect x="299" y="78" width="113" height="94" rx="5" class="outline"/>
+<rect x="276" y="204" width="113" height="51" rx="5" class="outline"/>
+<text x="65" y="132" text-anchor="middle">CPU</text>
+<text class="light" x="209" y="121" text-anchor="middle">Cache</text>
+<text class="light" x="209" y="143" text-anchor="middle" font-size="12">FAST PATH</text>
+<text x="355" y="119" text-anchor="middle" font-size="14">Main</text>
+<text x="355" y="141" text-anchor="middle" font-size="14">memory</text>
+<text x="333" y="236" text-anchor="middle" font-size="14">Storage</text>
+<circle class="marker" cx="131" cy="125" r="4"/><circle class="marker" cx="283" cy="125" r="4"/>
+<text class="small" x="20" y="46">A MEMORY ACCESS</text><text class="small" x="20" y="238">SAME VALUE.</text>
+<text class="small" x="20" y="257">DIFFERENT COST.</text></svg>
+      <figcaption class="plate-caption">One access can travel through several layers. This schematic represents a model, not a running simulation.</figcaption>
+    </figure>
+    </section>
+    <section class="band" aria-labelledby="course-heading">
+      <p class="label">Course topics</p><h2 id="course-heading">Follow the course</h2>
+      <div class="chapter-grid">
+      <section class="chapter-card">
+        <p class="label">Lectures 01–04</p>
+        <h3>Representation</h3><p>Bits, integers, and floating point.</p>
+        <a href="lectures/?topic=representation" aria-label="Browse Representation">Browse topic</a>
+      </section>
+      <section class="chapter-card">
+        <p class="label">Lectures 05–10</p>
+        <h3>Machine Code</h3><p>Instructions, data, and code optimization.</p>
+        <a href="lectures/?topic=machine-code" aria-label="Browse Machine Code">Browse topic</a>
+      </section>
+      <section class="chapter-card">
+        <p class="label">Lectures 11–12</p>
+        <h3>Memory</h3><p>Locality and the memory hierarchy.</p>
+        <a href="lectures/?topic=memory" aria-label="Browse Memory">Browse topic</a>
+      </section>
+      <section class="chapter-card">
+        <p class="label">Lectures 21–27</p>
+        <h3>Networks &amp; Concurrency</h3><p>Networking, synchronization, and parallel work.</p>
+        <a href="lectures/?topic=networks" aria-label="Browse Networks &amp; Concurrency">Browse topic</a>
+      </section>
+      </div>
+    </section>
+    <aside class="reference" aria-label="Available experiment preview">
+      <div><p class="label">Lecture 12 · Experiment Preview</p><p>The same matrix, two traversal orders. What happens to cache locality?</p></div>
+      <a href="labs/cache/">View Cache Simulator</a>
+    </aside>
+  </main>
+  <footer class="footer">
+    <span>CSAPP Lab · Independent, unofficial educational project</span>
+    <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html">CMU 15-213 Fall 2015 schedule</a>
+  </footer>
+</div>
+</body>
 </html>
