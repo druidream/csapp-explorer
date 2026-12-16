@@ -56,18 +56,16 @@ class PreviewTests(unittest.TestCase):
     def test_catalog_links_to_candidate(self):
         home = self.get("/")
         self.assertIn("<title>CSAPP Lab</title>", home)
-        self.assertIn("labs/cache/", Document(home).references)
+        self.assertIn("explorations/cache/", Document(home).references)
 
-    def test_candidate_identifies_provenance_and_status(self):
-        lab = self.get("/labs/cache/")
-        self.assertIn("The browser simulator is not available yet", lab)
-        self.assertIn("View the Python reference results", lab)
-        self.assertIn("3,584 hits and 512 misses", lab)
-        self.assertIn("0 hits and 4,096 misses", lab)
-        parsed = Document(lab)
-        self.assertIn("Experiment Preview", lab)
-        self.assertIn("details", parsed.tags)
-        self.assertNotIn("script", parsed.tags)
+    def test_cache_model_provenance_and_legacy_route(self):
+        lab = self.get("/explorations/cache/")
+        self.assertIn("modeled cache", lab)
+        self.assertIn("no writes, prefetching, other cache levels, or cycle timings", lab)
+        self.assertIn("explorer.js", Document(lab).references)
+        redirect = self.get("/labs/cache/")
+        self.assertIn("../../explorations/cache/", Document(redirect).references)
+        self.assertNotIn("Experiment Preview", redirect)
 
     def test_public_pages_declare_english_and_contain_no_cjk_copy(self):
         site = Path(__file__).resolve().parents[1] / "site"
@@ -82,7 +80,7 @@ class PreviewTests(unittest.TestCase):
                 )
 
     def test_page_links_and_stylesheets_resolve(self):
-        for route in ("/", "/lectures/", "/labs/cache/", "/explorations/integer/", "/explorations/floating-point/", "/explorations/stack-frame/", "/explorations/memory-layout/", "/explorations/control-flow/"):
+        for route in ("/", "/lectures/", "/labs/cache/", "/explorations/integer/", "/explorations/floating-point/", "/explorations/stack-frame/", "/explorations/memory-layout/", "/explorations/control-flow/", "/explorations/cache/"):
             for ref in Document(self.get(route)).references:
                 parsed = urlsplit(ref)
                 if parsed.netloc:
@@ -97,7 +95,7 @@ class PreviewTests(unittest.TestCase):
         page = self.get("/lectures/")
         self.assertEqual(Document(page).lecture_numbers, list(range(1, 28)))
         self.assertIn("Cache Memories", page)
-        self.assertEqual(Document(page).references.count("../labs/cache/"), 2)
+        self.assertEqual(Document(page).references.count("../explorations/cache/"), 3)
 
     def test_visual_foundation_has_no_lecture_one_experiment(self):
         self.assertFalse((Path(__file__).resolve().parents[1] /
@@ -129,10 +127,12 @@ class PreviewTests(unittest.TestCase):
             ("lecture-07", "Machine Programming: Procedures"),
             ("lecture-08", "Machine Programming: Data"),
             ("lecture-06", "Machine Programming: Control"),
+            ("lecture-11", "The Memory Hierarchy"),
+            ("lecture-12", "Cache Memories"),
         ]:
             self.assertIn("lectures/#"+fragment, Document(home).references)
             self.assertIn(name, home)
-        for slug, ids in [("integer",[2,3]),("floating-point",[4]),("stack-frame",[7]),("memory-layout",[8]),("control-flow",[6])]:
+        for slug, ids in [("integer",[2,3]),("floating-point",[4]),("stack-frame",[7]),("memory-layout",[8]),("control-flow",[6]),("cache",[11,12])]:
             page = self.get("/explorations/"+slug+"/")
             header = page.split('<header class="title-band">',1)[1].split("</header>",1)[0]
             self.assertIn('aria-label="Lecture sources"',header)
@@ -147,7 +147,7 @@ class PreviewTests(unittest.TestCase):
     def test_home_exploration_links_use_short_distinct_labels(self):
         home = self.get("/")
         for slug, title in (("integer","Integer Representation"), ("floating-point","Floating Point"),
-                            ("stack-frame","Stack Frame"), ("memory-layout","Memory Layout"), ("control-flow","Control Flow")):
+                            ("stack-frame","Stack Frame"), ("memory-layout","Memory Layout"), ("control-flow","Control Flow"), ("cache","Cache")):
             self.assertIn(f'href="explorations/{slug}/" aria-label="Explore {title}">Explore ', home)
         self.assertIn("../explorations/memory-layout/", Document(self.get("/lectures/")).references)
 

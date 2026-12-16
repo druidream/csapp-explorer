@@ -1,31 +1,35 @@
-# Cache Simulator reference for Lecture 12
+# Cache Explorer (Lectures 11 and 12)
 
-**Possible learning question:** Why does swapping two matrix loops change the hit
-rate when the same elements are read?
+The browser plate uses one cold, byte-addressed, read-only cache and an
+aligned 4×4 row-major matrix of four-byte elements. It is an original,
+simplified teaching experiment, not a measurement of hardware. There are
+no writes, prefetching, additional cache levels, or cycle timings.
 
-This is a deferred candidate, not a selected implementation or the first
-pilot. Revisit it only at Lecture 12, after the owner selects scope.
+In the default 32 B cache (16 B blocks, direct mapped), every row fits in
+one block. Row-major has 12 hits and 4 misses; column-major has 0 hits and
+16 misses. With 64 B capacity and 16 B blocks, either order has 12 hits.
+The alternate 0x00/0x20 trace at the default geometry shows two compulsory
+misses, then four conflict misses. Switching to two ways lets both blocks
+stay in the cache.
 
-Use the completed Python experiment as a reference implementation, not as a
-browser dependency. The previous project's `cachesim/model.py` separates
-address decoding, per-set replacement, and counters from `cachesim/traces.py`.
-Keep its deterministic cases as a conformance suite. Port only the calls the
-first lab needs to a dependency-free JavaScript module with a UI adapter. Keep
-the full Python sweep, report rendering, and raw data outside the initial web
-build; no Python service or browser package feed is needed.
+A miss is compulsory if the block is new to the trace. Otherwise it is
+capacity if it also misses in a fully associative LRU reference of equal
+capacity and block size, and conflict if the reference hits. The reference
+consumes every access. This operational definition classifies the observed
+misses, not the reason for every possible miss on a real machine. See
+[Hill and Smith, *Evaluating Associativity in CPU Caches*](https://pages.cs.wisc.edu/~markhill/papers/toc89_cpu_cache_associativity.pdf).
 
-## Candidate slice and test contract
+The browser retains every after-access snapshot for deterministic backwards
+stepping. The Python test oracle recomputes recency from prior reference
+history, independently of the browser's mutable set and shadow structures.
+Tests compare line states, every miss label, and aggregate counters.
 
-- Compare row-major and column-major passes over one 64×64 row-major matrix;
-  each element occupies four bytes. Show the next address, set, hit or miss,
-  and aggregate counts. Start with a cold 2 KiB direct-mapped data cache, with
-  32-byte lines, and expose controls only after the reference cases agree.
-- At this geometry, row traversal has 3,584 hits / 512 misses (87.5%) and
-  column traversal has 0 hits / 4,096 misses. For the same data, fully
-  associative LRU gives 3,584 hits / 512 misses for column traversal.
-- Later additions: tiling, associativity, FIFO, seeded Random. Define a
-  cross-language PRNG or provide victim-choice fixtures before claiming
-  seeded Random parity with Python.
-- Make clear this is a modeled, single-level read cache. Hit rate is not a
-  timing measurement; this does not model prefetch, hardware latency, TLBs,
-  writebacks, or multicore behavior.
+## Historical offline experiment
+
+The earlier Python Cache Simulator is independent of this browser model.
+Its larger 64×64 row-major matrix uses four-byte elements. In a modeled
+2 KiB direct-mapped cache with 32-byte lines, row traversal produced 3,584
+hits and 512 misses (87.5%); column traversal produced 0 hits and 4,096 misses.
+Fully associative LRU at that same capacity produced 3,584 hits in the column
+case. That experiment also covered FIFO, seeded Random and tiling. Its
+full sweeps, raw data and notes are not website runtime dependencies.

@@ -33,8 +33,8 @@ python3 -m unittest discover -s tests -v
 ## Repository layout
 
 - `site/`: published static files; `site/lectures/` holds the Fall 2015 course index.
-- `site/explorations/`: interactive Explorations. The Cache Experiment Preview
-  remains under `site/labs/`.
+- `site/explorations/`: interactive Explorations, including Cache. The old
+  Cache preview URL under `site/labs/` redirects to the Cache Explorer.
 - `tests/`: served-site checks, model tests, and the related-lecture generator.
 - `docs/`: maintenance notes, [Systems Atlas visual foundation](VISUAL_FOUNDATION.md),
   and the [Cache reference notes](CACHE_SIMULATOR.md).
@@ -79,7 +79,7 @@ database, metadata fetch, or build-time dependency beyond the existing tests.
 - During review, the owner chooses whether an experiment is needed and approves
   its scope and acceptance criteria. Wait for that Intent before building.
 - Preserve the earlier Python Cache Simulator and its results as reference
-  material. Re-evaluate reuse at Lecture 12 only; it is not the first pilot.
+  material. The browser Cache Explorer uses a smaller, independent model.
 
 ## AI-led release and commit identity
 
@@ -128,10 +128,9 @@ labels. Declare `lang="en"`, check new strings and error states in context, and
 run the automated language regression test. The test is a guard against
 CJK text regressions, not a replacement for reviewing English copy.
 
-Keep the existing Cache Simulator reference accessible in the catalog. Do not
-expand it before the Lecture 12 review and owner-approved Intent. Its presence
-does not change the P2 sequence; Lecture 1 is still first, and no lecture
-requires a dedicated page.
+The Cache Explorer belongs to Lectures 11 and 12. Its published assumptions
+and reference cases are separate from the historical Python experiment. No
+lecture requires a dedicated page.
 
 ## Release cadence
 

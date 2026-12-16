@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Trace every address through a modeled cache and compare two traversals of the same array.">
+  <title>Cache Explorer · CSAPP Lab</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../related.css">
+  <link rel="stylesheet" href="explorer.css">
+  <script type="module" src="explorer.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="../../" aria-label="CSAPP Lab home"><span aria-hidden="true">&lt;&gt;</span>CSAPP Lab</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="../../">Home</a><a href="../../lectures/">Lectures</a><a href="./" aria-current="page">Cache Explorer</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="title-band">
+      <div><a class="crumb" href="../../#explorations">← All explorations</a>
+        <p class="label">Exploration 06 · Memory hierarchy</p>
+        <h1>Cache Explorer</h1>
+        <p class="lede">Why can two programs that read the same data have dramatically different cache behavior?</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="Lecture sources">
+          <p class="label">Lecture sources</p>
+          <ul>
+          <li><a href="../../lectures/#lecture-11">L11 · The Memory Hierarchy</a></li>
+          <li><a href="../../lectures/#lecture-12">L12 · Cache Memories</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <span class="badge">Read-only · one level</span>
+    </header>
+    <p id="fallback" class="static-note">This plate needs JavaScript. In the default model, the row pass hits on 12 of 16 reads; the column pass hits on none. Both access the same bytes.</p>
+    <div id="explorer" class="cache-atlas" hidden>
+      <article class="plate cache-plate" aria-labelledby="plate-title">
+        <div class="plate-head"><span class="figure-id">Plate 06</span><span class="figure-id">One read at a time</span></div>
+        <h2 id="plate-title">Follow an address into the cache</h2>
+        <div class="trace-controls">
+          <fieldset>
+            <legend>Access order</legend>
+            <button type="button" data-pattern="rows" aria-pressed="true">Row-major</button>
+            <button type="button" data-pattern="columns" aria-pressed="false">Column-major</button>
+            <button type="button" data-pattern="conflict" aria-pressed="false">Conflict pair</button>
+          </fieldset>
+          <details class="geometry-controls" open>
+            <summary>Cache geometry</summary>
+            <div class="selectors">
+              <label>Capacity <select id="capacity"><option>16</option><option selected>32</option><option>64</option></select> B</label>
+              <label>Block size <select id="block-size"><option>4</option><option>8</option><option selected>16</option></select> B</label>
+              <label>Associativity <select id="ways"></select></label>
+            </div>
+            <p class="fine" id="geometry"></p>
+          </details>
+        </div>
+        <figure class="comparison">
+          <figcaption><strong>Two complete passes</strong> <span class="fine">· each starts cold</span></figcaption>
+          <div id="compare"></div>
+          <p class="fine" id="compare-note"></p>
+        </figure>
+        <fieldset class="runs">
+          <legend>Walk the trace</legend>
+          <button id="back" type="button">← Step back</button>
+          <button id="forward" type="button">Step forward →</button>
+          <button id="reset" type="button">Reset</button>
+          <span class="figure-id" id="counter"></span>
+          <ol id="trace-strip" class="trace-strip" aria-label="Access addresses in order"></ol>
+        </fieldset>
+        <div class="read-status" aria-live="polite" aria-atomic="true">
+          <p id="read-summary" class="label"></p>
+          <p id="read-explanation"></p>
+        </div>
+        <div class="mapping">
+        <figure class="address-figure">
+          <figcaption><strong>Address fields</strong> <span id="address-state" class="fine"></span></figcaption>
+          <div id="bits" class="address-bits" aria-hidden="true"></div>
+          <dl id="fields" class="address-values"></dl>
+        </figure>
+        <figure id="matrix-figure">
+          <figcaption class="fine">A 4 × 4 array, stored in row-major order. Each cell shows its byte address in hex.</figcaption>
+          <table class="matrix" aria-label="4 by 4 matrix of byte addresses" id="matrix"></table>
+          <p class="fine" id="matrix-note"></p>
+        </figure>
+        <p id="conflict-note" class="fine" hidden>One read at 0x00, one at 0x20, then repeat. With the default geometry, both blocks map to set 0. Try two ways to let both blocks stay resident.</p>
+        </div>
+        <div class="cache-contents">
+          <table id="lines">
+            <caption>Cache contents <span class="fine">· after the selected step</span></caption>
+            <thead id="line-head"></thead>
+            <tbody id="line-body"></tbody>
+          </table>
+          <p class="fine">V is the valid bit. A bordered cell is the way used by the selected access.</p>
+        </div>
+        <dl id="counts" class="counts" aria-label="Trace totals"></dl>
+      </article>
+      <aside class="cache-notes" aria-labelledby="notes-title">
+        <p class="label label--accent">Same bytes, different order</p>
+        <h2 id="notes-title">Trace the array</h2>
+        <p class="fine">Read an entire row before changing rows, or move down a column. Each order visits the same 16 elements; only the sequence changes.</p>
+        <p class="fine comparison-hint">For the largest starting contrast, use 32 B capacity, 16 B blocks and one way. Try the conflict pair to see how a different kind of miss disappears when you add a way.</p>
+        <details class="cache-method">
+          <summary>How the model classifies misses</summary>
+          <dl>
+            <dt>Compulsory</dt><dd>The first visit to this memory block in the trace.</dd>
+            <dt>Capacity</dt><dd>A repeated block that also misses in a fully associative LRU reference cache with the same capacity and block size.</dd>
+            <dt>Conflict</dt><dd>A repeated block that misses here but hits in that reference cache.</dd>
+          </dl>
+          <p>The reference cache sees every address in the same order, including reads that hit here. These are labels for observed misses in this model, not hardware measurements.</p>
+        </details>
+        <details class="cache-method">
+          <summary>What this model leaves out</summary>
+          <p>One initially empty data cache with byte addresses, aligned blocks, and least-recently-used replacement within each set. The displayed geometry counts data bytes, not tag or bookkeeping overhead. Every step reads one 4-byte array element or one 4-byte probe word, fully inside a single block. There are no writes, prefetching, other cache levels, or cycle timings.</p>
+        </details>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <span>CSAPP Lab · Independent, unofficial educational project</span>
+    <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html">CMU 15-213 Fall 2015 schedule</a>
+  </footer>
+</div>
+</body>
+</html>

@@ -30,8 +30,8 @@
 - Site UI is English-only: pages, navigation, experiments, controls, status,
   error/help text, and accessibility labels. Declare `lang="en"`. Keep numbers,
   symbols and code samples intact. Do not copy untranslated UI into new labs.
-- Keep the existing Cache Simulator reference page visible in the catalog.
-  Do not expand it until the owner reviews Lecture 12 and approves scope.
+- The Cache Explorer replaces the former Experiment Preview. Keep its original
+  Python experiment in the maintenance reference, not as a website dependency.
 
 - The owner defines Intents, makes product decisions, and accepts outcomes.
   Dot implements, tests, submits and deploys, preferably via the GitHub

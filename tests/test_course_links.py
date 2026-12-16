@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class CourseLinksTests(unittest.TestCase):
     def test_all_checked_in_links_match_their_single_catalog(self):
         output = rendered(ROOT)
-        self.assertEqual(len(output), 7)
+        self.assertEqual(len(output), 8)
         for path, contents in output.items():
             with self.subTest(path=path):
                 self.assertEqual(path.read_text(encoding="utf-8"), contents)

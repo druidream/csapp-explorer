@@ -18,9 +18,8 @@ not for long explanations. The site uses system fonts and needs no framework.
   put the static visual near the top without adding horizontal scroll. Favor
   meaningful figure captions and native controls.
 
-The Cache Simulator page is an **Experiment Preview**: it shows the original
-Python reference results, not a browser simulator. Keep it accessible and
-do not expand it before the Lecture 12 review and owner-approved Intent.
+The Cache Explorer links to Lectures 11 and 12. The old preview URL leads to
+the interactive plate; the original offline experiment remains documented.
 
 Signal Bench is a layout reference only for future interaction-heavy labs,
 especially when a live diagram needs more room. It is not a second palette,
