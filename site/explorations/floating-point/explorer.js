@@ -1,3 +1,4 @@
+import { GAP_EXPONENTS, gapPosition, localLine, tickLabel } from "./line.js";
 import { adjacent, decode, display, exactDecimal, gap, hex, midpointDecimal, toggle } from "./model.js";
 
 const el = id => document.getElementById(id);
@@ -9,6 +10,7 @@ const fields = [
 const presets = new Map([
   [0x3C00,"1"],[0x6400,"1024"],[0x0000,"positive zero"],
   [0x0001,"the smallest positive subnormal"],[0x0400,"the smallest positive normal"],
+  [0x4000,"2"],[0x8000,"negative zero"],[0x7BFF,"the largest finite value"],
   [0x7C00,"positive infinity"],[0x7E00,"a NaN encoding"],
 ]);
 const buttons = [];
@@ -65,6 +67,65 @@ function meaning(d) {
   }
 }
 
+function drawLine(d) {
+  const ruler = el("ruler");
+  const points = localLine(bits);
+  ruler.hidden = points.length === 0;
+  ruler.replaceChildren();
+  for (const point of points) {
+    const mark = element("span", "line-mark line-" + point.role);
+    mark.style.left = (100 * point.offset / point.span) + "%";
+    mark.dataset.ticks = point.ticks;
+    const label = element("span", "line-tick-label", tickLabel(point.ticks));
+    label.title = exactDecimal(point.ticks);
+    mark.append(label);
+    ruler.append(mark);
+  }
+  const seam = points.findIndex((point, i) => i > 0 &&
+    new Set([point.kind, points[i - 1].kind]).has("Normal") &&
+    new Set([point.kind, points[i - 1].kind]).has("Subnormal"));
+  el("ruler-caption").textContent = points.length === 0
+    ? d.kind === "NaN" ? "NaN is unordered and has no position." : "Infinity has no finite position."
+    : d.kind === "Zero" ? "+0 and −0 share the same zero tick."
+      : seam !== -1 ? "Normal and subnormal values meet here without a change in spacing."
+        : points.length === 2 ? "Only finite values are plotted. Infinity is outside the ruler."
+          : "The ruler zooms to these neighbors. Use the shared scale below to compare actual gap sizes.";
+}
+
+const superscript = n => String(n).replace(/[0-9-]/g, ch => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(ch)] ?? "⁻");
+function drawGapAxis(leftGap, rightGap) {
+  const root = el("gap-axis");
+  root.replaceChildren();
+  const scale = element("div", "gap-scale");
+  scale.setAttribute("aria-hidden", "true");
+  const tickRail = element("div", "gap-track gap-ticks");
+  for (const power of GAP_EXPONENTS) {
+    const tick = element("span", "gap-axis-tick", power === 0 ? "1" : "2" + superscript(power));
+    tick.style.left = 100 * gapPosition(2 ** (power + 24)) + "%";
+    tickRail.append(tick);
+  }
+  scale.append(tickRail);
+  root.append(scale);
+  const rows = [["After 1",gap(0x3c00,0x3c01)],["After 1024",gap(0x6400,0x6401)],
+    ["Left gap",leftGap],["Right gap",rightGap]];
+  for (const [index, [name, g]] of rows.entries()) {
+    const row = element("div", "gap-scale" + (index >= 2 ? " gap-active" : ""));
+    const rail = element("div", "gap-track");
+    const exponent = g === null ? null : Math.log2(g) - 24;
+    row.append(element("span", "gap-name", name + " · " + (g === null ? "n/a" : exponent === 0 ? "1" : "2" + superscript(exponent))));
+    rail.setAttribute("aria-hidden", "true");
+    if (g !== null) {
+      const mark = element("span", "gap-dot");
+      mark.style.left = 100 * gapPosition(g) + "%";
+      mark.dataset.gap = g;
+      mark.title = exactDecimal(g);
+      rail.append(mark);
+    }
+    row.append(rail);
+    root.append(row);
+  }
+}
+
 function showLine(d, prev, next) {
   const left = prev === null ? null : decode(prev);
   const right = next === null ? null : decode(next);
@@ -75,18 +136,8 @@ function showLine(d, prev, next) {
   const rightGap = right ? gap(bits, next) : null;
   el("gap-prev").textContent = leftGap !== null ? exactDecimal(leftGap) : left ? "Not finite" : "Unavailable";
   el("gap-next").textContent = rightGap !== null ? exactDecimal(rightGap) : right ? "Not finite" : "Unavailable";
-  const ruler = el("ruler");
-  ruler.hidden = leftGap === null || rightGap === null;
-  if (!ruler.hidden) {
-    ruler.style.setProperty("--current", String(100 * leftGap / (leftGap + rightGap)) + "%");
-    ruler.setAttribute("aria-label", "Linear spacing: " + exactDecimal(leftGap) + " to the previous value; " +
-      exactDecimal(rightGap) + " to the next value.");
-  }
-  el("ruler-caption").textContent = d.kind === "NaN"
-    ? "No ordering or spacing is defined for NaN."
-    : ruler.hidden ? "Order shown without a scaled ruler because one side has no finite gap."
-      : leftGap === rightGap ? "Equal gaps on either side at this position."
-        : "The two gaps differ here. The ruler shows their relative distances.";
+  drawLine(d);
+  drawGapAxis(leftGap, rightGap);
   const midpoint = right ? midpointDecimal(bits, next) : null;
   el("midpoint").textContent = midpoint === null ? "" : "Midpoint to the next value: " + midpoint +
     ". Round-to-nearest picks the closer endpoint. At an exact tie, ties-to-even selects the endpoint with a zero low bit.";

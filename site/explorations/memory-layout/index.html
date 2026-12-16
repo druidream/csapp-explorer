@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Reorder C struct fields and inspect each byte of the resulting layout.">
+  <title>Memory Layout Explorer · CSAPP Lab</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../related.css">
+  <link rel="stylesheet" href="explorer.css">
+  <script type="module" src="explorer.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="../../" aria-label="CSAPP Lab home"><span aria-hidden="true">&lt;&gt;</span>CSAPP Lab</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="../../">Home</a><a href="../../lectures/">Lectures</a><a href="../../labs/cache/">Experiment Preview</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="title-band">
+      <div><a class="crumb" href="../../#explorations">← All explorations</a>
+        <p class="label">Exploration 04 · Machine programming</p>
+        <h1>Memory Layout Explorer</h1>
+        <p class="lede">Why does a struct occupy more bytes than the sum of its fields?</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="Lecture sources">
+          <p class="label">Lecture sources</p>
+          <ul>
+          <li><a href="../../lectures/#lecture-08">L08 · Machine Programming: Data</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <span class="badge">System V AMD64 · C</span>
+    </header>
+    <p id="fallback" class="fallback">This plate needs JavaScript to reorder the fields. On x86-64 System V, a <code>uint8_t</code> before a <code>uint64_t</code> leaves seven alignment bytes between them.</p>
+    <div id="explorer" class="memory-atlas" hidden>
+      <article class="plate memory-plate" aria-labelledby="plate-title">
+        <div class="plate-head"><span class="figure-id">Plate 04</span><span class="figure-id">One cell = one byte</span></div>
+        <h2 id="plate-title">Anatomy of a struct array</h2>
+        <p class="fine">Same field data in each element. Read the offsets left to right, top to bottom.</p>
+        <div class="memory-controls">
+          <fieldset>
+            <legend>Choose an example</legend>
+            <button type="button" data-example="record">Record</button>
+            <button type="button" data-example="sample">Sample</button>
+          </fieldset>
+          <fieldset>
+            <legend>Try a different order</legend>
+            <button type="button" id="tighten">Largest alignment first</button>
+            <button type="button" id="reset">Reset order</button>
+          </fieldset>
+        </div>
+        <dl class="measurements">
+          <div><dt>sizeof(struct)</dt><dd id="size"></dd></div>
+          <div><dt>alignof(struct)</dt><dd id="alignment"></dd></div>
+          <div><dt>Array stride</dt><dd id="stride"></dd></div>
+          <div><dt>Field data</dt><dd id="payload"></dd></div>
+          <div><dt>Padding</dt><dd id="padding"></dd></div>
+        </dl>
+        <figure class="byte-figure">
+          <div id="byte-maps"></div>
+          <ul class="byte-key" id="byte-key" aria-label="Byte legend"></ul>
+          <figcaption id="array-note" class="plate-caption"></figcaption>
+        </figure>
+        <table class="members">
+          <caption>Declaration order <span class="fine">· values in bytes</span></caption>
+          <thead><tr><th scope="col">Field</th><th scope="col">Offset</th><th scope="col">Size</th><th scope="col">Align.</th><th scope="col">Move</th></tr></thead>
+          <tbody id="members"></tbody>
+        </table>
+      </article>
+      <aside class="memory-notes" aria-labelledby="notes-title">
+        <p class="label label--accent">Reading notes</p>
+        <h2 id="notes-title">Move a field. Count again.</h2>
+        <p class="fine">Each field starts at a multiple of its alignment. The struct starts at a multiple of its strictest member alignment.</p>
+        <p id="result" class="memory-result" role="status"></p>
+        <p class="label">Current C declaration</p>
+        <pre><code id="source"></code></pre>
+        <details>
+          <summary>Model assumptions</summary>
+          <p>Ordinary C structs on x86-64 System V (Linux LP64), with naturally aligned fixed-width unsigned integers and 8-bit bytes. No packing, bit-fields, alignment overrides, or nested aggregates. C permits padding, but exact offsets depend on the target ABI and declarations. Padding cells are storage, not guaranteed zero bytes.</p>
+          <p><a href="https://refspecs.linuxfoundation.org/elf/x86_64-SysV-psABI.pdf">System V AMD64 ABI</a></p>
+        </details>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <span>CSAPP Lab · Independent, unofficial educational project</span>
+    <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html">CMU 15-213 Fall 2015 schedule</a>
+  </footer>
+</div>
+</body>
+</html>

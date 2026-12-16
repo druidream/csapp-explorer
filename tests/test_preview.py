@@ -82,7 +82,7 @@ class PreviewTests(unittest.TestCase):
                 )
 
     def test_page_links_and_stylesheets_resolve(self):
-        for route in ("/", "/lectures/", "/labs/cache/", "/explorations/integer/", "/explorations/floating-point/", "/explorations/stack-frame/"):
+        for route in ("/", "/lectures/", "/labs/cache/", "/explorations/integer/", "/explorations/floating-point/", "/explorations/stack-frame/", "/explorations/memory-layout/"):
             for ref in Document(self.get(route)).references:
                 parsed = urlsplit(ref)
                 if parsed.netloc:
@@ -127,10 +127,11 @@ class PreviewTests(unittest.TestCase):
             ("lecture-03", "Bits, Bytes, and Ints: Part 2"),
             ("lecture-04", "Floating Point"),
             ("lecture-07", "Machine Programming: Procedures"),
+            ("lecture-08", "Machine Programming: Data"),
         ]:
             self.assertIn("lectures/#"+fragment, Document(home).references)
             self.assertIn(name, home)
-        for slug, ids in [("integer",[2,3]),("floating-point",[4]),("stack-frame",[7])]:
+        for slug, ids in [("integer",[2,3]),("floating-point",[4]),("stack-frame",[7]),("memory-layout",[8])]:
             page = self.get("/explorations/"+slug+"/")
             header = page.split('<header class="title-band">',1)[1].split("</header>",1)[0]
             self.assertIn('aria-label="Lecture sources"',header)
@@ -141,6 +142,13 @@ class PreviewTests(unittest.TestCase):
         lectures = self.get("/lectures/")
         self.assertIn('id="lecture-07"',lectures)
         self.assertIn("../explorations/stack-frame/",Document(lectures).references)
+
+    def test_home_exploration_links_use_short_distinct_labels(self):
+        home = self.get("/")
+        for slug, title in (("integer","Integer Representation"), ("floating-point","Floating Point"),
+                            ("stack-frame","Stack Frame"), ("memory-layout","Memory Layout")):
+            self.assertIn(f'href="explorations/{slug}/" aria-label="Explore {title}">Explore ', home)
+        self.assertIn("../explorations/memory-layout/", Document(self.get("/lectures/")).references)
 
     def test_unregistered_lab_returns_404(self):
         with self.assertRaises(HTTPError) as caught:

@@ -55,20 +55,35 @@
         </fieldset>
         <section class="number-line" aria-labelledby="line-title">
           <h3 id="line-title">Adjacent representable values</h3>
-          <ol class="samples" aria-label="Previous, current, and next values">
-            <li><span class="label">Previous</span><strong id="prev-value"></strong></li>
-            <li><span class="label">Current</span><strong id="line-value"></strong></li>
-            <li><span class="label">Next</span><strong id="next-value"></strong></li>
-          </ol>
-          <div class="ruler" id="ruler" role="img" aria-label="Spacing between representable numbers">
-            <span class="tick start" aria-hidden="true"></span><span class="tick selected" aria-hidden="true"></span><span class="tick end" aria-hidden="true"></span>
-          </div>
-          <p id="ruler-caption" class="fine"></p>
-          <dl class="gaps">
-            <div><dt>Gap to previous</dt><dd id="gap-prev"></dd></div>
-            <div><dt>Gap to next</dt><dd id="gap-next"></dd></div>
-          </dl>
-          <p id="midpoint" class="fine"></p>
+          <fieldset class="preset-controls">
+            <legend>Compare two scales</legend>
+            <button type="button" data-pattern="3c00">1</button>
+            <button type="button" data-pattern="6400">1024</button>
+          </fieldset>
+          <figure class="line-figure">
+            <figcaption class="label">Local zoom · linear number line</figcaption>
+            <div class="ruler" id="ruler" aria-hidden="true"></div>
+            <p id="ruler-caption" class="fine"></p>
+          </figure>
+          <figure class="gap-figure">
+            <figcaption><span class="label">Same scale for every selection</span><br>
+              <strong>Absolute gap size</strong> <span class="fine">· log₂ scale, in number units</span></figcaption>
+            <div id="gap-axis"></div>
+            <p class="fine">Moving one exponent to the right doubles the gap. The reference gaps at 1 and 1024 differ by 1024×.</p>
+          </figure>
+          <details class="exact-readings">
+            <summary>Exact decimal readings and midpoint</summary>
+            <ol class="samples" aria-label="Previous, current, and next values">
+              <li><span class="label">Previous</span><strong id="prev-value"></strong></li>
+              <li><span class="label">Current</span><strong id="line-value"></strong></li>
+              <li><span class="label">Next</span><strong id="next-value"></strong></li>
+            </ol>
+            <dl class="gaps">
+              <div><dt>Gap to previous</dt><dd id="gap-prev"></dd></div>
+              <div><dt>Gap to next</dt><dd id="gap-next"></dd></div>
+            </dl>
+            <p id="midpoint" class="fine"></p>
+          </details>
         </section>
         <fieldset class="bit-controls">
           <legend>Or change the encoding</legend>
@@ -84,15 +99,13 @@
           <p id="explanation"></p>
         </div>
         <fieldset class="preset-controls">
-          <legend>Compare two scales</legend>
-          <button type="button" data-pattern="3c00">1</button>
-          <button type="button" data-pattern="6400">1024</button>
-        </fieldset>
-        <fieldset class="preset-controls">
           <legend>Inspect a boundary</legend>
           <button type="button" data-pattern="0000" aria-label="Positive zero">+0</button>
+          <button type="button" data-pattern="4000">2 (exponent boundary)</button>
+          <button type="button" data-pattern="8000" aria-label="Negative zero">−0</button>
           <button type="button" data-pattern="0001">Smallest subnormal</button>
           <button type="button" data-pattern="0400">Smallest normal</button>
+          <button type="button" data-pattern="7bff">Largest finite</button>
           <button type="button" data-pattern="7c00">+Infinity</button>
           <button type="button" data-pattern="7e00">NaN</button>
         </fieldset>

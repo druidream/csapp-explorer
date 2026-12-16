@@ -125,3 +125,17 @@ daily limit or required release window. Dot may publish authorized work through
 the verified GitHub Actions Bot as soon as it is ready, without obtaining a
 separate release approval. The owner still decides experiment Intent and scope.
 Verify the deployed commit, CI, and live Pages output before reporting success.
+
+### Numeric figures and C layout
+
+Floating Point plots exact binary16 coordinates as integer ticks of 2⁻²⁴.
+The local line zooms linearly to the selected finite neighbors; a separate
+fixed logarithmic scale compares absolute finite gaps. Python's independent
+binary16 decoder checks coordinates and gaps for all 65,536 patterns.
+
+Memory Layout models ordinary C scalar members on System V AMD64. On Linux
+x86-64, the test suite generates and compiles C11 declarations for all 30
+selectable field orders, and compares the browser model against native
+`sizeof`, `_Alignof`, `offsetof`, and the actual distance between two array
+elements. Native verification uses the same system C compiler already needed
+by the Stack Frame test.
