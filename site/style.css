@@ -123,3 +123,24 @@ details p { margin: .32rem 0; color: var(--muted); font-size: .91rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 .lecture-name { font: 700 .98rem/1.28 system-ui, sans-serif; letter-spacing: normal; text-wrap: initial; }
+
+/* Keep the edition switch distinct from the two global destinations. */
+.languages { display: inline-flex; align-items: center; gap: .32rem; padding-inline-start: .65rem;
+  border-inline-start: 1px solid var(--line); color: var(--muted); white-space: nowrap; font-size: .82rem; }
+.nav .languages a { font-size: inherit; text-decoration: underline; }
+.languages [aria-current] { color: var(--ink); font-weight: 750; }
+:lang(ja) { text-transform: none; }
+html[lang="ja"] {
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", Georgia, serif;
+  --mono: ui-monospace, Menlo, "Noto Sans Mono CJK JP", "Noto Sans CJK JP", monospace;
+  font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", system-ui, sans-serif;
+}
+html[lang="ja"] h1, html[lang="ja"] h2 { letter-spacing: -.025em; line-height: 1.19; }
+html[lang="ja"] .hero h1 { font-size: clamp(2.1rem, 5.8vw, 4.85rem); }
+html[lang="ja"] .title-band h1 { font-size: clamp(2rem, 5vw, 4.4rem); }
+html[lang="ja"] .diagram text, html[lang="ja"] .flow-figure text { font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif; }
+html[lang="ja"] .diagram .small { font-size: 13px; }
+html[lang="ja"] .flow-figure text { font-size: 16px; }
+html[lang="ja"] .flow-figure .edge-label { font-size: 14px; }
+html[lang="ja"] .members thead th { overflow-wrap: anywhere; }
+html[lang="ja"] .asm-next { white-space: nowrap; }

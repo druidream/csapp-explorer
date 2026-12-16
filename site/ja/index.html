@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSAPP Lab</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../explorations/related.css">
+
+  <!-- LOCALIZED EDITIONS -->
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="ja" href="./">
+  <link rel="alternate" hreflang="x-default" href="../">
+  <!-- /LOCALIZED EDITIONS -->
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="./" aria-label="CSAPP Lab ホーム"><span aria-hidden="true">&lt;&gt;</span>CSAPP Lab</a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="./" aria-current="page">ホーム</a>
+      <a href="lectures/">講義</a>
+      <span class="languages" role="group" aria-label="言語"><a lang="en" hreflang="en" href="../">EN</a><span aria-hidden="true">/</span><span aria-current="true" lang="ja">日本語</span></span>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="home-heading">
+      <div class="hero-copy">
+        <p class="label label--accent">手を動かして学ぶコンピュータシステム</p>
+        <h1 id="home-heading">仕組みを読み、手を動かして確かめる。</h1>
+        <p class="lede">CMU 15-213 に沿った学習サイトです。小さな実験を通して、コード、データ、ハードウェアの振る舞いを調べます。</p>
+        <a class="cta" href="lectures/">講義一覧へ <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="plate">
+      <div class="plate-head"><span class="figure-id">図 01</span><span class="figure-id">メモリ階層</span></div>
+      <svg class="diagram " viewBox="0 0 500 286" role="img" aria-label="模式図：CPU はキャッシュを読み、必要に応じて主記憶やストレージにアクセスします"><path class="wire" d="M110 125H152M263 125H296M412 125h35V230H390"/>
+<rect x="20" y="92" width="91" height="66" rx="5" class="outline"/>
+<rect x="154" y="81" width="111" height="88" rx="5" class="hot"/>
+<rect x="299" y="78" width="113" height="94" rx="5" class="outline"/>
+<rect x="276" y="204" width="113" height="51" rx="5" class="outline"/>
+<text x="65" y="132" text-anchor="middle">CPU</text>
+<text class="light" x="209" y="121" text-anchor="middle">キャッシュ</text>
+<text class="light" x="209" y="143" text-anchor="middle" font-size="12">高速経路</text>
+<text x="355" y="132" text-anchor="middle" font-size="14">主記憶</text>
+<text x="333" y="236" text-anchor="middle" font-size="14">記憶装置</text>
+<circle class="marker" cx="131" cy="125" r="4"/><circle class="marker" cx="283" cy="125" r="4"/>
+<text class="small" x="20" y="46">メモリアクセス</text><text class="small" x="20" y="238">同じ値</text>
+<text class="small" x="20" y="257">コストは異なる</text></svg>
+      <figcaption class="plate-caption">一度のアクセスが階層をいくつもたどることがあります。これは構造を示す模式図で、動作するシミュレーションではありません。</figcaption>
+    </figure>
+    </section>
+    <section class="band" aria-labelledby="course-heading">
+      <p class="label">講義のトピック</p><h2 id="course-heading">講義に沿って学ぶ</h2>
+      <div class="chapter-grid">
+      <section class="chapter-card">
+        <p class="label">第 01〜04 講</p>
+        <h3>データ表現</h3><p>ビット、整数、浮動小数点数。</p>
+        <a href="lectures/?topic=representation" aria-label="データ表現の講義へ">トピックを選ぶ</a>
+      </section>
+      <section class="chapter-card">
+        <p class="label">第 05〜10 講</p>
+        <h3>機械語</h3><p>命令、データ、コードの最適化。</p>
+        <a href="lectures/?topic=machine-code" aria-label="機械語の講義へ">トピックを選ぶ</a>
+      </section>
+      <section class="chapter-card">
+        <p class="label">第 11〜12 講</p>
+        <h3>メモリ</h3><p>局所性とメモリ階層。</p>
+        <a href="lectures/?topic=memory" aria-label="メモリの講義へ">トピックを選ぶ</a>
+      </section>
+      <section class="chapter-card">
+        <p class="label">第 21〜27 講</p>
+        <h3>ネットワークと並行処理</h3><p>ネットワーク、同期、並列処理。</p>
+        <a href="lectures/?topic=networks" aria-label="ネットワークと並行処理の講義へ">トピックを選ぶ</a>
+      </section>
+      </div>
+    </section>
+    <section class="reference" id="explorations" data-exploration="integer" aria-labelledby="explorations-heading">
+      <div>
+        <p class="label">実験 01 · データ表現</p>
+        <h2 id="explorations-heading">整数表現</h2>
+        <p>ビットを切り替え、同じパターンの二つの解釈を比べます。</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="対応する講義">
+          <p class="label">対応する講義</p>
+          <ul>
+          <li><a href="lectures/#lecture-02">L02 · ビット・バイト・整数（前編）</a></li>
+          <li><a href="lectures/#lecture-03">L03 · ビット・バイト・整数（後編）</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <a class="cta" href="explorations/integer/" aria-label="整数表現を実験する">実験する <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="reference" aria-labelledby="floating-point-heading" data-exploration="floating-point">
+      <div>
+        <p class="label">実験 02 · データ表現</p>
+        <h2 id="floating-point-heading">浮動小数点数</h2>
+        <p>binary16 の数直線をたどり、値の大きさによって間隔がどう変わるかを見ます。</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="対応する講義">
+          <p class="label">対応する講義</p>
+          <ul>
+          <li><a href="lectures/#lecture-04">L04 · 浮動小数点数</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <a class="cta" href="explorations/floating-point/" aria-label="浮動小数点数を実験する">実験する <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="reference" aria-labelledby="stack-frame-heading" data-exploration="stack-frame">
+      <div>
+        <p class="label">実験 03 · 機械語</p>
+        <h2 id="stack-frame-heading">スタックフレーム</h2>
+        <p>実際の関数呼び出しを 1 命令ずつ進め、戻りアドレスを追います。</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="対応する講義">
+          <p class="label">対応する講義</p>
+          <ul>
+          <li><a href="lectures/#lecture-07">L07 · 機械語：手続き</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <a class="cta" href="explorations/stack-frame/" aria-label="スタックフレームを実験する">実験する <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="reference" aria-labelledby="memory-layout-heading" data-exploration="memory-layout">
+      <div>
+        <p class="label">実験 04 · 機械語</p>
+        <h2 id="memory-layout-heading">メモリ配置</h2>
+        <p>メンバを移動し、アラインメントで C の構造体のサイズがどう変わるかを見ます。</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="対応する講義">
+          <p class="label">対応する講義</p>
+          <ul>
+          <li><a href="lectures/#lecture-08">L08 · 機械語：データ</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <a class="cta" href="explorations/memory-layout/" aria-label="メモリ配置を実験する">実験する <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="reference" aria-labelledby="control-flow-heading" data-exploration="control-flow">
+      <div>
+        <p class="label">実験 05 · 機械語</p>
+        <h2 id="control-flow-heading">制御フロー</h2>
+        <p>実際の機械命令で比較とループを追います。</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="対応する講義">
+          <p class="label">対応する講義</p>
+          <ul>
+          <li><a href="lectures/#lecture-06">L06 · 機械語：制御フロー</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <a class="cta" href="explorations/control-flow/" aria-label="制御フローを実験する">実験する <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="reference" aria-labelledby="cache-heading" data-exploration="cache">
+      <div>
+        <p class="label">実験 06 · メモリ階層</p>
+        <h2 id="cache-heading">キャッシュ</h2>
+        <p>同じ配列を二つの順序で読み、各メモリブロックがどこに入るかを追います。</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="対応する講義">
+          <p class="label">対応する講義</p>
+          <ul>
+          <li><a href="lectures/#lecture-11">L11 · メモリ階層</a></li>
+          <li><a href="lectures/#lecture-12">L12 · キャッシュメモリ</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <a class="cta" href="explorations/cache/" aria-label="キャッシュを実験する">実験する <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="footer">
+    <span>CSAPP Lab · 独立した非公式の学習プロジェクト</span>
+    <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html">CMU 15-213 2015年秋学期の講義日程</a>
+  </footer>
+</div>
+</body>
+</html>

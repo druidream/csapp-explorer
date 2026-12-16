@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="実際の x86-64 の分岐とカウントループを 1 命令ずつ追います。">
+  <title>制御フローの実験 · CSAPP Lab</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../../explorations/related.css">
+  <link rel="stylesheet" href="../../../explorations/control-flow/explorer.css">
+  <script type="module" src="../../../explorations/control-flow/explorer.js"></script>
+  <!-- LOCALIZED EDITIONS -->
+  <link rel="alternate" hreflang="en" href="../../../explorations/control-flow/">
+  <link rel="alternate" hreflang="ja" href="./">
+  <link rel="alternate" hreflang="x-default" href="../../../explorations/control-flow/">
+  <!-- /LOCALIZED EDITIONS -->
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="../../" aria-label="CSAPP Lab ホーム"><span aria-hidden="true">&lt;&gt;</span>CSAPP Lab</a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="../../">ホーム</a><a href="../../lectures/">講義</a><span class="languages" role="group" aria-label="言語"><a lang="en" hreflang="en" href="../../../explorations/control-flow/">EN</a><span aria-hidden="true">/</span><span aria-current="true" lang="ja">日本語</span></span>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="title-band">
+      <div><a class="crumb" href="../../#explorations">← 実験一覧</a>
+        <p class="label">実験 05 · 機械語</p>
+        <h1>制御フローの実験</h1>
+        <p class="lede">機械命令は、比較をどう分岐やループにつなげるのでしょうか？</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="対応する講義">
+          <p class="label">対応する講義</p>
+          <ul>
+          <li><a href="../../lectures/#lecture-06">L06 · 機械語：制御フロー</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <span class="badge">x86-64 · 制御フロー</span>
+    </header>
+    <p id="fallback" class="static-note">この図版には JavaScript と実機トレースが必要です。同じ減算に対して、 <code>jl</code> は SF と OF が異なるかを調べ、 <code>jb</code> は代わりに CF を調べます。</p>
+    <div id="explorer" class="control-atlas" hidden>
+      <article class="plate control-plate" aria-labelledby="plate-title">
+        <div class="plate-head"><span class="figure-id">図版 05</span><span class="figure-id">実機命令トレース</span></div>
+        <h2 id="plate-title">分岐を追う</h2>
+        <div class="control-inputs">
+          <fieldset class="control-buttons">
+            <legend>例</legend>
+            <button type="button" id="compare" aria-pressed="true">二つの値を比較</button>
+            <button type="button" id="loop" aria-pressed="false">カウントループ</button>
+          </fieldset>
+          <fieldset class="control-buttons" id="signedness">
+            <legend>同じビットの解釈を切り替える</legend>
+            <button type="button" id="signed" aria-pressed="true">符号付き</button>
+            <button type="button" id="unsigned" aria-pressed="false">符号なし</button>
+          </fieldset>
+          <label for="inputs">入力例
+            <select id="inputs"></select>
+          </label>
+        </div>
+        <p class="input-reading" id="input-reading"></p>
+        <figure class="flow-figure">
+          <figcaption class="label">基本ブロック · 観測した実行経路</figcaption>
+          <svg id="flow" viewBox="0 0 520 255" role="img" aria-labelledby="diagram-title">
+            <title id="diagram-title">実行経路</title>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10Z" fill="context-stroke"/>
+              </marker>
+            </defs>
+            <g id="flow-contents"></g>
+          </svg>
+          <p class="fine">枠付き：現在のブロック。太い矢印：直前の遷移。破線：まだ通っていない経路。</p>
+        </figure>
+        <fieldset class="control-buttons timeline">
+          <legend>記録を 1 命令ずつ見る</legend>
+          <button type="button" id="back">← 1 ステップ戻る</button>
+          <button type="button" id="forward">1 ステップ進む →</button>
+          <button type="button" id="reset">リセット</button>
+          <span id="progress" class="figure-id"></span>
+        </fieldset>
+        <div class="execution-note" role="status" aria-live="polite">
+          <p class="label" id="current-block"></p>
+          <p id="c-condition" class="fine"></p>
+          <p id="instruction"></p>
+          <p id="last-action" class="fine"></p>
+        </div>
+        <div class="state-panels">
+          <section aria-labelledby="register-title">
+            <h3 id="register-title">レジスタ</h3>
+            <dl id="registers"></dl>
+          </section>
+          <section aria-labelledby="flags-title">
+            <h3 id="flags-title">条件フラグ</h3>
+            <dl id="flags"></dl>
+          </section>
+        </div>
+        <p class="plate-caption">図には強調された命令の実行直前の状態を示します。進むと記録上でその命令を実行した後へ、戻ると一つ前の状態へ移ります。</p>
+      </article>
+      <aside class="control-notes">
+        <p class="label label--accent">ソースと命令で読む</p>
+        <h2 id="case-title"></h2>
+        <section>
+          <h3>C のソースコード</h3>
+          <pre><code id="source"></code></pre>
+        </section>
+        <section>
+          <h3>x86-64 の命令</h3>
+          <ol id="listing" class="listing"></ol>
+        </section>
+        <details>
+          <summary>機械が実際にしていること</summary>
+          <p>AT&amp;T 構文のオペランド順序： <code>cmpl %esi, %edi</code> は次の減算でフラグを設定します： <code>%edi − %esi</code>。どちらのレジスタも変更しません。ZF はゼロ、SF は結果の符号、CF は減算時の借り、OF は符号付きオーバーフローです。符号付きと符号なしでは、分岐が参照するフラグが異なります。</p>
+          <p>System V AMD64 では、この例の引数を <code>%edi</code> と <code>%esi</code> で渡し、戻り値を <code>%eax</code> で返します。ここで示すアセンブリは C と等価な実装の一例で、コンパイラが同じ命令を生成するとは限りません。再生できるのは一覧にある入力だけです。</p>
+        </details>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <span>CSAPP Lab · 独立した非公式の学習プロジェクト</span>
+    <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html">CMU 15-213 2015年秋学期の講義日程</a>
+  </footer>
+</div>
+</body>
+</html>

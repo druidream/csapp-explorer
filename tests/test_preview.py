@@ -17,11 +17,17 @@ class Document(HTMLParser):
         self.tags = []
         self.language = None
         self.lecture_numbers = []
+        self.ids = set()
+        self.pairs = {}
         self.feed(content)
 
     def handle_starttag(self, tag, attrs):
         self.tags.append(tag)
         attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        if tag == "a" and "hreflang" in attrs:
+            self.pairs[attrs["hreflang"]] = attrs["href"]
         if tag == "html":
             self.language = attrs.get("lang")
         if tag in {"a", "link"}:
@@ -67,35 +73,62 @@ class PreviewTests(unittest.TestCase):
         self.assertIn("../../explorations/cache/", Document(redirect).references)
         self.assertNotIn("Experiment Preview", redirect)
 
-    def test_public_pages_declare_english_and_contain_no_cjk_copy(self):
+    def test_public_pages_declare_their_edition(self):
+        import re
         site = Path(__file__).resolve().parents[1] / "site"
         for page in sorted(site.rglob("*.html")):
-            with self.subTest(page=page.relative_to(site)):
-                html = page.read_text(encoding="utf-8")
-                self.assertEqual(Document(html).language, "en")
-                self.assertFalse(
-                    any(name(c, "").startswith(("CJK ", "HIRAGANA ", "KATAKANA ", "HANGUL "))
-                        for c in html),
-                    "Keep titles, controls, instructions, errors and accessibility text in English",
-                )
+            relative = page.relative_to(site)
+            with self.subTest(page=relative):
+                source = page.read_text(encoding="utf-8")
+                edition = "ja" if relative.parts[0] == "ja" else "en"
+                self.assertEqual(Document(source).language, edition)
+                if edition == "en":
+                    # Only the language switch may contain Japanese text.
+                    source = re.sub(r'<span class="languages"[^>]*>.*?</a></span>', "", source)
+                has_cjk = any(name(c, "").startswith(("CJK ", "HIRAGANA ", "KATAKANA ")) for c in source)
+                self.assertEqual(has_cjk, edition == "ja")
 
-    def test_page_links_and_stylesheets_resolve(self):
-        for route in ("/", "/lectures/", "/labs/cache/", "/explorations/integer/", "/explorations/floating-point/", "/explorations/stack-frame/", "/explorations/memory-layout/", "/explorations/control-flow/", "/explorations/cache/"):
-            for ref in Document(self.get(route)).references:
-                parsed = urlsplit(ref)
-                if parsed.netloc:
-                    self.assertEqual(parsed.scheme, "https")
-                    self.assertIn(parsed.hostname, {"www.cs.cmu.edu", "www.open-std.org", "standards.ieee.org", "refspecs.linuxfoundation.org"})
-                    continue
-                self.assertFalse(ref.startswith("/"), "Use Pages-project-relative assets and links")
-                with self.subTest(route=route, ref=ref):
-                    self.get(urljoin(urljoin(self.base, route), ref))
+    def test_page_links_stylesheets_and_language_pairs(self):
+        suffixes = ("", "lectures/", "labs/cache/", "explorations/integer/",
+                    "explorations/floating-point/", "explorations/stack-frame/",
+                    "explorations/memory-layout/", "explorations/control-flow/", "explorations/cache/")
+        for root,language in (("/", "en"), ("/ja/", "ja")):
+            for suffix in suffixes:
+                route = root + suffix
+                source = self.get(route)
+                doc = Document(source)
+                url = urljoin(self.base, route)
+                if suffix != "labs/cache/":
+                    target = ("ja", "/ja/") if root == "/" else ("en", "/")
+                    self.assertEqual(set(doc.pairs), {target[0]})
+                    self.assertEqual(urlsplit(urljoin(url, doc.pairs[target[0]])).path, target[1]+suffix)
+                    nav = source.split('<nav class="nav"',1)[1].split("</nav>",1)[0]
+                    nav_refs = Document('<nav'+nav).references
+                    self.assertEqual(len(nav_refs), 3)
+                    self.assertNotIn("explorations/", nav_refs[0] + nav_refs[1])
+                    self.assertEqual(Document(self.get(target[1]+suffix)).language, target[0])
+                else:
+                    self.assertIn("explorations/cache/", doc.references[0])
+                for ref in doc.references:
+                    if urlsplit(ref).netloc:
+                        parsed = urlsplit(ref)
+                        self.assertEqual(parsed.scheme, "https")
+                        self.assertIn(parsed.hostname, {"www.cs.cmu.edu", "www.open-std.org", "standards.ieee.org", "refspecs.linuxfoundation.org"})
+                        continue
+                    self.assertFalse(ref.startswith("/"), "Use Pages-project-relative assets and links")
+                    with self.subTest(route=route, ref=ref):
+                        full=urljoin(url,ref)
+                        body=self.get(full)
+                        fragment=urlsplit(full).fragment
+                        if fragment:
+                            self.assertIn(fragment,Document(body).ids)
+        self.assertEqual(Document(self.get("/ja/lectures/")).lecture_numbers,list(range(1,28)))
 
     def test_all_lectures_in_order_without_javascript(self):
         page = self.get("/lectures/")
         self.assertEqual(Document(page).lecture_numbers, list(range(1, 28)))
         self.assertIn("Cache Memories", page)
-        self.assertEqual(Document(page).references.count("../explorations/cache/"), 3)
+        self.assertEqual(Document(page).references.count("../explorations/cache/"), 2)
 
     def test_visual_foundation_has_no_lecture_one_experiment(self):
         self.assertFalse((Path(__file__).resolve().parents[1] /

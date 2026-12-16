@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ゼロや非正規化数を含む binary16 の浮動小数点数について、隣り合う値の間隔を調べます。">
+  <title>浮動小数点数の実験 · CSAPP Lab</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../../explorations/related.css">
+  <link rel="stylesheet" href="../../../explorations/floating-point/explorer.css">
+  <script type="module" src="../../../explorations/floating-point/explorer.js"></script>
+  <!-- LOCALIZED EDITIONS -->
+  <link rel="alternate" hreflang="en" href="../../../explorations/floating-point/">
+  <link rel="alternate" hreflang="ja" href="./">
+  <link rel="alternate" hreflang="x-default" href="../../../explorations/floating-point/">
+  <!-- /LOCALIZED EDITIONS -->
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="../../" aria-label="CSAPP Lab ホーム"><span aria-hidden="true">&lt;&gt;</span>CSAPP Lab</a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="../../">ホーム</a><a href="../../lectures/">講義</a><span class="languages" role="group" aria-label="言語"><a lang="en" hreflang="en" href="../../../explorations/floating-point/">EN</a><span aria-hidden="true">/</span><span aria-current="true" lang="ja">日本語</span></span>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="title-band">
+      <div><a class="crumb" href="../../#explorations">← 実験一覧</a>
+        <p class="label">実験 02 · データ表現</p>
+        <h1>浮動小数点数の実験</h1>
+        <p class="lede">なぜコンピュータはすべての実数を正確には表せないのでしょうか？</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="対応する講義">
+          <p class="label">対応する講義</p>
+          <ul>
+          <li><a href="../../lectures/#lecture-04">L04 · 浮動小数点数</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <span class="badge">binary16 の実験</span>
+    </header>
+    <p id="fallback" class="static-note">ビットの切り替えには JavaScript が必要です。binary16 で 1 の直後は 1.0009765625、1024 の直後は 1025 です。同じ形式でも桁の大きさによって間隔が変わります。</p>
+    <div id="explorer" class="float-atlas" hidden>
+      <article class="plate float-plate" aria-labelledby="plate-title">
+        <div class="plate-head"><span class="figure-id">図版 02</span><span class="figure-id">IEEE 754 · 半精度</span></div>
+        <div class="plate-intro">
+          <h2 id="plate-title">数と数の間をのぞく</h2>
+          <p class="muted">同じ数値幅の二つの表示範囲で、表現できる値の密度を比べます。次に拡大率を変えてみましょう。</p>
+        </div>
+        <div class="current" aria-label="現在の binary16 値">
+          <p class="label">正確な値</p><p class="exact" id="current-value"></p>
+          <div class="current-meta"><span class="badge" id="kind"></span><span id="hexadecimal"></span></div>
+        </div>
+        <fieldset class="step-control">
+          <legend>数直線をたどる</legend>
+          <button id="previous" type="button">← 前の表現可能な値</button>
+          <button id="next" type="button">次の表現可能な値 →</button>
+        </fieldset>
+        <section class="number-line" aria-labelledby="line-title">
+          <h3 id="line-title">binary16 の数直線を調べる</h3>
+          <fieldset class="preset-controls">
+            <legend>同じ幅での比較と境界</legend>
+            <button type="button" data-pattern="3c00">1</button>
+            <button type="button" data-pattern="6400">1024</button>
+            <button type="button" data-pattern="4000">指数の境界 · 2</button>
+            <button type="button" data-pattern="0400">最小の正の正規化数</button>
+          </fieldset>
+          <figure class="line-figure">
+            <figcaption class="label">表示範囲 · 線形の数直線</figcaption>
+            <fieldset class="view-controls">
+              <legend class="sr-line">選択値を変えずに表示範囲を調整</legend>
+              <button type="button" id="zoom-in">拡大</button>
+              <button type="button" id="zoom-out">縮小</button>
+              <button type="button" id="pan-left" aria-label="左に移動">← 左へ</button>
+              <button type="button" id="pan-right" aria-label="右に移動">右へ →</button>
+              <button type="button" id="locate">選択値を中央へ</button>
+            </fieldset>
+            <p id="view-scale" class="fine"></p>
+            <div class="viewport">
+              <svg viewBox="0 0 1000 76" preserveAspectRatio="none" id="ruler" role="img" aria-labelledby="ruler-caption">
+                <path d="M0 45H1000" class="line-base"/>
+                <path id="ruler-grid" class="line-grid"/>
+                <path id="subnormal-values" class="line-subnormal"/>
+                <path id="normal-values" class="line-normal"/>
+                <path id="selection-mark" class="line-cursor"/>
+                <path id="neighbor-gaps" class="line-brackets"/>
+              </svg>
+              <div id="viewport-ticks" class="viewport-ticks"></div>
+            </div>
+            <p id="ruler-caption" class="fine" role="status"></p>
+            <p id="boundary-note" class="fine"></p>
+          </figure>
+          <figure class="gap-figure">
+            <figcaption><span class="label">どの選択値でも共通の目盛り</span><br>
+              <strong>間隔の絶対値</strong> <span class="fine">· 数値の間隔を log₂ 目盛りで表示</span></figcaption>
+            <div id="gap-axis"></div>
+            <p class="fine">右に指数が 1 増えるごとに間隔は 2 倍になります。1 の直後と 1024 の直後では間隔が 1024 倍違います。</p>
+          </figure>
+          <details class="exact-readings">
+            <summary>正確な 10 進値と中点</summary>
+            <ol class="samples" aria-label="前の値、現在値、次の値">
+              <li><span class="label">前</span><strong id="prev-value"></strong></li>
+              <li><span class="label">現在値</span><strong id="line-value"></strong></li>
+              <li><span class="label">次</span><strong id="next-value"></strong></li>
+            </ol>
+            <dl class="gaps">
+              <div><dt>前の値までの間隔</dt><dd id="gap-prev"></dd></div>
+              <div><dt>次の値までの間隔</dt><dd id="gap-next"></dd></div>
+            </dl>
+            <p id="midpoint" class="fine"></p>
+          </details>
+        </section>
+        <fieldset class="bit-controls">
+          <legend>ビット表現を直接変える</legend>
+          <div id="bits" class="fields"></div>
+        </fieldset>
+        <p class="plate-caption">保存されている有限値を正確な 10 進表記で示します。10 進数の入力には対応していません。</p>
+      </article>
+      <aside class="float-notes" aria-labelledby="note-title">
+        <p class="label label--accent">読み解きのヒント</p>
+        <h2 id="note-title">何が変わった？</h2>
+        <div role="status" id="reading-status" aria-live="polite" aria-atomic="true">
+          <p id="transition" class="transition" hidden></p>
+          <p id="explanation"></p>
+        </div>
+        <fieldset class="preset-controls">
+          <legend>境界を観察する</legend>
+          <button type="button" data-pattern="0000" aria-label="正のゼロ">+0</button>
+          <button type="button" data-pattern="8000" aria-label="負のゼロ">−0</button>
+          <button type="button" data-pattern="0001">最小の正の非正規化数</button>
+          <button type="button" data-pattern="7bff">最大の有限値</button>
+          <button type="button" data-pattern="7c00">+∞</button>
+          <button type="button" data-pattern="7e00">NaN</button>
+        </fieldset>
+        <details class="decoding">
+          <summary>五つの分類とそのビット表現</summary>
+          <dl>
+            <dt>正規化数</dt><dd>指数部の値は 1〜30 です。有効数字の先頭ビットは 1 です。</dd>
+            <dt>非正規化数</dt><dd>指数部はすべてゼロで、仮数部はゼロではありません。有効数字の先頭ビットは 0 です。</dd>
+            <dt>ゼロ</dt><dd>指数部と仮数部はともにゼロです。符号が異なる二つの表現は数直線上の同じ位置を占めます。</dd>
+            <dt>Infinity</dt><dd>指数部はすべて 1、仮数部はすべてゼロです。符号ビットで正負の無限大を区別します。</dd>
+            <dt>NaN</dt><dd>指数部はすべて 1 で、仮数部はゼロではありません。NaN には大小関係がありません。</dd>
+          </dl>
+        </details>
+        <a class="fine" href="https://standards.ieee.org/ieee/754/6210/">IEEE 754 浮動小数点規格</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <span>CSAPP Lab · 独立した非公式の学習プロジェクト</span>
+    <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html">CMU 15-213 2015年秋学期の講義日程</a>
+  </footer>
+</div>
+</body>
+</html>

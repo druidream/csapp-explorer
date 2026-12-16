@@ -122,11 +122,19 @@ checks the original x86-64 example. No compiler or debugger runs in the browser.
 
 ## Website language and existing reference pages
 
-The public UI is English-only, including navigation, titles, body copy,
-experiment instructions, controls, feedback, error states, and accessibility
-labels. Declare `lang="en"`, check new strings and error states in context, and
-run the automated language regression test. The test is a guard against
-CJK text regressions, not a replacement for reviewing English copy.
+The English site at the original URLs is canonical. The paired Japanese edition
+lives under `/ja/`. Edit English HTML, then update `docs/ja-static.tsv` for plain
+text/accessible attributes and `docs/ja-rich.tsv` for intact inline code.
+Run `python3 tests/course_links.py --write` followed by
+`python3 tests/localize.py --write` and commit both editions. CI checks the
+result is reproducible and language links are reciprocal. The generator
+produces static HTML, so reading and switching editions need no JavaScript.
+
+Interactive pages use the same controllers, models and trace files. Choose
+dynamic prose with `T(en, ja)` in controllers, leaving identifiers,
+instructions, flags, values and labels used as data intact. Review Japanese
+wrap, focus visibility, error states and SVG text in the browser. The link
+switch loads the paired page rather than carrying over a running experiment.
 
 The Cache Explorer belongs to Lectures 11 and 12. Its published assumptions
 and reference cases are separate from the historical Python experiment. No

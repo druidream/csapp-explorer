@@ -1,0 +1,400 @@
+(the low bits of	（下位ビット）
+), and the integer return uses	）。整数の戻り値は
++Infinity	+∞
+. Each row is eight bytes. Higher addresses are above; pushing grows the stack toward lower addresses.	。各行は 8 バイトです。上ほどアドレスが大きく、プッシュするとスタックは小さいアドレスの方向に伸びます。
+. Read the result as unsigned or two’s complement. Crossing the signed boundary in this model does not mean the same operation is defined in C.	。結果は符号なし、または 2 の補数で読めます。このモデルで符号付きの境界を越えられても、同じ演算が C で定義されているとは限りません。
+. The assembly is one equivalent implementation of the C, not a promise about compiler output. The replay covers only the listed inputs.	。このアセンブリは、C と等価な実装の一例です。コンパイラが同じ命令を生成するとは限りません。再生できるのは一覧にある入力だけです。
+. The caller aligns the stack to 16 bytes before its call; the pushed return address makes	。呼び出し側は呼び出し前にスタックを 16 バイト境界にそろえます。戻りアドレスがプッシュされるため、
+. This fixed trace shows how the callee returns 42 and where execution resumes.	。この固定トレースでは、呼び出された関数が 42 を返し、どこから実行が再開されるかを観察できます。
+16-bit	16 ビット
+27 lectures	全 27 講
+4 by 4 matrix of byte addresses	バイトアドレスを示す 4 × 4 の行列
+4-bit	4 ビット
+4-bit register	4 ビットレジスタ
+8-bit	8 ビット
+A 4 × 4 array, stored in row-major order. Each cell shows its byte address in hex.	行優先で格納した 4 × 4 の配列です。各マスにバイトアドレスを 16 進数で示します。
+A MEMORY ACCESS	メモリアクセス
+A caller passes 41 to	呼び出し側は 41 を次の関数に渡します：
+A popped word can remain in memory. Rows below	ポップしたワードの値はメモリに残ることがあります。この例では、
+A repeated block that also misses in a fully associative LRU reference cache with the same capacity and block size.	再訪したブロックが、容量とブロックサイズが同じ完全連想 LRU の参照キャッシュでもミスする場合です。
+A repeated block that misses here but hits in that reference cache.	再訪したブロックが、このキャッシュではミスし、参照キャッシュではヒットする場合です。
+AT&T operand order:	AT&T 構文のオペランド順序：
+Absolute gap size	間隔の絶対値
+Access addresses in order	アクセス順のアドレス
+Access order	アクセス順
+Add one	1 を加える
+Address	アドレス
+Address fields	アドレスの内訳
+Adjust viewport, independent of selection	選択値を変えずに表示範囲を調整
+Align.	整列単位
+All lectures	すべての講義
+An exact decimal is shown for each stored finite value. This plate does not accept decimal input.	保存されている有限値を正確な 10 進表記で示します。10 進数の入力には対応していません。
+An interactive computer systems laboratory	手を動かして学ぶコンピュータシステム
+Anatomy of a struct array	構造体の配列を分解して見る
+Array stride	配列要素の間隔
+Associativity	連想度
+Backward and reset replay captured snapshots. They do not run the processor backward or execute new assembly.	「1 命令戻る」と「リセット」は記録済みの状態を再表示します。CPU が逆向きに動いたり、新たなアセンブリを実行したりするわけではありません。
+Basic blocks · one observed path	基本ブロック · 観測した実行経路
+Binary	2 進数
+Binary16 interactive plate	binary16 の実験
+Bit toggles	ビット切り替え
+Bit width	ビット幅
+Bits, Bytes, and Ints: Part 1	ビット・バイト・整数（前編）
+Bits, Bytes, and Ints: Part 2	ビット・バイト・整数（後編）
+Bits, integers, and floating point.	ビット、整数、浮動小数点数。
+Block size	ブロックサイズ
+Boundary values	境界値
+Browse Machine Code	機械語の講義へ
+Browse Memory	メモリの講義へ
+Browse Networks & Concurrency	ネットワークと並行処理の講義へ
+Browse Representation	データ表現の講義へ
+Browse lectures	講義一覧へ
+Browse topic	トピックを選ぶ
+Byte legend	バイトの凡例
+C language reference: WG14 N1570 (§6.2.5, §6.3.1.1, §6.5)	C 言語の仕様：WG14 N1570（§6.2.5、§6.3.1.1、§6.5）
+C source	C のソースコード
+CMU 15-213 Fall 2015 schedule	CMU 15-213 2015年秋学期の講義日程
+CMU 15-213 · Fall 2015	CMU 15-213 · 2015年秋学期
+CSAPP Lab home	CSAPP Lab ホーム
+CSAPP Lab · Independent, unofficial educational project	CSAPP Lab · 独立した非公式の学習プロジェクト
+Cache	キャッシュ
+Cache Explorer	キャッシュの実験
+Cache Explorer · CSAPP Lab	キャッシュの実験 · CSAPP Lab
+Cache Memories	キャッシュメモリ
+Cache contents	キャッシュの内容
+Cache geometry	キャッシュ構成
+Capacity	容量
+Center selection	選択値を中央へ
+Choose an example	例を選ぶ
+Code Optimization	コードの最適化
+Column-major	列優先
+Compare the density of representable values in two windows with the same numerical width. Then change the zoom.	同じ数値幅の二つの表示範囲で、表現できる値の密度を比べます。次に拡大率を変えてみましょう。
+Compare two values	二つの値を比較
+Compulsory	初回（compulsory）
+Concurrent Programming	並行プログラミング
+Condition flags	条件フラグ
+Conflict	競合（conflict）
+Conflict pair	競合する 2 アドレス
+Control Flow	制御フロー
+Control Flow Explorer	制御フローの実験
+Control Flow Explorer · CSAPP Lab	制御フローの実験 · CSAPP Lab
+Counted loop	カウントループ
+Course topics	講義のトピック
+Current	現在値
+Current C declaration	現在の C 宣言
+Current binary16 value	現在の binary16 値
+DIFFERENT COST.	コストは異なる
+Declaration order	宣言順
+Each field starts at a multiple of its alignment. The struct starts at a multiple of its strictest member alignment.	各メンバの開始オフセットは、そのアラインメントの倍数です。構造体自体の開始アドレスは、最も厳しいメンバのアラインメントに従います。
+Exact decimal readings and midpoint	正確な 10 進値と中点
+Exact value	正確な値
+Example	例
+Exceptional Control Flow: Exceptions & Processes	例外的制御フロー：例外とプロセス
+Exceptional Control Flow: Signals	例外的制御フロー：シグナル
+Execution path	実行経路
+Exploration 01 · Representation	実験 01 · データ表現
+Exploration 02 · Representation	実験 02 · データ表現
+Exploration 03 · Machine programming	実験 03 · 機械語
+Exploration 04 · Machine programming	実験 04 · 機械語
+Exploration 05 · Machine programming	実験 05 · 機械語
+Exploration 06 · Memory hierarchy	実験 06 · メモリ階層
+Explore	実験する
+Explore Cache	キャッシュを実験する
+Explore Control Flow	制御フローを実験する
+Explore Floating Point	浮動小数点数を実験する
+Explore Integer Representation	整数表現を実験する
+Explore Memory Layout	メモリ配置を実験する
+Explore Stack Frame	スタックフレームを実験する
+Explore the binary16 number line	binary16 の数直線を調べる
+Explore the distance between binary16 floating-point numbers, including zero and subnormal values.	ゼロや非正規化数を含む binary16 の浮動小数点数について、隣り合う値の間隔を調べます。
+Exponent and fraction are both zero. Two sign encodings share one numeric position.	指数部と仮数部はともにゼロです。符号が異なる二つの表現は数直線上の同じ位置を占めます。
+Exponent bits 1–30. The leading significand bit is 1.	指数部の値は 1〜30 です。有効数字の先頭ビットは 1 です。
+Exponent bits are all ones and the fraction is nonzero. NaN is unordered.	指数部はすべて 1 で、仮数部はゼロではありません。NaN には大小関係がありません。
+Exponent bits are all ones; fraction bits are all zero. The sign distinguishes the two infinities.	指数部はすべて 1、仮数部はすべてゼロです。符号ビットで正負の無限大を区別します。
+Exponent bits are all zero and fraction bits are not. The leading significand bit is 0.	指数部はすべてゼロで、仮数部はゼロではありません。有効数字の先頭ビットは 0 です。
+Exponent boundary · 2	指数の境界 · 2
+FAST PATH	高速経路
+Field	メンバ
+Field data	メンバのデータ
+Figure 01	図 01
+Find a lecture	講義を検索
+First normal	最小の正の正規化数
+Fixed-width steps	固定ビット幅での演算
+Flip a bit and compare the two readings of the same pattern.	ビットを切り替え、同じパターンの二つの解釈を比べます。
+Flip any bit. The two weight rows show what that position contributes when its bit is 1.	任意のビットを切り替えます。二つの重みの行は、その位置のビットが 1 のとき値にどれだけ寄与するかを示します。
+Flip bits and compare unsigned and two's-complement interpretations on one interactive plate.	ビットを切り替え、符号なしと 2 の補数の解釈を一つの図で比べます。
+Floating Point	浮動小数点数
+Floating Point Explorer	浮動小数点数の実験
+Floating Point Explorer · CSAPP Lab	浮動小数点数の実験 · CSAPP Lab
+Follow a real x86-64 call and return one instruction at a time.	実際の x86-64 の呼び出しと復帰を 1 命令ずつ追います。
+Follow an address into the cache	アドレスがキャッシュに入るまでを追う
+Follow comparisons and loops through real machine instructions.	実際の機械命令で比較とループを追います。
+Follow the branch	分岐を追う
+Follow the course	講義に沿って学ぶ
+Follow the original lecture order or find a topic. A lecture does not need its own experiment.	元の講義順に進むことも、トピックから探すこともできます。実験が対応していない講義もあります。
+Follow the return address	戻りアドレスを追う
+For the largest starting contrast, use 32 B capacity, 16 B blocks and one way. Try the conflict pair to see how a different kind of miss disappears when you add a way.	違いを見やすくするには、容量 32 B、ブロック 16 B、1 ウェイに設定します。「競合する 2 アドレス」では、ウェイ数を増やすと別の種類のミスが消える様子を観察できます。
+Four representations of the current bits	現在のビットパターンの四つの表現
+Gap to next	次の値までの間隔
+Gap to previous	前の値までの間隔
+Hexadecimal	16 進数
+Highest bit on the left. Binary is grouped in blocks of four for reading; spacing does not change the value.	最上位ビットは左端です。読みやすいよう 2 進数を 4 ビットずつ区切っています。空白は値に影響しません。
+Home	ホーム
+How can the same bit pattern represent different numbers?	なぜ同じビットパターンが異なる数を表せるのでしょうか？
+How do machine instructions turn comparisons into decisions and loops?	機械命令は、比較をどう分岐やループにつなげるのでしょうか？
+How the five classes are encoded	五つの分類とそのビット表現
+How the model classifies misses	このモデルでのミスの分類
+IEEE 754 floating-point standard	IEEE 754 浮動小数点規格
+IEEE 754 · half precision	IEEE 754 · 半精度
+In standard C, arithmetic whose signed result is outside the result type’s range has undefined behavior. Unsigned arithmetic reduces modulo the range of its unsigned result type; integer promotions can change that type.	標準 C では、符号付きの演算結果が結果型の表現範囲を超えると未定義動作になります。符号なし演算は、その結果型の最大値に 1 を足した数を法として計算されます。整数昇格によって結果型が変わることがあります。
+Input case	入力例
+Inspect a boundary	境界を観察する
+Instruction listing	命令一覧
+Instructions, ABI, and this specimen	命令、ABI、この実例の違い
+Instructions, data, and code optimization.	命令、データ、コードの最適化。
+Integer Representation	整数表現
+Integer Representation Explorer	整数表現の実験
+Integer Representation Explorer · CSAPP Lab	整数表現の実験 · CSAPP Lab
+Interactive plate	インタラクティブ図版
+Interpret the same bits as	同じビットの解釈を切り替える
+L02 · Bits, Bytes, and Ints: Part 1	L02 · ビット・バイト・整数（前編）
+L03 · Bits, Bytes, and Ints: Part 2	L03 · ビット・バイト・整数（後編）
+L04 · Floating Point	L04 · 浮動小数点数
+L06 · Machine Programming: Control	L06 · 機械語：制御フロー
+L07 · Machine Programming: Procedures	L07 · 機械語：手続き
+L08 · Machine Programming: Data	L08 · 機械語：データ
+L11 · The Memory Hierarchy	L11 · メモリ階層
+L12 · Cache Memories	L12 · キャッシュメモリ
+Largest alignment first	アラインメントの大きい順
+Largest finite	最大の有限値
+Lecture navigation	講義ナビゲーション
+Lecture sequence	講義の順序
+Lecture sources	対応する講義
+Lecture topics	講義のトピック
+Lectures	講義
+Lectures 01–04	第 01〜04 講
+Lectures 05–10	第 05〜10 講
+Lectures 11–12	第 11〜12 講
+Lectures 21–27	第 21〜27 講
+Lectures · CSAPP Lab	講義 · CSAPP Lab
+Linear viewport · absolute numerical positions	表示範囲 · 線形の数直線
+Linking	リンク処理
+Live-captured Linux x86-64 trace	Linux x86-64 実機で記録したトレース
+Locality and the memory hierarchy.	局所性とメモリ階層。
+Look between the numbers	数と数の間をのぞく
+MSB = most significant bit	MSB = 最上位ビット
+Machine Code	機械語
+Machine Programming: Advanced	機械語：応用
+Machine Programming: Basics	機械語：基礎
+Machine Programming: Control	機械語：制御フロー
+Machine Programming: Data	機械語：データ
+Machine Programming: Procedures	機械語：手続き
+Main	主
+Maximum two’s-complement value	2 の補数の最大値
+Maximum unsigned value	符号なしの最大値
+Memory	メモリ
+Memory Layout	メモリ配置
+Memory Layout Explorer	メモリ配置の実験
+Memory Layout Explorer · CSAPP Lab	メモリ配置の実験 · CSAPP Lab
+Memory hierarchy	メモリ階層
+Minimum two’s-complement value	2 の補数の最小値
+Model assumptions	モデルの前提
+Move	並べ替え
+Move a field and see how alignment changes the size of a C struct.	メンバを移動し、アラインメントで C の構造体のサイズがどう変わるかを見ます。
+Move a field. Count again.	メンバを動かし、もう一度数える
+Move through the capture	記録を 1 命令ずつ見る
+Moving one exponent to the right doubles the gap. The reference gaps at 1 and 1024 differ by 1024×.	右に指数が 1 増えるごとに間隔は 2 倍になります。1 の直後と 1024 の直後では間隔が 1024 倍違います。
+Native instruction trace	実機命令トレース
+Negative zero	負のゼロ
+Network Programming: Part 1	ネットワークプログラミング（前編）
+Network Programming: Part 2	ネットワークプログラミング（後編）
+Networking, synchronization, and parallel work.	ネットワーク、同期、並列処理。
+Networks & Concurrency	ネットワークと並行処理
+Next	次
+Next representable value →	次の表現可能な値 →
+Normal	正規化数
+Offset	オフセット
+One access can travel through several layers. This schematic represents a model, not a running simulation.	一度のアクセスが階層をいくつもたどることがあります。これは構造を示す模式図で、動作するシミュレーションではありません。
+One cell = one byte	1 マス = 1 バイト
+One frame-pointer convention, not a universal layout.	フレームポインタを使う一例であり、共通の配置ではありません。
+One initially empty data cache with byte addresses, aligned blocks, and least-recently-used replacement within each set. The displayed geometry counts data bytes, not tag or bookkeeping overhead. Every step reads one 4-byte array element or one 4-byte probe word, fully inside a single block. There are no writes, prefetching, other cache levels, or cycle timings.	最初は空の、単一のデータキャッシュです。バイトアドレスを使い、ブロックは境界にそろえ、各セット内では最も長く参照されていないラインを置換します（LRU）。容量に含めるのはデータだけで、タグや管理情報は含めません。各ステップでは単一ブロック内に収まる 4 バイトの要素または検証用ワードを読み取ります。書き込み、プリフェッチ、他のキャッシュ階層、サイクル時間は扱いません。
+One pattern, two readings	一つのパターン、二つの解釈
+One read at 0x00, one at 0x20, then repeat. With the default geometry, both blocks map to set 0. Try two ways to let both blocks stay resident.	0x00 と 0x20 を交互に読みます。初期構成では二つのブロックは同じセット 0 に入ります。2 ウェイにすると、両方のブロックを保持できます。
+One read at a time	一度に一つの読み取り
+Or change the encoding	ビット表現を直接変える
+Ordinary C structs on x86-64 System V (Linux LP64), with naturally aligned fixed-width unsigned integers and 8-bit bytes. No packing, bit-fields, alignment overrides, or nested aggregates. C permits padding, but exact offsets depend on the target ABI and declarations. Padding cells are storage, not guaranteed zero bytes.	x86-64 System V（Linux LP64）の通常の C 構造体を扱います。固定幅の符号なし整数は自然境界に配置され、1 バイトは 8 ビットです。パッキング、ビットフィールド、アラインメント指定、入れ子の集成体は対象外です。C はパディングを許しますが、厳密なオフセットは ABI と宣言に依存します。パディングも記憶領域の一部で、必ずゼロになるわけではありません。
+Outlined: current block. Bold arrow: last block transition. Dashed arrows: routes not yet taken.	枠付き：現在のブロック。太い矢印：直前の遷移。破線：まだ通っていない経路。
+Overview	概説
+Padding	パディング
+Pan left	左に移動
+Pan right	右に移動
+Pan →	右へ →
+Position	位置
+Positive zero	正のゼロ
+Previous	前
+Previous, current, and next values	前の値、現在値、次の値
+Primary navigation	メインナビゲーション
+Read an entire row before changing rows, or move down a column. Each order visits the same 16 elements; only the sequence changes.	行を一つずつ読む場合と、列を上から下へ読む場合を比べます。どちらも同じ 16 要素を読み、変わるのは順序だけです。
+Read the same array in two orders, and follow where each memory block lands.	同じ配列を二つの順序で読み、各メモリブロックがどこに入るかを追います。
+Read the system. Then test it.	仕組みを読み、手を動かして確かめる。
+Read-only · one level	読み取り専用 · 1 階層
+Reading notes	読み解きのヒント
+Record	レコード
+Registers	レジスタ
+Registers and stack	レジスタとスタック
+Related explorations	関連する実験
+Reorder C struct fields and inspect each byte of the resulting layout.	C の構造体のメンバを並べ替え、結果のメモリ配置を 1 バイトずつ確認します。
+Representation	データ表現
+Reset	リセット
+Reset order	順序を元に戻す
+Row-major	行優先
+SAME VALUE.	同じ値
+Same bytes, different order	同じデータ、異なる順序
+Same field data in each element. Read the offsets left to right, top to bottom.	各要素のメンバ構成は同じです。オフセットは左から右へ、上から下へ読みます。
+Same scale for every selection	どの選択値でも共通の目盛り
+Same-width comparisons and boundaries	同じ幅での比較と境界
+Sample	サンプル
+Sample stack words	スタック上のサンプルワード
+Schematic: the CPU can read from cache or reach farther into main memory and storage	模式図：CPU はキャッシュを読み、必要に応じて主記憶やストレージにアクセスします
+Signed	符号付き
+Size	サイズ
+Skip to content	本文へ移動
+Smallest subnormal	最小の正の非正規化数
+Stack Frame	スタックフレーム
+Stack Frame Explorer	スタックフレームの実験
+Stack Frame Explorer · CSAPP Lab	スタックフレームの実験 · CSAPP Lab
+Step forward →	1 ステップ進む →
+Step through one real function call and follow the return address.	実際の関数呼び出しを 1 命令ずつ進め、戻りアドレスを追います。
+Storage	記憶装置
+Storage Allocation: Advanced	メモリ割り当て：応用
+Storage Allocation: Basic	メモリ割り当て：基礎
+Stored word	格納ワード
+Subnormal	非正規化数
+Subtract one	1 を引く
+Synchronization: Advanced	同期：応用
+Synchronization: Basic	同期：基礎
+System Software	システムソフトウェア
+System V AMD64 ABI	System V AMD64 ABI
+System V AMD64 ABI, §3.2	System V AMD64 ABI、§3.2
+System V AMD64 ABI.	System V AMD64 ABI。
+System V AMD64 passes these arguments in	System V AMD64 では、これらの引数を次のレジスタで渡します：
+System V AMD64 · C	System V AMD64 · C
+System-Level I/O	システムレベル I/O
+The +1 and −1 buttons operate on a fixed-width bit pattern modulo 2	+1 と −1 のボタンは、固定ビット幅のパターンに対して次の法で演算します：2
+The Future of Computing	コンピューティングの未来
+The Memory Hierarchy	メモリ階層
+The cache preview is now the	キャッシュのプレビューは、次のページに移動しました：
+The diagram shows real states before the highlighted instruction. Step forward to execute it in the recorded path; step back to restore its preceding state.	図には強調された命令の実行直前の状態を示します。進むと記録上でその命令を実行した後へ、戻ると一つ前の状態へ移ります。
+The first integer argument here uses	この例では、最初の整数引数に使うのは
+The first visit to this memory block in the trace.	トレース内で、そのメモリブロックに初めてアクセスした場合です。
+The interactive plate needs JavaScript. In a 4-bit example,	図版の操作には JavaScript が必要です。4 ビットの例では、
+The reference cache sees every address in the same order, including reads that hit here. These are labels for observed misses in this model, not hardware measurements.	参照キャッシュにも、このキャッシュでヒットする読み取りを含め、すべてのアドレスを同じ順序で入力します。この分類はモデル上で観測したミスに対するもので、実機の測定値ではありません。
+These handwritten functions save	この手書きの関数は、
+This near	この近距離の
+This plate needs JavaScript and the native trace asset. For the same subtraction,	この図版には JavaScript と実機トレースが必要です。同じ減算に対して、
+This plate needs JavaScript for the bit switches. The next binary16 value above 1 is 1.0009765625; the next value above 1024 is 1025. The same format has different gaps at different scales.	ビットの切り替えには JavaScript が必要です。binary16 で 1 の直後は 1.0009765625、1024 の直後は 1025 です。同じ形式でも桁の大きさによって間隔が変わります。
+This plate needs JavaScript to reorder the fields. On x86-64 System V, a	メンバの並べ替えには JavaScript が必要です。x86-64 System V で
+This plate needs JavaScript to replay its trace. In the specimen,	トレースの再生には JavaScript が必要です。この実例では、
+This plate needs JavaScript. In the default model, the row pass hits on 12 of 16 reads; the column pass hits on none. Both access the same bytes.	図版の操作には JavaScript が必要です。初期構成では、行優先は 16 回中 12 回ヒットし、列優先は一度もヒットしません。アクセスするデータは同じです。
+Thread-Level Parallelism	スレッドレベルの並列性
+Topics	トピック
+Trace controls	トレース操作
+Trace every address through a modeled cache and compare two traversals of the same array.	モデル上のキャッシュで各アドレスを追い、同じ配列を二つの順序で走査した結果を比べます。
+Trace the array	配列をたどる
+Trace totals	トレースの集計
+Try a different order	別の順序を試す
+Try cache or 12	例：キャッシュ、または 12
+Two complete passes	二つの走査を最後まで比較
+Two readings of the program	ソースと命令で読む
+Two’s complement	2 の補数
+Two’s-complement weight	2 の補数の重み
+Unsigned	符号なし
+Unsigned weight	符号なしの重み
+V is the valid bit. A bordered cell is the way used by the selected access.	V は有効ビットです。枠付きのマスは、選択中のアクセスが使ったウェイです。
+Virtual Memory: Concepts	仮想メモリ：概念
+Virtual Memory: Systems	仮想メモリ：システム
+Walk the binary16 number line and see how the gaps change with scale.	binary16 の数直線をたどり、値の大きさによって間隔がどう変わるかを見ます。
+Walk the number line	数直線をたどる
+Walk the trace	トレースをたどる
+Walk through real x86-64 branches and a counted loop, one instruction at a time.	実際の x86-64 の分岐とカウントループを 1 命令ずつ追います。
+What actually happens when one function calls another?	関数が別の関数を呼ぶとき、実際に何が起きるのでしょうか？
+What changed?	何が変わった？
+What the machine actually does	機械が実際にしていること
+What this model leaves out	モデル化していないこと
+Why can two programs that read the same data have dramatically different cache behavior?	同じデータを読むのに、なぜキャッシュの挙動は大きく変わるのでしょうか？
+Why can't computers represent every real number exactly?	なぜコンピュータはすべての実数を正確には表せないのでしょうか？
+Why does a struct occupy more bytes than the sum of its fields?	なぜ構造体は、メンバのサイズの合計より大きくなることがあるのでしょうか？
+Wraparound is a model here	この図版の折り返しと C の違い
+Zero	ゼロ
+Zoom in	拡大
+Zoom out	縮小
+aligned at the callee’s entry.	の境界に、呼び出された関数の入口でそろいます。
+alignof(struct)	alignof(struct)
+and	と
+and returns in	。戻り値のレジスタは
+and use it as a frame pointer. Compilers can omit it, allocate different storage, or inline a function so no call occurs. Stack values outside the four sample words are not shown.	を保存し、フレームポインタとして使います。コンパイラはこれを省略したり、別の配置を選んだり、関数をインライン化して呼び出し自体をなくしたりできます。表示するスタックは 4 ワードだけです。
+are no longer on the active stack in this example.	より下の行は、この例では有効なスタックの範囲外です。
+before a	を次の型より前に置くと：
+by eight bytes in this sequence.	は、この命令列では 8 バイトずつ変化します。
+leaves seven alignment bytes between them.	。その間にアラインメント用の 7 バイトが入ります。
+memory	記憶
+n	n
+on entry to	の入口：
+pushes the address of the next instruction and transfers control to	は次の命令のアドレスをプッシュし、次の関数に制御を移します：
+pushes the next instruction’s address;	は次の命令のアドレスをプッシュし、
+represents 9 as unsigned and −7 in two’s complement: the leftmost bit contributes +8 in one reading and −8 in the other.	は、符号なしでは 9、2 の補数では −7 を表します。最上位ビットの寄与は、それぞれ +8 と −8 です。
+sets flags from	は次の減算でフラグを設定します：
+sizeof(struct)	sizeof(struct)
+takes its target from the stack. Each changes	はスタックから復帰先を取り出します。
+takes that address from the stack to resume the caller.	はそのアドレスをスタックから取り出し、呼び出し側の実行を再開します。
+tests CF instead.	は代わりに CF を調べます。
+tests whether SF differs from OF;	は SF と OF が異なるかを調べ、
+x86-64 instructions	x86-64 の命令
+x86-64 instructions.	x86-64 の命令です。
+x86-64 interactive plate	x86-64 の実験
+x86-64 · machine control	x86-64 · 制御フロー
+· after the selected step	· 選択したステップの直後
+· each starts cold	· それぞれ空の状態から開始
+· log₂ scale, in number units	· 数値の間隔を log₂ 目盛りで表示
+· values in bytes	· 単位はバイト
+“Next” marks the upcoming instruction; “Ran” marks the one just executed. AT&T syntax uses source, then destination.	「次」はこれから実行する命令、「実行済み」は直前の命令です。AT&T 構文では、ソースが先、宛先が後に来ます。
+← All explorations	← 実験一覧
+← Pan	← 左へ
+← Previous representable value	← 前の表現可能な値
+← Step back	← 1 ステップ戻る
+← Step backward	← 1 ステップ戻る
+Lecture 1	第 1 講
+Lecture 2	第 2 講
+Lecture 3	第 3 講
+Lecture 4	第 4 講
+Lecture 5	第 5 講
+Lecture 6	第 6 講
+Lecture 7	第 7 講
+Lecture 8	第 8 講
+Lecture 9	第 9 講
+Lecture 10	第 10 講
+Lecture 11	第 11 講
+Lecture 12	第 12 講
+Lecture 13	第 13 講
+Lecture 14	第 14 講
+Lecture 15	第 15 講
+Lecture 16	第 16 講
+Lecture 17	第 17 講
+Lecture 18	第 18 講
+Lecture 19	第 19 講
+Lecture 20	第 20 講
+Lecture 21	第 21 講
+Lecture 22	第 22 講
+Lecture 23	第 23 講
+Lecture 24	第 24 講
+Lecture 25	第 25 講
+Lecture 26	第 26 講
+Lecture 27	第 27 講
+Plate 01	図版 01
+Plate 02	図版 02
+Plate 03	図版 03
+Plate 04	図版 04
+Plate 05	図版 05
+Plate 06	図版 06
+A companion to CMU 15-213. Explore how code, data, and hardware behave through small, focused experiments.	CMU 15-213 に沿った学習サイトです。小さな実験を通して、コード、データ、ハードウェアの振る舞いを調べます。
+, without changing either register. ZF means zero, SF is the result sign, CF means borrow for subtraction, and OF means signed overflow. Signed and unsigned branches read different flags.	。どちらのレジスタも変更しません。ZF はゼロ、SF は結果の符号、CF は減算時の借り、OF は符号付きオーバーフローです。符号付きと符号なしでは、分岐が参照するフラグが異なります。

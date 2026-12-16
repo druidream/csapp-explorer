@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>講義 · CSAPP Lab</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../explorations/related.css">
+  <script src="../../lectures/filters.js" type="module"></script>
+  <!-- LOCALIZED EDITIONS -->
+  <link rel="alternate" hreflang="en" href="../../lectures/">
+  <link rel="alternate" hreflang="ja" href="./">
+  <link rel="alternate" hreflang="x-default" href="../../lectures/">
+  <!-- /LOCALIZED EDITIONS -->
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="../" aria-label="CSAPP Lab ホーム"><span aria-hidden="true">&lt;&gt;</span>CSAPP Lab</a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="../">ホーム</a>
+      <a href="../lectures/" aria-current="page">講義</a>
+      <span class="languages" role="group" aria-label="言語"><a lang="en" hreflang="en" href="../../lectures/">EN</a><span aria-hidden="true">/</span><span aria-current="true" lang="ja">日本語</span></span>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="title-band">
+      <div><p class="label">CMU 15-213 · 2015年秋学期</p>
+        <h1>講義ナビゲーション</h1>
+        <p class="lede">元の講義順に進むことも、トピックから探すこともできます。実験が対応していない講義もあります。</p>
+      </div>
+      <span class="badge">全 27 講</span>
+    </header>
+    <div class="lecture-layout">
+      <nav class="filter-rail" aria-label="講義のトピック" hidden>
+        <p class="label">トピック</p>
+        <button type="button" data-select-topic="all" aria-pressed="true">すべての講義</button>
+        <button type="button" data-select-topic="representation" aria-pressed="false">データ表現</button>
+        <button type="button" data-select-topic="machine-code" aria-pressed="false">機械語</button>
+        <button type="button" data-select-topic="memory" aria-pressed="false">メモリ</button>
+        <button type="button" data-select-topic="system-software" aria-pressed="false">システムソフトウェア</button>
+        <button type="button" data-select-topic="networks" aria-pressed="false">ネットワークと並行処理</button>
+      </nav>
+      <div class="search-controls" hidden>
+        <label for="lecture-search">講義を検索</label>
+        <input type="search" id="lecture-search" placeholder="例：キャッシュ、または 12" autocomplete="off">
+        <p class="result-count" id="lecture-count" role="status" aria-atomic="true"></p>
+      </div>
+      <ol class="lectures" aria-label="講義の順序">
+      <li class="lecture" id="lecture-01" data-lecture="1" data-topic="representation">
+        <span class="number" aria-label="第 1 講">01</span>
+        <div><h2 class="lecture-name">概説</h2><p class="topic">データ表現</p></div>
+      </li>
+      <li class="lecture" id="lecture-02" data-lecture="2" data-topic="representation">
+        <span class="number" aria-label="第 2 講">02</span>
+        <div><h2 class="lecture-name">ビット・バイト・整数（前編）</h2><p class="topic">データ表現</p></div>
+        <!-- EXPLORATIONS:START -->
+        <div class="exploration-links" role="group" aria-label="関連する実験">
+          <a href="../explorations/integer/">整数表現</a>
+        </div>
+        <!-- EXPLORATIONS:END -->
+      </li>
+      <li class="lecture" id="lecture-03" data-lecture="3" data-topic="representation">
+        <span class="number" aria-label="第 3 講">03</span>
+        <div><h2 class="lecture-name">ビット・バイト・整数（後編）</h2><p class="topic">データ表現</p></div>
+        <!-- EXPLORATIONS:START -->
+        <div class="exploration-links" role="group" aria-label="関連する実験">
+          <a href="../explorations/integer/">整数表現</a>
+        </div>
+        <!-- EXPLORATIONS:END -->
+      </li>
+      <li class="lecture" id="lecture-04" data-lecture="4" data-topic="representation">
+        <span class="number" aria-label="第 4 講">04</span>
+        <div><h2 class="lecture-name">浮動小数点数</h2><p class="topic">データ表現</p></div>
+        <!-- EXPLORATIONS:START -->
+        <div class="exploration-links" role="group" aria-label="関連する実験">
+          <a href="../explorations/floating-point/">浮動小数点数</a>
+        </div>
+        <!-- EXPLORATIONS:END -->
+      </li>
+      <li class="lecture" id="lecture-05" data-lecture="5" data-topic="machine-code">
+        <span class="number" aria-label="第 5 講">05</span>
+        <div><h2 class="lecture-name">機械語：基礎</h2><p class="topic">機械語</p></div>
+      </li>
+      <li class="lecture" id="lecture-06" data-lecture="6" data-topic="machine-code">
+        <span class="number" aria-label="第 6 講">06</span>
+        <div><h2 class="lecture-name">機械語：制御フロー</h2><p class="topic">機械語</p></div>
+        <!-- EXPLORATIONS:START -->
+        <div class="exploration-links" role="group" aria-label="関連する実験">
+          <a href="../explorations/control-flow/">制御フロー</a>
+        </div>
+        <!-- EXPLORATIONS:END -->
+      </li>
+      <li class="lecture" id="lecture-07" data-lecture="7" data-topic="machine-code">
+        <span class="number" aria-label="第 7 講">07</span>
+        <div><h2 class="lecture-name">機械語：手続き</h2><p class="topic">機械語</p></div>
+        <!-- EXPLORATIONS:START -->
+        <div class="exploration-links" role="group" aria-label="関連する実験">
+          <a href="../explorations/stack-frame/">スタックフレーム</a>
+        </div>
+        <!-- EXPLORATIONS:END -->
+      </li>
+      <li class="lecture" id="lecture-08" data-lecture="8" data-topic="machine-code">
+        <span class="number" aria-label="第 8 講">08</span>
+        <div><h2 class="lecture-name">機械語：データ</h2><p class="topic">機械語</p></div>
+        <!-- EXPLORATIONS:START -->
+        <div class="exploration-links" role="group" aria-label="関連する実験">
+          <a href="../explorations/memory-layout/">メモリ配置</a>
+        </div>
+        <!-- EXPLORATIONS:END -->
+      </li>
+      <li class="lecture" id="lecture-09" data-lecture="9" data-topic="machine-code">
+        <span class="number" aria-label="第 9 講">09</span>
+        <div><h2 class="lecture-name">機械語：応用</h2><p class="topic">機械語</p></div>
+      </li>
+      <li class="lecture" id="lecture-10" data-lecture="10" data-topic="machine-code">
+        <span class="number" aria-label="第 10 講">10</span>
+        <div><h2 class="lecture-name">コードの最適化</h2><p class="topic">機械語</p></div>
+      </li>
+      <li class="lecture" id="lecture-11" data-lecture="11" data-topic="memory">
+        <span class="number" aria-label="第 11 講">11</span>
+        <div><h2 class="lecture-name">メモリ階層</h2><p class="topic">メモリ</p></div>
+        <!-- EXPLORATIONS:START -->
+        <div class="exploration-links" role="group" aria-label="関連する実験">
+          <a href="../explorations/cache/">キャッシュ</a>
+        </div>
+        <!-- EXPLORATIONS:END -->
+      </li>
+      <li class="lecture" id="lecture-12" data-lecture="12" data-topic="memory">
+        <span class="number" aria-label="第 12 講">12</span>
+        <div><h2 class="lecture-name">キャッシュメモリ</h2><p class="topic">メモリ</p></div>
+        <!-- EXPLORATIONS:START -->
+        <div class="exploration-links" role="group" aria-label="関連する実験">
+          <a href="../explorations/cache/">キャッシュ</a>
+        </div>
+        <!-- EXPLORATIONS:END -->
+      </li>
+      <li class="lecture" id="lecture-13" data-lecture="13" data-topic="system-software">
+        <span class="number" aria-label="第 13 講">13</span>
+        <div><h2 class="lecture-name">リンク処理</h2><p class="topic">システムソフトウェア</p></div>
+      </li>
+      <li class="lecture" id="lecture-14" data-lecture="14" data-topic="system-software">
+        <span class="number" aria-label="第 14 講">14</span>
+        <div><h2 class="lecture-name">例外的制御フロー：例外とプロセス</h2><p class="topic">システムソフトウェア</p></div>
+      </li>
+      <li class="lecture" id="lecture-15" data-lecture="15" data-topic="system-software">
+        <span class="number" aria-label="第 15 講">15</span>
+        <div><h2 class="lecture-name">例外的制御フロー：シグナル</h2><p class="topic">システムソフトウェア</p></div>
+      </li>
+      <li class="lecture" id="lecture-16" data-lecture="16" data-topic="system-software">
+        <span class="number" aria-label="第 16 講">16</span>
+        <div><h2 class="lecture-name">システムレベル I/O</h2><p class="topic">システムソフトウェア</p></div>
+      </li>
+      <li class="lecture" id="lecture-17" data-lecture="17" data-topic="system-software">
+        <span class="number" aria-label="第 17 講">17</span>
+        <div><h2 class="lecture-name">仮想メモリ：概念</h2><p class="topic">システムソフトウェア</p></div>
+      </li>
+      <li class="lecture" id="lecture-18" data-lecture="18" data-topic="system-software">
+        <span class="number" aria-label="第 18 講">18</span>
+        <div><h2 class="lecture-name">仮想メモリ：システム</h2><p class="topic">システムソフトウェア</p></div>
+      </li>
+      <li class="lecture" id="lecture-19" data-lecture="19" data-topic="system-software">
+        <span class="number" aria-label="第 19 講">19</span>
+        <div><h2 class="lecture-name">メモリ割り当て：基礎</h2><p class="topic">システムソフトウェア</p></div>
+      </li>
+      <li class="lecture" id="lecture-20" data-lecture="20" data-topic="system-software">
+        <span class="number" aria-label="第 20 講">20</span>
+        <div><h2 class="lecture-name">メモリ割り当て：応用</h2><p class="topic">システムソフトウェア</p></div>
+      </li>
+      <li class="lecture" id="lecture-21" data-lecture="21" data-topic="networks">
+        <span class="number" aria-label="第 21 講">21</span>
+        <div><h2 class="lecture-name">ネットワークプログラミング（前編）</h2><p class="topic">ネットワークと並行処理</p></div>
+      </li>
+      <li class="lecture" id="lecture-22" data-lecture="22" data-topic="networks">
+        <span class="number" aria-label="第 22 講">22</span>
+        <div><h2 class="lecture-name">ネットワークプログラミング（後編）</h2><p class="topic">ネットワークと並行処理</p></div>
+      </li>
+      <li class="lecture" id="lecture-23" data-lecture="23" data-topic="networks">
+        <span class="number" aria-label="第 23 講">23</span>
+        <div><h2 class="lecture-name">並行プログラミング</h2><p class="topic">ネットワークと並行処理</p></div>
+      </li>
+      <li class="lecture" id="lecture-24" data-lecture="24" data-topic="networks">
+        <span class="number" aria-label="第 24 講">24</span>
+        <div><h2 class="lecture-name">同期：基礎</h2><p class="topic">ネットワークと並行処理</p></div>
+      </li>
+      <li class="lecture" id="lecture-25" data-lecture="25" data-topic="networks">
+        <span class="number" aria-label="第 25 講">25</span>
+        <div><h2 class="lecture-name">同期：応用</h2><p class="topic">ネットワークと並行処理</p></div>
+      </li>
+      <li class="lecture" id="lecture-26" data-lecture="26" data-topic="networks">
+        <span class="number" aria-label="第 26 講">26</span>
+        <div><h2 class="lecture-name">スレッドレベルの並列性</h2><p class="topic">ネットワークと並行処理</p></div>
+      </li>
+      <li class="lecture" id="lecture-27" data-lecture="27" data-topic="networks">
+        <span class="number" aria-label="第 27 講">27</span>
+        <div><h2 class="lecture-name">コンピューティングの未来</h2><p class="topic">ネットワークと並行処理</p></div>
+      </li>
+      </ol>
+    </div>
+  </main>
+  <footer class="footer">
+    <span>CSAPP Lab · 独立した非公式の学習プロジェクト</span>
+    <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html">CMU 15-213 2015年秋学期の講義日程</a>
+  </footer>
+</div>
+</body>
+</html>

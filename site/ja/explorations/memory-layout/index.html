@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="C の構造体のメンバを並べ替え、結果のメモリ配置を 1 バイトずつ確認します。">
+  <title>メモリ配置の実験 · CSAPP Lab</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../../explorations/related.css">
+  <link rel="stylesheet" href="../../../explorations/memory-layout/explorer.css">
+  <script type="module" src="../../../explorations/memory-layout/explorer.js"></script>
+  <!-- LOCALIZED EDITIONS -->
+  <link rel="alternate" hreflang="en" href="../../../explorations/memory-layout/">
+  <link rel="alternate" hreflang="ja" href="./">
+  <link rel="alternate" hreflang="x-default" href="../../../explorations/memory-layout/">
+  <!-- /LOCALIZED EDITIONS -->
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="../../" aria-label="CSAPP Lab ホーム"><span aria-hidden="true">&lt;&gt;</span>CSAPP Lab</a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="../../">ホーム</a><a href="../../lectures/">講義</a><span class="languages" role="group" aria-label="言語"><a lang="en" hreflang="en" href="../../../explorations/memory-layout/">EN</a><span aria-hidden="true">/</span><span aria-current="true" lang="ja">日本語</span></span>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="title-band">
+      <div><a class="crumb" href="../../#explorations">← 実験一覧</a>
+        <p class="label">実験 04 · 機械語</p>
+        <h1>メモリ配置の実験</h1>
+        <p class="lede">なぜ構造体は、メンバのサイズの合計より大きくなることがあるのでしょうか？</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="対応する講義">
+          <p class="label">対応する講義</p>
+          <ul>
+          <li><a href="../../lectures/#lecture-08">L08 · 機械語：データ</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <span class="badge">System V AMD64 · C</span>
+    </header>
+    <p id="fallback" class="fallback">メンバの並べ替えには JavaScript が必要です。x86-64 System V のこの例では、<code>uint8_t</code> の直後に <code>uint64_t</code> を宣言すると、間に 7 バイトのパディングが入ります。</p>
+    <div id="explorer" class="memory-atlas" hidden>
+      <article class="plate memory-plate" aria-labelledby="plate-title">
+        <div class="plate-head"><span class="figure-id">図版 04</span><span class="figure-id">1 マス = 1 バイト</span></div>
+        <h2 id="plate-title">構造体の配列を分解して見る</h2>
+        <p class="fine">各要素のメンバ構成は同じです。オフセットは左から右へ、上から下へ読みます。</p>
+        <div class="memory-controls">
+          <fieldset>
+            <legend>例を選ぶ</legend>
+            <button type="button" data-example="record">レコード</button>
+            <button type="button" data-example="sample">サンプル</button>
+          </fieldset>
+          <fieldset>
+            <legend>別の順序を試す</legend>
+            <button type="button" id="tighten">アラインメントの大きい順</button>
+            <button type="button" id="reset">順序を元に戻す</button>
+          </fieldset>
+        </div>
+        <dl class="measurements">
+          <div><dt>sizeof(struct)</dt><dd id="size"></dd></div>
+          <div><dt>alignof(struct)</dt><dd id="alignment"></dd></div>
+          <div><dt>配列要素の間隔</dt><dd id="stride"></dd></div>
+          <div><dt>メンバのデータ</dt><dd id="payload"></dd></div>
+          <div><dt>パディング</dt><dd id="padding"></dd></div>
+        </dl>
+        <figure class="byte-figure">
+          <div id="byte-maps"></div>
+          <ul class="byte-key" id="byte-key" aria-label="バイトの凡例"></ul>
+          <figcaption id="array-note" class="plate-caption"></figcaption>
+        </figure>
+        <table class="members">
+          <caption>宣言順 <span class="fine">· 単位はバイト</span></caption>
+          <thead><tr><th scope="col">メンバ</th><th scope="col">オフセット</th><th scope="col">サイズ</th><th scope="col">整列単位</th><th scope="col">並べ替え</th></tr></thead>
+          <tbody id="members"></tbody>
+        </table>
+      </article>
+      <aside class="memory-notes" aria-labelledby="notes-title">
+        <p class="label label--accent">読み解きのヒント</p>
+        <h2 id="notes-title">メンバを動かし、もう一度数える</h2>
+        <p class="fine">各メンバの開始オフセットは、そのアラインメントの倍数です。構造体自体の開始アドレスは、最も厳しいメンバのアラインメントに従います。</p>
+        <p id="result" class="memory-result" role="status"></p>
+        <p class="label">現在の C 宣言</p>
+        <pre><code id="source"></code></pre>
+        <details>
+          <summary>モデルの前提</summary>
+          <p>x86-64 System V（Linux LP64）の通常の C 構造体を扱います。固定幅の符号なし整数は自然境界に配置され、1 バイトは 8 ビットです。パッキング、ビットフィールド、アラインメント指定、入れ子の集成体は対象外です。C はパディングを許しますが、厳密なオフセットは ABI と宣言に依存します。パディングも記憶領域の一部で、必ずゼロになるわけではありません。</p>
+          <p><a href="https://refspecs.linuxfoundation.org/elf/x86_64-SysV-psABI.pdf">System V AMD64 ABI</a></p>
+        </details>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <span>CSAPP Lab · 独立した非公式の学習プロジェクト</span>
+    <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html">CMU 15-213 2015年秋学期の講義日程</a>
+  </footer>
+</div>
+</body>
+</html>

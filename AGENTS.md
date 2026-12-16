@@ -27,9 +27,10 @@
   follow CMU 15-213 Fall 2015 from Lecture 1. Do not create a page by default.
   Keep Cache Simulator as reference material for possible reuse at Lecture 12.
 
-- Site UI is English-only: pages, navigation, experiments, controls, status,
-  error/help text, and accessibility labels. Declare `lang="en"`. Keep numbers,
-  symbols and code samples intact. Do not copy untranslated UI into new labs.
+- English is the default edition at the existing URLs; Japanese mirrors it
+  under `site/ja/`. Keep lesson text, controls, status, errors, and accessible
+  labels complete in both editions. Do not translate code or mathematical
+  notation. Use the shared model and the existing localization generator.
 - The Cache Explorer replaces the former Experiment Preview. Keep its original
   Python experiment in the maintenance reference, not as a website dependency.
 

@@ -1,3 +1,4 @@
+import {T} from "../../i18n.js";
 import {examples, layout} from "./model.js";
 
 const el = id => document.getElementById(id);
@@ -18,14 +19,14 @@ function drawArray(model) {
     const start = number * model.stride;
     const panel = node("section", "array-item");
     panel.append(node("h3", "", "items[" + number + "]"),
-      node("p", "item-interval", "Array offsets " + start + "–" + (start + model.size - 1)));
+      node("p", "item-interval", T("Array offsets " + start + "–" + (start + model.size - 1), `配列内のオフセット ${start}–${start + model.size - 1}`)));
     const bytes = node("ol", "byte-grid");
     for (const [i, byte] of model.bytes.entries()) {
       const cell = node("li", "byte-cell byte-" + byte.kind);
-      const desc = byte.kind === "field" ? byte.name + ", byte " + (byte.index + 1)
-        : byte.kind === "tail" ? "Tail padding" : "Internal padding before " + byte.before;
+      const desc = byte.kind === "field" ? T(byte.name + ", byte " + (byte.index + 1), `${byte.name} の ${byte.index + 1} バイト目`)
+        : byte.kind === "tail" ? T("Tail padding", "末尾パディング") : T("Internal padding before " + byte.before, `${byte.before} の前の内部パディング`);
       const token = byte.kind === "field" ? letters.get(byte.name) : byte.kind === "tail" ? "▧" : "·";
-      cell.title = "Offset " + (start + i) + ": " + desc;
+      cell.title = T("Offset " + (start + i) + ": " + desc, `オフセット ${start + i}：${desc}`);
       if (byte.kind === "field") cell.dataset.field = byte.name;
       const offset = node("span", "cell-offset", String(start + i));
       const mark = node("b", "", token);
@@ -39,7 +40,7 @@ function drawArray(model) {
   }
   const key = el("byte-key");
   key.replaceChildren(...example.fields.map(f => node("li", "", letters.get(f.name) + " · " + f.name)),
-    node("li", "", "· Internal padding"), node("li", "", "▧ · Tail padding"));
+    node("li", "", T("· Internal padding", "· 内部パディング")), node("li", "", T("▧ · Tail padding", "▧ · 末尾パディング")));
 }
 
 function drawFields(model, focus) {
@@ -57,13 +58,13 @@ function drawFields(model, focus) {
       button.type = "button";
       button.dataset.move = direction;
       button.dataset.field = field.name;
-      button.setAttribute("aria-label", "Move " + field.name + " " + word);
+      button.setAttribute("aria-label", T("Move " + field.name + " " + word, `${field.name} を${word === "earlier" ? "前" : "後ろ"}へ移動`));
       button.setAttribute("aria-disabled", String(!order[i + direction]));
       button.addEventListener("click", () => {
         if (!order[i + direction]) return;
         const before = model.size;
         [order[i], order[i + direction]] = [order[i + direction], order[i]];
-        render("Moved " + field.name + " " + word + ".", before, {name:field.name,direction});
+        render(T("Moved " + field.name + " " + word + ".", `${field.name} を${word === "earlier" ? "前" : "後ろ"}へ移動しました。`), before, {name:field.name,direction});
       });
       controls.append(button);
     }
@@ -86,30 +87,30 @@ function render(action = "", before = null, focus = null) {
   drawArray(model);
   drawFields(model,focus);
   el("result").textContent = [action, before === null ? "" :
-    before === model.size ? "Size unchanged." : "Size changed from " + before + " to " + model.size + " bytes.",
-    "Field data stays at " + model.payload + " bytes. This order needs " + model.internalPadding +
-      " bytes of internal padding and " + model.tailPadding + " bytes of tail padding."].filter(Boolean).join(" ");
+    before === model.size ? T("Size unchanged.", "サイズは変わりません。") : T("Size changed from " + before + " to " + model.size + " bytes.", `サイズが ${before} バイトから ${model.size} バイトに変わりました。`),
+    T("Field data stays at " + model.payload + " bytes. This order needs " + model.internalPadding +
+      " bytes of internal padding and " + model.tailPadding + " bytes of tail padding.", `メンバのデータは ${model.payload} バイトのままです。この順序では内部パディングが ${model.internalPadding} バイト、末尾パディングが ${model.tailPadding} バイトです。`)].filter(Boolean).join(" ");
   el("array-note").textContent = model.tailPadding
-    ? "Without the " + model.tailPadding + " trailing padding bytes, the next element would begin at +" +
+    ? T("Without the " + model.tailPadding + " trailing padding bytes, the next element would begin at +" +
         (model.stride - model.tailPadding) + " instead of +" + model.stride +
-        ". That offset is not a multiple of " + model.alignment + ", the struct alignment."
-    : "The last field already ends on a multiple of the " + model.alignment +
-        "-byte struct alignment. The next element starts immediately at +" + model.stride + ".";
+        ". That offset is not a multiple of " + model.alignment + ", the struct alignment.", `末尾の ${model.tailPadding} バイトがなければ、次の要素は +${model.stride} ではなく +${model.stride - model.tailPadding} から始まります。これは構造体のアラインメント ${model.alignment} の倍数ではありません。`)
+    : T("The last field already ends on a multiple of the " + model.alignment +
+        "-byte struct alignment. The next element starts immediately at +" + model.stride + ".", `最後のメンバの直後が、構造体の ${model.alignment} バイト境界にそろっています。次の要素はすぐ +${model.stride} から始まります。`);
 }
 for (const b of document.querySelectorAll("[data-example]")) b.addEventListener("click", () => {
   example = examples.find(x => x.id === b.dataset.example);
   order = [...example.fields];
-  render("Loaded " + example.title + ".");
+  render(T("Loaded " + example.title + ".", `例「${example.title}」を読み込みました。`));
 });
 el("tighten").addEventListener("click", () => {
   const before = layout(order).size;
   const byType = new Map(layout(order).members.map(f => [f.type,f.alignment]));
   order.sort((a,b) => byType.get(b.type) - byType.get(a.type));
-  render("Ordered by decreasing alignment.", before);
+  render(T("Ordered by decreasing alignment.", "アラインメントの大きい順に並べ替えました。"), before);
 });
 el("reset").addEventListener("click", () => {
   order = [...example.fields];
-  render("Restored declaration order.");
+  render(T("Restored declaration order.", "元の宣言順に戻しました。"));
 });
 render();
 el("fallback").hidden = true;

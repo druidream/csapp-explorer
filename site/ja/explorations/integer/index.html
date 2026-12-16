@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ビットを切り替え、符号なしと 2 の補数の解釈を一つの図で比べます。">
+  <title>整数表現の実験 · CSAPP Lab</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../../explorations/integer/explorer.css">
+  <link rel="stylesheet" href="../../../explorations/related.css">
+  <script type="module" src="../../../explorations/integer/explorer.js"></script>
+  <!-- LOCALIZED EDITIONS -->
+  <link rel="alternate" hreflang="en" href="../../../explorations/integer/">
+  <link rel="alternate" hreflang="ja" href="./">
+  <link rel="alternate" hreflang="x-default" href="../../../explorations/integer/">
+  <!-- /LOCALIZED EDITIONS -->
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="../../" aria-label="CSAPP Lab ホーム"><span aria-hidden="true">&lt;&gt;</span>CSAPP Lab</a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="../../">ホーム</a>
+      <a href="../../lectures/">講義</a>
+      <span class="languages" role="group" aria-label="言語"><a lang="en" hreflang="en" href="../../../explorations/integer/">EN</a><span aria-hidden="true">/</span><span aria-current="true" lang="ja">日本語</span></span>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="title-band">
+      <div>
+        <a class="crumb" href="../../#explorations">← 実験一覧</a>
+        <p class="label">実験 01 · データ表現</p>
+        <h1>整数表現の実験</h1>
+        <p class="lede">なぜ同じビットパターンが異なる数を表せるのでしょうか？</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="対応する講義">
+          <p class="label">対応する講義</p>
+          <ul>
+          <li><a href="../../lectures/#lecture-02">L02 · ビット・バイト・整数（前編）</a></li>
+          <li><a href="../../lectures/#lecture-03">L03 · ビット・バイト・整数（後編）</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <span class="badge">インタラクティブ図版</span>
+    </header>
+    <p class="static-note" id="static-example">図版の操作には JavaScript が必要です。4 ビットの例では、 <code>1001</code> は、符号なしでは 9、2 の補数では −7 を表します。最上位ビットの寄与は、それぞれ +8 と −8 です。</p>
+    <div id="explorer" class="integer-atlas" hidden>
+      <section class="plate integer-plate" aria-labelledby="plate-title">
+        <div class="plate-head"><span class="figure-id">図版 01</span><span class="figure-id" id="plate-width">4 ビットレジスタ</span></div>
+        <div class="plate-intro">
+          <h2 id="plate-title">一つのパターン、二つの解釈</h2>
+          <p class="muted">任意のビットを切り替えます。二つの重みの行は、その位置のビットが 1 のとき値にどれだけ寄与するかを示します。</p>
+        </div>
+        <fieldset class="width-control">
+          <legend>ビット幅</legend>
+          <label><input type="radio" name="width" value="4" checked> 4 ビット</label>
+          <label><input type="radio" name="width" value="8"> 8 ビット</label>
+          <label><input type="radio" name="width" value="16"> 16 ビット</label>
+        </fieldset>
+        <div class="weight-legend">
+          <span><abbr title="符号なし">U</abbr> 符号なしの重み</span>
+          <span><abbr title="2 の補数">T</abbr> 2 の補数の重み</span>
+          <span class="msb-key">MSB = 最上位ビット</span>
+        </div>
+        <div id="bits" class="nibbles" aria-label="ビット切り替え"></div>
+        <dl class="readings" aria-label="現在のビットパターンの四つの表現">
+          <div><dt>2 進数</dt><dd id="binary"></dd></div>
+          <div><dt>16 進数</dt><dd id="hexadecimal"></dd></div>
+          <div><dt>符号なし</dt><dd id="unsigned"></dd></div>
+          <div><dt>2 の補数</dt><dd id="signed"></dd></div>
+        </dl>
+        <div class="action-band">
+          <fieldset class="step-control">
+            <legend>固定ビット幅での演算</legend>
+            <button type="button" data-step="1" aria-label="1 を加える">+1</button>
+            <button type="button" data-step="-1" aria-label="1 を引く">−1</button>
+          </fieldset>
+          <fieldset class="boundary-control">
+            <legend>境界値</legend>
+            <button type="button" data-preset="tmin" title="2 の補数の最小値">TMin</button>
+            <button type="button" data-preset="tmax" title="2 の補数の最大値">TMax</button>
+            <button type="button" data-preset="umax" title="符号なしの最大値">UMax</button>
+            <button type="button" data-preset="zero">ゼロ</button>
+          </fieldset>
+        </div>
+        <p class="plate-caption">最上位ビットは左端です。読みやすいよう 2 進数を 4 ビットずつ区切っています。空白は値に影響しません。</p>
+      </section>
+
+      <aside class="reading-notes" aria-labelledby="reading-title">
+        <p class="label label--accent">読み解きのヒント</p>
+        <h2 id="reading-title">何が変わった？</h2>
+        <div id="reading-status" role="status" aria-live="polite" aria-atomic="true">
+          <p id="transition" class="transition" hidden></p>
+          <p id="interpretation"></p>
+        </div>
+        <div class="contrast-note">
+          <h3>この図版の折り返しと C の違い</h3>
+          <p>+1 と −1 は、固定ビット幅のパターンに対して 2<sup>n</sup> を法として演算します。結果は符号なし、または 2 の補数で解釈できます。このモデルで符号付きの境界を越えられても、同じ演算が C で定義されているとは限りません。</p>
+          <p>標準 C では、符号付きの演算結果が結果型の表現範囲を超えると未定義動作になります。符号なし演算は、その結果型の最大値に 1 を足した数を法として計算されます。整数昇格によって結果型が変わることがあります。</p>
+          <a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf">C 言語の仕様：WG14 N1570（§6.2.5、§6.3.1.1、§6.5）</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <span>CSAPP Lab · 独立した非公式の学習プロジェクト</span>
+    <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html">CMU 15-213 2015年秋学期の講義日程</a>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="モデル上のキャッシュで各アドレスを追い、同じ配列を二つの順序で走査した結果を比べます。">
+  <title>キャッシュの実験 · CSAPP Lab</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../../explorations/related.css">
+  <link rel="stylesheet" href="../../../explorations/cache/explorer.css">
+  <script type="module" src="../../../explorations/cache/explorer.js"></script>
+  <!-- LOCALIZED EDITIONS -->
+  <link rel="alternate" hreflang="en" href="../../../explorations/cache/">
+  <link rel="alternate" hreflang="ja" href="./">
+  <link rel="alternate" hreflang="x-default" href="../../../explorations/cache/">
+  <!-- /LOCALIZED EDITIONS -->
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="../../" aria-label="CSAPP Lab ホーム"><span aria-hidden="true">&lt;&gt;</span>CSAPP Lab</a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="../../">ホーム</a><a href="../../lectures/">講義</a><span class="languages" role="group" aria-label="言語"><a lang="en" hreflang="en" href="../../../explorations/cache/">EN</a><span aria-hidden="true">/</span><span aria-current="true" lang="ja">日本語</span></span>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="title-band">
+      <div><a class="crumb" href="../../#explorations">← 実験一覧</a>
+        <p class="label">実験 06 · メモリ階層</p>
+        <h1>キャッシュの実験</h1>
+        <p class="lede">同じデータを読むのに、なぜキャッシュの挙動は大きく変わるのでしょうか？</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="対応する講義">
+          <p class="label">対応する講義</p>
+          <ul>
+          <li><a href="../../lectures/#lecture-11">L11 · メモリ階層</a></li>
+          <li><a href="../../lectures/#lecture-12">L12 · キャッシュメモリ</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <span class="badge">読み取り専用 · 1 階層</span>
+    </header>
+    <p id="fallback" class="static-note">図版の操作には JavaScript が必要です。初期構成では、行優先は 16 回中 12 回ヒットし、列優先は一度もヒットしません。アクセスするデータは同じです。</p>
+    <div id="explorer" class="cache-atlas" hidden>
+      <article class="plate cache-plate" aria-labelledby="plate-title">
+        <div class="plate-head"><span class="figure-id">図版 06</span><span class="figure-id">一度に一つの読み取り</span></div>
+        <h2 id="plate-title">アドレスがキャッシュに入るまでを追う</h2>
+        <div class="trace-controls">
+          <fieldset>
+            <legend>アクセス順</legend>
+            <button type="button" data-pattern="rows" aria-pressed="true">行優先</button>
+            <button type="button" data-pattern="columns" aria-pressed="false">列優先</button>
+            <button type="button" data-pattern="conflict" aria-pressed="false">競合する 2 アドレス</button>
+          </fieldset>
+          <details class="geometry-controls" open>
+            <summary>キャッシュ構成</summary>
+            <div class="selectors">
+              <label>容量 <select id="capacity"><option>16</option><option selected>32</option><option>64</option></select> B</label>
+              <label>ブロックサイズ <select id="block-size"><option>4</option><option>8</option><option selected>16</option></select> B</label>
+              <label>連想度 <select id="ways"></select></label>
+            </div>
+            <p class="fine" id="geometry"></p>
+          </details>
+        </div>
+        <figure class="comparison">
+          <figcaption><strong>二つの走査を最後まで比較</strong> <span class="fine">· それぞれ空の状態から開始</span></figcaption>
+          <div id="compare"></div>
+          <p class="fine" id="compare-note"></p>
+        </figure>
+        <fieldset class="runs">
+          <legend>トレースをたどる</legend>
+          <button id="back" type="button">← 1 ステップ戻る</button>
+          <button id="forward" type="button">1 ステップ進む →</button>
+          <button id="reset" type="button">リセット</button>
+          <span class="figure-id" id="counter"></span>
+          <ol id="trace-strip" class="trace-strip" aria-label="アクセス順のアドレス"></ol>
+        </fieldset>
+        <div class="read-status" aria-live="polite" aria-atomic="true">
+          <p id="read-summary" class="label"></p>
+          <p id="read-explanation"></p>
+        </div>
+        <div class="mapping">
+        <figure class="address-figure">
+          <figcaption><strong>アドレスの内訳</strong> <span id="address-state" class="fine"></span></figcaption>
+          <div id="bits" class="address-bits" aria-hidden="true"></div>
+          <dl id="fields" class="address-values"></dl>
+        </figure>
+        <figure id="matrix-figure">
+          <figcaption class="fine">行優先で格納した 4 × 4 の配列です。各マスにバイトアドレスを 16 進数で示します。</figcaption>
+          <table class="matrix" aria-label="バイトアドレスを示す 4 × 4 の行列" id="matrix"></table>
+          <p class="fine" id="matrix-note"></p>
+        </figure>
+        <p id="conflict-note" class="fine" hidden>0x00 と 0x20 を交互に読みます。初期構成では二つのブロックは同じセット 0 に入ります。2 ウェイにすると、両方のブロックを保持できます。</p>
+        </div>
+        <div class="cache-contents">
+          <table id="lines">
+            <caption>キャッシュの内容 <span class="fine">· 選択したステップの直後</span></caption>
+            <thead id="line-head"></thead>
+            <tbody id="line-body"></tbody>
+          </table>
+          <p class="fine">V は有効ビットです。枠付きのマスは、選択中のアクセスが使ったウェイです。</p>
+        </div>
+        <dl id="counts" class="counts" aria-label="トレースの集計"></dl>
+      </article>
+      <aside class="cache-notes" aria-labelledby="notes-title">
+        <p class="label label--accent">同じデータ、異なる順序</p>
+        <h2 id="notes-title">配列をたどる</h2>
+        <p class="fine">行を一つずつ読む場合と、列を上から下へ読む場合を比べます。どちらも同じ 16 要素を読み、変わるのは順序だけです。</p>
+        <p class="fine comparison-hint">違いを見やすくするには、容量 32 B、ブロック 16 B、1 ウェイに設定します。「競合する 2 アドレス」では、ウェイ数を増やすと別の種類のミスが消える様子を観察できます。</p>
+        <details class="cache-method">
+          <summary>このモデルでのミスの分類</summary>
+          <dl>
+            <dt>初回（compulsory）</dt><dd>トレース内で、そのメモリブロックに初めてアクセスした場合です。</dd>
+            <dt>容量</dt><dd>再訪したブロックが、容量とブロックサイズが同じ完全連想 LRU の参照キャッシュでもミスする場合です。</dd>
+            <dt>競合（conflict）</dt><dd>再訪したブロックが、このキャッシュではミスし、参照キャッシュではヒットする場合です。</dd>
+          </dl>
+          <p>参照キャッシュにも、このキャッシュでヒットする読み取りを含め、すべてのアドレスを同じ順序で入力します。この分類はモデル上で観測したミスに対するもので、実機の測定値ではありません。</p>
+        </details>
+        <details class="cache-method">
+          <summary>モデル化していないこと</summary>
+          <p>最初は空の、単一のデータキャッシュです。バイトアドレスを使い、ブロックは境界にそろえ、各セット内では最も長く参照されていないラインを置換します（LRU）。容量に含めるのはデータだけで、タグや管理情報は含めません。各ステップでは単一ブロック内に収まる 4 バイトの要素または検証用ワードを読み取ります。書き込み、プリフェッチ、他のキャッシュ階層、サイクル時間は扱いません。</p>
+        </details>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <span>CSAPP Lab · 独立した非公式の学習プロジェクト</span>
+    <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html">CMU 15-213 2015年秋学期の講義日程</a>
+  </footer>
+</div>
+</body>
+</html>

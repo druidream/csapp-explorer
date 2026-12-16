@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="実際の x86-64 の呼び出しと復帰を 1 命令ずつ追います。">
+  <title>スタックフレームの実験 · CSAPP Lab</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../../explorations/related.css">
+  <link rel="stylesheet" href="../../../explorations/stack-frame/explorer.css">
+  <script type="module" src="../../../explorations/stack-frame/explorer.js"></script>
+  <!-- LOCALIZED EDITIONS -->
+  <link rel="alternate" hreflang="en" href="../../../explorations/stack-frame/">
+  <link rel="alternate" hreflang="ja" href="./">
+  <link rel="alternate" hreflang="x-default" href="../../../explorations/stack-frame/">
+  <!-- /LOCALIZED EDITIONS -->
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="../../" aria-label="CSAPP Lab ホーム"><span aria-hidden="true">&lt;&gt;</span>CSAPP Lab</a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="../../">ホーム</a><a href="../../lectures/">講義</a><span class="languages" role="group" aria-label="言語"><a lang="en" hreflang="en" href="../../../explorations/stack-frame/">EN</a><span aria-hidden="true">/</span><span aria-current="true" lang="ja">日本語</span></span>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="title-band">
+      <div><a class="crumb" href="../../#explorations">← 実験一覧</a>
+        <p class="label">実験 03 · 機械語</p>
+        <h1>スタックフレームの実験</h1>
+        <p class="lede">関数が別の関数を呼ぶとき、実際に何が起きるのでしょうか？</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="対応する講義">
+          <p class="label">対応する講義</p>
+          <ul>
+          <li><a href="../../lectures/#lecture-07">L07 · 機械語：手続き</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <span class="badge">x86-64 の実験</span>
+    </header>
+    <p id="fallback" class="stack-fallback">トレースの再生には JavaScript が必要です。この実例では、<code>call</code> が次の命令のアドレスをプッシュして <code>add_one</code> に制御を移します。<code>ret</code> はそのアドレスをスタックから取り出して呼び出し側に戻ります。</p>
+    <section id="explorer" class="plate stack-plate" aria-labelledby="plate-title" hidden>
+      <div class="plate-head"><span class="figure-id">図版 03</span><span class="figure-id">Linux x86-64 実機で記録したトレース</span></div>
+      <div class="plate-intro">
+        <div><h2 id="plate-title">戻りアドレスを追う</h2>
+          <p class="muted">呼び出し側が <code>add_one</code> に 41 を渡します。この固定トレースでは、関数が 42 を返し、どこで実行が再開するかを観察できます。</p>
+        </div>
+        <div class="step-controls" aria-label="トレース操作">
+          <button type="button" id="reset">リセット</button>
+          <button type="button" id="back">← 1 ステップ戻る</button>
+          <button type="button" id="forward">1 ステップ進む →</button>
+        </div>
+      </div>
+      <div id="summary" class="step-summary" role="status" aria-live="polite" aria-atomic="true">
+        <p id="step-count" class="figure-id"></p>
+        <p id="step-note"></p>
+        <p id="pc-now" class="fine"></p>
+      </div>
+      <div class="trace-layout">
+        <section class="listing-panel" aria-labelledby="listing-title">
+          <h3 id="listing-title">命令一覧</h3>
+          <p class="fine">「次」はこれから実行する命令、「実行済み」は直前の命令です。AT&amp;T 構文では、ソースが先、宛先が後に来ます。</p>
+          <div id="listing"></div>
+        </section>
+        <section class="state-panel" aria-labelledby="state-title">
+          <h3 id="state-title">レジスタとスタック</h3>
+          <dl id="registers" class="registers"></dl>
+          <p class="fine address-note"><strong>S</strong> は <code>caller</code> の入口での <code>%rsp</code> の値です。各行は 8 バイトです。上ほどアドレスが大きく、プッシュするとスタックは小さいアドレスの方向へ伸びます。</p>
+          <table class="stack-table">
+            <caption class="label">スタック上のサンプルワード</caption>
+            <thead><tr><th scope="col">アドレス</th><th scope="col">格納ワード</th><th scope="col">位置</th></tr></thead>
+            <tbody id="stack-slots"></tbody>
+          </table>
+          <p class="fine">ポップしたワードの値がメモリに残ることがあります。この例では、<code>%rsp</code> よりアドレスの小さい行は有効なスタックの範囲外です。</p>
+        </section>
+      </div>
+      <p class="plate-caption">「1 命令戻る」と「リセット」は記録済みの状態を再表示します。CPU が逆向きに動いたり、新たなアセンブリを実行したりするわけではありません。</p>
+    </section>
+    <aside class="stack-notes" aria-labelledby="notes-title">
+      <p class="label label--accent">読み解きのヒント</p>
+      <h2 id="notes-title">命令、ABI、この実例の違い</h2>
+      <ul>
+        <li><strong>x86-64 の命令です。</strong> この近距離の <code>call</code> は次の命令のアドレスをプッシュし、 <code>ret</code> はスタックから復帰先を取り出します。 <code>%rsp</code> は、この命令列では 8 バイトずつ変化します。</li>
+        <li><strong>System V AMD64 ABI。</strong> この例では最初の整数引数を <code>%edi</code>（<code>%rdi</code> の下位 32 ビット）で渡し、整数の戻り値を <code>%eax</code> で返します。呼び出し側は呼び出し前にスタックを 16 バイト境界にそろえます。戻りアドレスがプッシュされるため、呼び出された関数の入口では <code>%rsp + 8</code> が 16 バイト境界にそろっています。</li>
+        <li><strong>フレームポインタを使う一例であり、共通の配置ではありません。</strong> この手書きの関数は、 <code>%rbp</code> を保存し、フレームポインタとして使います。コンパイラはこれを省略したり、別の配置を選んだり、関数をインライン化して呼び出し自体をなくしたりできます。表示するスタックは 4 ワードだけです。</li>
+      </ul>
+      <a href="https://refspecs.linuxfoundation.org/elf/x86_64-SysV-psABI.pdf">System V AMD64 ABI、§3.2</a>
+    </aside>
+  </main>
+  <footer class="footer">
+    <span>CSAPP Lab · 独立した非公式の学習プロジェクト</span>
+    <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html">CMU 15-213 2015年秋学期の講義日程</a>
+  </footer>
+</div>
+</body>
+</html>

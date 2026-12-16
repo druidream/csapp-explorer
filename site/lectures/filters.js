@@ -1,3 +1,4 @@
+import {T} from "../i18n.js";
 "use strict";
 
 const rail = document.querySelector(".filter-rail");
@@ -26,8 +27,8 @@ function updateLectures() {
     button.setAttribute("aria-pressed", String(button.dataset.selectTopic === topic));
   }
   counter.textContent = matches
-    ? `${matches} of ${lectures.length} lectures shown.`
-    : "No lectures match. Try another term or choose All lectures.";
+    ? T(`${matches} of ${lectures.length} lectures shown.`, `全 ${lectures.length} 講のうち ${matches} 講を表示中。`)
+    : T("No lectures match. Try another term or choose All lectures.", "該当する講義がありません。別の語で検索するか、「すべての講義」を選んでください。");
 }
 
 for (const button of topicButtons) {
