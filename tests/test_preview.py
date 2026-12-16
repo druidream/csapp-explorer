@@ -82,12 +82,12 @@ class PreviewTests(unittest.TestCase):
                 )
 
     def test_page_links_and_stylesheets_resolve(self):
-        for route in ("/", "/lectures/", "/labs/cache/", "/explorations/integer/", "/explorations/floating-point/"):
+        for route in ("/", "/lectures/", "/labs/cache/", "/explorations/integer/", "/explorations/floating-point/", "/explorations/stack-frame/"):
             for ref in Document(self.get(route)).references:
                 parsed = urlsplit(ref)
                 if parsed.netloc:
                     self.assertEqual(parsed.scheme, "https")
-                    self.assertIn(parsed.hostname, {"www.cs.cmu.edu", "www.open-std.org", "standards.ieee.org"})
+                    self.assertIn(parsed.hostname, {"www.cs.cmu.edu", "www.open-std.org", "standards.ieee.org", "refspecs.linuxfoundation.org"})
                     continue
                 self.assertFalse(ref.startswith("/"), "Use Pages-project-relative assets and links")
                 with self.subTest(route=route, ref=ref):
@@ -119,6 +119,28 @@ class PreviewTests(unittest.TestCase):
         self.assertIn("../../lectures/#lecture-03", refs)
         self.assertIn("model.js", self.get("/explorations/integer/explorer.js"))
         self.assertIn("function interpret", self.get("/explorations/integer/model.js"))
+
+    def test_lecture_sources_are_next_to_exploration_titles(self):
+        home = self.get("/")
+        for fragment, name in [
+            ("lecture-02", "Bits, Bytes, and Ints: Part 1"),
+            ("lecture-03", "Bits, Bytes, and Ints: Part 2"),
+            ("lecture-04", "Floating Point"),
+            ("lecture-07", "Machine Programming: Procedures"),
+        ]:
+            self.assertIn("lectures/#"+fragment, Document(home).references)
+            self.assertIn(name, home)
+        for slug, ids in [("integer",[2,3]),("floating-point",[4]),("stack-frame",[7])]:
+            page = self.get("/explorations/"+slug+"/")
+            header = page.split('<header class="title-band">',1)[1].split("</header>",1)[0]
+            self.assertIn('aria-label="Lecture sources"',header)
+            self.assertEqual(page.count('aria-label="Lecture sources"'),1)
+            self.assertNotIn('class="related-lectures"',page)
+            for n in ids:
+                self.assertIn(f"../../lectures/#lecture-{n:02d}",Document(header).references)
+        lectures = self.get("/lectures/")
+        self.assertIn('id="lecture-07"',lectures)
+        self.assertIn("../explorations/stack-frame/",Document(lectures).references)
 
     def test_unregistered_lab_returns_404(self):
         with self.assertRaises(HTTPError) as caught:

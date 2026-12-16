@@ -11,11 +11,41 @@ Fetching via the connector is not the same as an authenticated Git CLI session.
 2. Check `git status --short --branch`, then fast-forward only from the remote.
    Stop on divergence or someone else's changes.
 3. Read README, AGENTS.md, this page, the target lab notes, and recent commits.
-4. Run the README test command and launch the preview. Change only the agreed lab.
+4. Run the [local test command](#run-and-test) and launch the preview. Change only the agreed scope.
 5. Record the actual test result locally. After publishing a tested milestone, verify
    the remote ref, and record its SHA and Japan-local push date in the Activity.
    A local-only commit is not a remote source of truth. If it cannot be pushed
    yet, preserve a private Git bundle checkpoint and say so.
+
+## Run and test
+
+Python 3.10+ runs the preview server and test harness. Node.js 20+ runs the
+browser model tests. The Linux x86-64 native trace check additionally uses a
+C compiler and GNU binutils (already on the CI runner). The website itself
+needs no packages.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+# Open http://127.0.0.1:8000/
+python3 -m unittest discover -s tests -v
+```
+
+## Repository layout
+
+- `site/`: published static files; `site/lectures/` holds the Fall 2015 course index.
+- `site/explorations/`: interactive Explorations. The Cache Experiment Preview
+  remains under `site/labs/`.
+- `tests/`: served-site checks, model tests, and the related-lecture generator.
+- `docs/`: maintenance notes, [Systems Atlas visual foundation](VISUAL_FOUNDATION.md),
+  and the [Cache reference notes](CACHE_SIMULATOR.md).
+
+## Deploy the website
+
+The public repository publishes only `site/` via the
+`Test and deploy GitHub Pages` workflow. A normal push to `main` triggers its
+tests; an Actions Bot release explicitly dispatches it after a verified
+fast-forward. Pages deploys only after the tests pass and only from public
+`main`, using standard GitHub-hosted runners.
 
 ## Add a lab
 
@@ -30,7 +60,8 @@ examples; link to course materials rather than republishing them.
 Edit `docs/explorations.json` and run `python3 tests/course_links.py --write`
 when changing the links. This one catalog supports several lectures per
 exploration and several explorations per lecture; an empty list is valid.
-The generated bidirectional links are ordinary HTML and work without
+The generated links appear in homepage rows, detail headers, and the lecture
+index. They are ordinary HTML and work without
 JavaScript. CI checks them against the catalog; the published site has no
 database, metadata fetch, or build-time dependency beyond the existing tests.
 
@@ -67,6 +98,11 @@ publishes a personal email. When testing a new write path, verify identity
 before updating main. Recheck the deployed commit, test run and live website
 after release. If identity cannot be kept private, stage validated changes
 and report the authorization blocker rather than publishing them anyway.
+
+## Native example verification
+
+[Stack Frame capture notes](STACK_FRAME_CAPTURE.md) explain how CI records and
+checks the original x86-64 example. No compiler or debugger runs in the browser.
 
 ## Website language and existing reference pages
 

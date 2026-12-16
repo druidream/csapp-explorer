@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CSAPP Lab</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="explorations/related.css">
 
 </head>
 <body>
@@ -70,21 +71,54 @@
       </section>
       </div>
     </section>
-    <section class="reference" id="explorations" aria-labelledby="explorations-heading">
+    <section class="reference" id="explorations" data-exploration="integer" aria-labelledby="explorations-heading">
       <div>
         <p class="label">Exploration 01 · Representation</p>
         <h2 id="explorations-heading">Integer Representation</h2>
         <p>Flip a bit and compare the two readings of the same pattern.</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="Lecture sources">
+          <p class="label">Lecture sources</p>
+          <ul>
+          <li><a href="lectures/#lecture-02">L02 · Bits, Bytes, and Ints: Part 1</a></li>
+          <li><a href="lectures/#lecture-03">L03 · Bits, Bytes, and Ints: Part 2</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
       </div>
       <a class="cta" href="explorations/integer/">Open the explorer <span aria-hidden="true">→</span></a>
     </section>
-    <section class="reference" aria-labelledby="floating-point-heading">
+    <section class="reference" aria-labelledby="floating-point-heading" data-exploration="floating-point">
       <div>
         <p class="label">Exploration 02 · Representation</p>
         <h2 id="floating-point-heading">Floating Point</h2>
         <p>Walk the binary16 number line and see how the gaps change with scale.</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="Lecture sources">
+          <p class="label">Lecture sources</p>
+          <ul>
+          <li><a href="lectures/#lecture-04">L04 · Floating Point</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
       </div>
       <a class="cta" href="explorations/floating-point/">Open the floating-point explorer <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="reference" aria-labelledby="stack-frame-heading" data-exploration="stack-frame">
+      <div>
+        <p class="label">Exploration 03 · Machine programming</p>
+        <h2 id="stack-frame-heading">Stack Frame</h2>
+        <p>Step through one real function call and follow the return address.</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="Lecture sources">
+          <p class="label">Lecture sources</p>
+          <ul>
+          <li><a href="lectures/#lecture-07">L07 · Machine Programming: Procedures</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <a class="cta" href="explorations/stack-frame/">Open the stack frame explorer <span aria-hidden="true">→</span></a>
     </section>
     <aside class="reference" aria-label="Available experiment preview">
       <div><p class="label">Lecture 12 · Experiment Preview</p><p>The same matrix, two traversal orders. What happens to cache locality?</p></div>

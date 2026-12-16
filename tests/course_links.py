@@ -10,6 +10,10 @@ ROW = re.compile(
     r'(?P<body>.*?)</li>', re.S,
 )
 RELATED = re.compile(r"<!-- RELATED-LECTURES:START -->.*?<!-- RELATED-LECTURES:END -->", re.S)
+HOME_ROW = re.compile(
+    r'(?P<open><section class="reference"[^>]* data-exploration="(?P<slug>[a-z0-9-]+)"[^>]*>)'
+    r'(?P<body>.*?)(?P<close></section>)', re.S,
+)
 REVERSE = re.compile(r'\n[ \t]*<!-- EXPLORATIONS:START -->.*?<!-- EXPLORATIONS:END -->', re.S)
 
 
@@ -57,21 +61,40 @@ def rendered(root):
                      + links + '\n        </div>\n        <!-- EXPLORATIONS:END -->')
         return start + body + "\n      </li>"
 
-    pages = {p: ROW.sub(lecture_row, original)}
-    for slug, info in catalog.items():
-        page = root / "site/explorations" / slug / "index.html"
+    def source_links(html, slug, prefix):
         links = "\n".join(
-            f'        <li><a href="../../lectures/#lecture-{n:02d}">L{n:02d} · {escape(titles[n])}</a></li>'
-            for n in sorted(info["lectures"])
+            f'          <li><a href="{prefix}lectures/#lecture-{n:02d}">L{n:02d} · {escape(titles[n])}</a></li>'
+            for n in sorted(catalog[slug]["lectures"])
         )
         section = ('<!-- RELATED-LECTURES:START -->\n'
-                   '    <nav class="related-lectures" aria-label="Related lectures">\n'
-                   '      <h2>Related Lectures</h2>\n      <ul>\n'
-                   + links + '\n      </ul>\n    </nav>\n    <!-- RELATED-LECTURES:END -->')
-        replaced, count = RELATED.subn(lambda _: section, page.read_text(encoding="utf-8"))
+                   '        <nav class="lecture-sources" aria-label="Lecture sources">\n'
+                   '          <p class="label">Lecture sources</p>\n'
+                   '          <ul>\n' + links + '\n          </ul>\n'
+                   '        </nav>\n        <!-- RELATED-LECTURES:END -->'
+                   if links else '<!-- RELATED-LECTURES:START --><!-- RELATED-LECTURES:END -->')
+        replaced, count = RELATED.subn(lambda _: section, html)
         if count != 1:
-            raise ValueError(f"Expected one Related Lectures marker in {slug}")
-        pages[page] = replaced
+            raise ValueError(f"Expected exactly one Lecture Sources marker in {slug}")
+        return replaced
+
+    pages = {p: ROW.sub(lecture_row, original)}
+    homepage = root / "site/index.html"
+    seen = []
+
+    def home_row(row):
+        slug = row["slug"]
+        if slug not in catalog or slug in seen:
+            raise ValueError(f"Unknown or duplicate homepage Exploration: {slug}")
+        seen.append(slug)
+        return row["open"] + source_links(row["body"], slug, "") + row["close"]
+
+    pages[homepage] = HOME_ROW.sub(home_row, homepage.read_text(encoding="utf-8"))
+    if set(seen) != set(catalog):
+        raise ValueError("Each catalog Exploration requires a homepage row")
+
+    for slug in catalog:
+        page = root / "site/explorations" / slug / "index.html"
+        pages[page] = source_links(page.read_text(encoding="utf-8"), slug, "../../")
     return pages
 
 
