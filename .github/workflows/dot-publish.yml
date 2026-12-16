@@ -24,7 +24,7 @@ env:
 
     REPO = "druidream/csapp-lab"
     OWNER = 7624568
-    TITLE = "Dot release request v1"
+    TITLE = "Dot release request v2"
     BOT = {"name": "github-actions[bot]",
            "email": "41898282+github-actions[bot]@users.noreply.github.com"}
     BOT_ID = 41898282
@@ -36,6 +36,17 @@ env:
     MAX_FILE_BYTES = 1_000_000
     MAX_TREE_BYTES = 8_000_000
     PROMOTE_BRANCH = "main"
+    MAX_REQUEST_BYTES = 1500
+    MAX_SUBJECT = 72
+    MAX_BODY = 720
+    MAX_BODY_LINES = 10
+    MAX_BODY_LINE = 88
+    CONVENTIONAL = re.compile(
+        r"(?:feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)"
+        r"(?:\([a-z0-9]+(?:[/-][a-z0-9]+)*\))?!?: [A-Za-z0-9].*"
+    )
+    MESSAGE_TEXT = re.compile(r"[A-Za-z0-9 .,:;!?()/#_+*=\[\]'\x22%&-]+")
+    TRAILER = re.compile(r"\s*[A-Za-z][A-Za-z0-9-]*\s*:")
     COAUTHOR = "Co-authored-by: OpenAI Dot <noreply@openai.com>"
 
 
@@ -83,6 +94,26 @@ env:
         return d
 
 
+    def commit_message(value):
+        need(type(value) is dict and value.keys() in ({"subject"}, {"subject", "body"}),
+             "Invalid message fields")
+        subject = value["subject"]
+        need(type(subject) is str and 1 <= len(subject) <= MAX_SUBJECT
+             and subject == subject.strip() and CONVENTIONAL.fullmatch(subject)
+             and MESSAGE_TEXT.fullmatch(subject), "Invalid Conventional Commit subject")
+        body = value.get("body", "")
+        need(type(body) is str and len(body) <= MAX_BODY and body == body.strip()
+             and ("body" not in value or bool(body)), "Invalid commit body")
+        if body:
+            lines = body.split("\n")
+            need(len(lines) <= MAX_BODY_LINES and "\n\n\n" not in body
+                 and all(not line or (len(line) <= MAX_BODY_LINE and line == line.strip()
+                         and MESSAGE_TEXT.fullmatch(line) and not TRAILER.match(line))
+                         for line in lines), "Invalid commit body lines")
+        # This is data for the Git API. Do not interpolate it into shell or Actions outputs.
+        return subject + ("\n\n" + body if body else "") + "\n\n" + COAUTHOR
+
+
     def request(event):
         repo, issue = event.get("repository", {}), event.get("issue", {})
         need(repo.get("full_name") == REPO and repo.get("private") is False
@@ -93,7 +124,8 @@ env:
         number = issue.get("number")
         need(type(number) is int and 0 < number < 10**9, "Invalid issue number")
         body = issue.get("body")
-        need(isinstance(body, str) and len(body) <= 500, "Invalid request body")
+        need(type(body) is str and body.isascii() and len(body) <= MAX_REQUEST_BYTES,
+             "Invalid request body size or encoding")
         try:
             data = json.loads(body, object_pairs_hook=unique_json)
         except ValueError:
@@ -101,7 +133,7 @@ env:
         need(isinstance(data, dict), "Invalid request object")
         mode = data.get("mode")
         need(mode in ("probe", "publish"), "Unsupported mode")
-        fields = {"mode", "base", "tree"}
+        fields = {"mode", "base", "tree", "message"}
         if mode == "publish":
             fields |= {"candidate", "probe_issue"}
             need(type(data.get("probe_issue")) is int and 0 < data["probe_issue"] < number,
@@ -109,7 +141,7 @@ env:
         need(data.keys() == fields, "Unexpected or missing request fields")
         for k in fields & {"base", "tree", "candidate"}:
             need(isinstance(data[k], str) and SHA.fullmatch(data[k]), f"Invalid {k} SHA")
-        return data | {"issue": number}
+        return data | {"issue": number, "commit_message": commit_message(data["message"])}
 
 
     def probe_branch(number):
@@ -193,7 +225,7 @@ env:
             need((c.get(role) or {}).get("id") == BOT_ID
                  and (c.get(role) or {}).get("login") == "github-actions[bot]"
                  and inner.get(role, {}).get("email") == BOT["email"], "Bot attribution not verified")
-        need(inner.get("message", "").splitlines()[-1:] == [COAUTHOR], "Missing AI co-author trailer")
+        need(inner.get("message") == cfg["commit_message"], "Commit message differs from request")
         return c
 
 
@@ -218,7 +250,7 @@ env:
                 verified_bot_commit(api, existing, cfg)
                 return existing, False
             c = api("POST", "/git/commits", {
-                "message": "Submit tested CSAPP Lab update\n\n" + COAUTHOR,
+                "message": cfg["commit_message"],
                 "tree": cfg["tree"], "parents": [cfg["base"]], "author": BOT, "committer": BOT,
             })
             oid = c.get("sha", "")
@@ -242,6 +274,7 @@ env:
     def dispatch(api, cfg, attempt="1"):
         need(cfg["mode"] == "publish" and head(api) == cfg["candidate"],
              "main is no longer the reviewed deployment commit")
+        verified_bot_commit(api, cfg["candidate"], cfg)
         path = f"/actions/workflows/pages.yml/runs?head_sha={cfg['candidate']}&per_page=10"
         runs = api("GET", path).get("workflow_runs", [])
         if any(run.get("head_sha") == cfg["candidate"] for run in runs):
@@ -293,7 +326,7 @@ jobs:
     if: >-
       github.repository == 'druidream/csapp-lab' &&
       github.event.repository.private == false &&
-      github.event.issue.title == 'Dot release request v1' &&
+      github.event.issue.title == 'Dot release request v2' &&
       github.event.issue.user.id == 7624568 &&
       github.event.sender.id == 7624568 &&
       github.triggering_actor == 'druidream'
