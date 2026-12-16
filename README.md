@@ -1,8 +1,7 @@
 # CSAPP Lab
 
-A growing collection of browser-based experiments for computer systems. The first
-candidate is a Cache Simulator; this commit is a previewable project baseline,
-not an implementation of the browser simulator.
+A growing collection of browser-based experiments for computer systems. This is a previewable project baseline. No experiment has been selected for
+implementation yet.
 
 ## Run or test
 
@@ -17,7 +16,25 @@ python3 -m unittest discover -s tests -v
 - `site/` is the static web root. Each experiment owns a folder under `site/labs/`.
 - `tests/` checks the served site. Add model vectors and behavior tests per lab.
 - [Project handoff](docs/MAINTENANCE.md) explains how to resume from a clean clone.
-- [Cache candidate](docs/CACHE_SIMULATOR.md) records scope and reuse decisions.
+- [Cache reference experiment](docs/CACHE_SIMULATOR.md) is preserved for review at Lecture 12, not selected as the first experiment.
 
-No hosted service, paid dependencies, or GitHub Actions are needed for this
-baseline. No public deployment or license grant is implied by this prototype.
+## Deployment
+
+Once the repository is public and GitHub Pages is set to **GitHub Actions**,
+updates to `main` run the preview tests and deploy `site/` only if they pass.
+Use **Actions → Test and deploy GitHub Pages → Run workflow** for the first
+deployment after enabling Pages. The workflow skips private repositories and
+non-main branches and uses standard GitHub-hosted runners.
+
+## Acknowledgments
+
+Thanks to Carnegie Mellon University's
+[15-213: Introduction to Computer Systems](https://www.cs.cmu.edu/~213/) for
+inspiring this independent educational project. CSAPP Lab is unofficial and
+is not affiliated with or endorsed by Carnegie Mellon University. The site
+does not distribute CMU course materials.
+
+## License
+
+Project source is available under the [BSD 3-Clause License](LICENSE). This
+license does not apply to external course materials linked from the project.

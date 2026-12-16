@@ -1,7 +1,10 @@
-# Cache Simulator candidate
+# Cache Simulator reference for Lecture 12
 
-**First learning question:** Why does swapping two matrix loops change the hit
+**Possible learning question:** Why does swapping two matrix loops change the hit
 rate when the same elements are read?
+
+This is a deferred candidate, not a selected implementation or the first
+pilot. Revisit it only at Lecture 12, after the owner selects scope.
 
 Use the completed Python experiment as a reference implementation, not as a
 browser dependency. The previous project's `cachesim/model.py` separates
@@ -11,7 +14,7 @@ first lab needs to a dependency-free JavaScript module with a UI adapter. Keep
 the full Python sweep, report rendering, and raw data outside the initial web
 build; no Python service or browser package feed is needed.
 
-## First slice and test contract
+## Candidate slice and test contract
 
 - Compare row-major and column-major passes over one 64×64 row-major matrix;
   each element occupies four bytes. Show the next address, set, hit or miss,
