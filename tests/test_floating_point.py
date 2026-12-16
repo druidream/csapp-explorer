@@ -14,7 +14,7 @@ const src = await readFile("site/explorations/floating-point/model.js");
 const modelId = "data:text/javascript;base64," + src.toString("base64");
 const {decode, display, adjacent, gap, midpointDecimal} = await import(modelId);
 const lineSrc = (await readFile("site/explorations/floating-point/line.js", "utf8")).replace("./model.js", modelId);
-const {localLine,gapPosition,tickLabel} = await import("data:text/javascript;base64," + Buffer.from(lineSrc).toString("base64"));
+const {viewport,visibleValues,coordinate,axisTicks,resize,pan,nearestVisible,gapPosition,tickLabel} = await import("data:text/javascript;base64," + Buffer.from(lineSrc).toString("base64"));
 const rows = [];
 for (let bits = 0; bits <= 0xFFFF; bits++) {
   const d = decode(bits), prev = adjacent(bits, -1), next = adjacent(bits, 1);
@@ -23,10 +23,23 @@ for (let bits = 0; bits <= 0xFFFF; bits++) {
     next === null ? null : gap(bits, next),
     next === null ? null : midpointDecimal(bits, next)]);
 }
-const charts = rows.map((row, bits) => [localLine(bits),
-  gapPosition(row[5]),gapPosition(row[6])]);
+const fixtures = [[1,2**18],[1024,2**18],[2,2**18],[-2,2**18],[2**-14,16],[0,16],
+  [65504,4],[-65504,2**29],[32768,2**33],[0,2**41],[2**-20,4],[63728,4096]];
+let seed = 17;
+for (let i=0; i<400; i++) {
+  seed = (Math.imul(seed,1664525)+1013904223)>>>0;
+  const d = decode(seed >>> 16);
+  if (d.ticks !== null) fixtures.push([d.ticks/2**24,2**(2+seed%24)]);
+}
+const charts = fixtures.map(([center,span]) => {
+  const view = viewport(center*2**24,span);
+  return [view, visibleValues(view).map(p=>[p.ticks,coordinate(p.ticks,view)]), axisTicks(view),
+    resize(view,-1), resize(view,1), pan(view,-1), pan(view,1),
+    nearestVisible(view,.61)?.ticks ?? null];
+});
+const gaps = rows.map(row=>[gapPosition(row[5]),gapPosition(row[6])]);
 const labels = [0, 1, -1, 1024, 1025, 2 ** 24, 1025 * 2 ** 14, 1025 * 2 ** 24].map(tickLabel);
-process.stdout.write(JSON.stringify({rows, charts, labels}));
+process.stdout.write(JSON.stringify({rows, charts, gaps, labels}));
 """
 
 
@@ -58,7 +71,7 @@ class FloatingPointOracleTests(unittest.TestCase):
         if proc.returncode:
             raise RuntimeError(proc.stderr)
         raw = json.loads(proc.stdout)
-        cls.actual, cls.charts, cls.labels = raw["rows"], raw["charts"], raw["labels"]
+        cls.actual, cls.charts, cls.labels, cls.gaps = raw["rows"], raw["charts"], raw["labels"], raw["gaps"]
         cls.values = [v[0] for v in struct.iter_unpack(">e", bytes(
             b for i in range(65536) for b in (i >> 8, i & 255)
         ))]
@@ -117,36 +130,36 @@ class FloatingPointOracleTests(unittest.TestCase):
             with self.subTest(hex=hex(bits)):
                 self.assertEqual(self.actual[bits][3:7], [prev,nxt,lg,hg])
 
-    def test_scaled_coordinates_and_absolute_gaps_for_every_encoding(self):
-        for bits, x in enumerate(self.values):
-            points, left, right = self.charts[bits]
-            if not math.isfinite(x):
-                self.assertEqual((points, left, right), ([], None, None), hex(bits))
-                continue
-            i = self.positions[x]
-            neighbors = [(role, self.ordered[i + delta]) for role, delta in
-                         (("previous", -1), ("current", 0), ("next", 1))
-                         if math.isfinite(self.ordered[i + delta])]
-            ticks = [int(v * 2**24) for _, v in neighbors]
-            lo, hi = min(ticks), max(ticks)
-            self.assertEqual(points, [{"role": role, "kind": reference_class(v), "ticks": t,
-                             "offset": t - lo, "span": hi - lo}
-                             for (role, v), t in zip(neighbors, ticks)], hex(bits))
-            target = int(x * 2**24)
-            for actual, distance in ((left, target - lo), (right, hi - target)):
-                if distance == 0:
-                    self.assertIsNone(actual, hex(bits))
-                else:
-                    self.assertAlmostEqual(actual, math.log2(distance)/29, places=14, msg=hex(bits))
+    def test_viewport_geometry_against_independent_python_decoder(self):
+        from bisect import bisect_left, bisect_right
+        finite = [int(x * 2**24) for x in self.ordered if math.isfinite(x)]
+        for view, got, ruler, closer, wider, to_left, to_right, near in self.charts:
+            center, span = view["center"], view["span"]
+            left, right = center - span // 2, center + span // 2
+            expected = finite[bisect_left(finite,left):bisect_right(finite,right)]
+            self.assertEqual(got, [[t,(t-left)/span] for t in expected], str(view))
+            self.assertEqual([x["ticks"] for x in ruler["ticks"]], [left + i*span//4 for i in range(5)])
+            self.assertEqual(len({x["label"] for x in ruler["ticks"]}), 5)
+            for tick in ruler["ticks"]:
+                self.assertEqual(Decimal(tick["exact"].replace("−","-")), Decimal.from_float(tick["ticks"] / 2**24))
+            limit = 65504 * 2**24
+            self.assertEqual([closer,wider,to_left,to_right],
+                [{"center":c,"span":w} for c,w in [(center,max(span//2,4)),(center,min(2*span,2**41)),
+                 (max(-limit,left),span),(min(limit,right),span)]])
+            t = left + .61 * span
+            self.assertEqual(near,min(expected,key=lambda n:abs(n-t)) if expected else None)
 
-    def test_chart_shows_seams_without_distorting_or_inventing_distances(self):
-        for bits in (0x3c00, 0x4000, 0x6400):
-            points = self.charts[bits][0]
-            self.assertEqual(3*points[1]["offset"], points[1]["span"])
-        self.assertAlmostEqual((self.charts[0x6400][2]-self.charts[0x3c00][2])*29, 10)
-        for bits in (0x0400, 0x03ff, 0x0000, 0x8000):
-            self.assertEqual([0, 1, 2], [p["offset"] for p in self.charts[bits][0]])
-        self.assertEqual(self.charts[0x8000], self.charts[0x0000])
-        self.assertEqual(["0", "≈5.96046e−8", "≈−5.96046e−8", "≈6.10352e−5",
-                          "≈6.10948e−5", "1", "1.0009765625", "1025"],
-                         self.labels)
+    def test_equal_width_comparison_and_exponent_seam(self):
+        one, large, seam, negative, sub, zero = [x[1] for x in self.charts[:6]]
+        self.assertEqual([len(one),len(large),len(seam),len(negative),len(sub),len(zero)], [25,1,13,13,17,17])
+        for chart, center, before, after in [(seam,2,16384,32768), (negative,-2,32768,16384),
+                                              (sub,2**-14,1,1), (zero,0,1,1)]:
+            i = next(i for i, (ticks,position) in enumerate(chart) if ticks == center * 2**24 and position == .5)
+            self.assertEqual((chart[i][0]-chart[i-1][0],chart[i+1][0]-chart[i][0]),(before,after))
+        self.assertAlmostEqual((self.gaps[0x6400][1]-self.gaps[0x3c00][1])*29, 10)
+        for row, coordinates in zip(self.actual,self.gaps):
+            for v, x in zip(row[5:7],coordinates):
+                if v is None: self.assertIsNone(x)
+                else: self.assertAlmostEqual(x, math.log2(v)/29,places=14)
+        self.assertEqual(self.labels, ["0", "≈5.96046e−8", "≈−5.96046e−8", "≈6.10352e−5",
+                          "≈6.10948e−5", "1", "1.0009765625", "1025"])

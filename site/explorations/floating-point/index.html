@@ -42,7 +42,7 @@
         <div class="plate-head"><span class="figure-id">Plate 02</span><span class="figure-id">IEEE 754 · half precision</span></div>
         <div class="plate-intro">
           <h2 id="plate-title">Look between the numbers</h2>
-          <p class="muted">Compare the two gaps around one value. Then choose a larger magnitude: do the gaps stay the same?</p>
+          <p class="muted">Compare the density of representable values in two windows with the same numerical width. Then change the zoom.</p>
         </div>
         <div class="current" aria-label="Current binary16 value">
           <p class="label">Exact value</p><p class="exact" id="current-value"></p>
@@ -54,16 +54,38 @@
           <button id="next" type="button">Next representable value →</button>
         </fieldset>
         <section class="number-line" aria-labelledby="line-title">
-          <h3 id="line-title">Adjacent representable values</h3>
+          <h3 id="line-title">Explore the binary16 number line</h3>
           <fieldset class="preset-controls">
-            <legend>Compare two scales</legend>
+            <legend>Same-width comparisons and boundaries</legend>
             <button type="button" data-pattern="3c00">1</button>
             <button type="button" data-pattern="6400">1024</button>
+            <button type="button" data-pattern="4000">Exponent boundary · 2</button>
+            <button type="button" data-pattern="0400">First normal</button>
           </fieldset>
           <figure class="line-figure">
-            <figcaption class="label">Local zoom · linear number line</figcaption>
-            <div class="ruler" id="ruler" aria-hidden="true"></div>
-            <p id="ruler-caption" class="fine"></p>
+            <figcaption class="label">Linear viewport · absolute numerical positions</figcaption>
+            <fieldset class="view-controls">
+              <legend class="sr-line">Adjust viewport, independent of selection</legend>
+              <button type="button" id="zoom-in">Zoom in</button>
+              <button type="button" id="zoom-out">Zoom out</button>
+              <button type="button" id="pan-left" aria-label="Pan left">← Pan</button>
+              <button type="button" id="pan-right" aria-label="Pan right">Pan →</button>
+              <button type="button" id="locate">Center selection</button>
+            </fieldset>
+            <p id="view-scale" class="fine"></p>
+            <div class="viewport">
+              <svg viewBox="0 0 1000 76" preserveAspectRatio="none" id="ruler" role="img" aria-labelledby="ruler-caption">
+                <path d="M0 45H1000" class="line-base"/>
+                <path id="ruler-grid" class="line-grid"/>
+                <path id="subnormal-values" class="line-subnormal"/>
+                <path id="normal-values" class="line-normal"/>
+                <path id="selection-mark" class="line-cursor"/>
+                <path id="neighbor-gaps" class="line-brackets"/>
+              </svg>
+              <div id="viewport-ticks" class="viewport-ticks"></div>
+            </div>
+            <p id="ruler-caption" class="fine" role="status"></p>
+            <p id="boundary-note" class="fine"></p>
           </figure>
           <figure class="gap-figure">
             <figcaption><span class="label">Same scale for every selection</span><br>
@@ -101,10 +123,8 @@
         <fieldset class="preset-controls">
           <legend>Inspect a boundary</legend>
           <button type="button" data-pattern="0000" aria-label="Positive zero">+0</button>
-          <button type="button" data-pattern="4000">2 (exponent boundary)</button>
           <button type="button" data-pattern="8000" aria-label="Negative zero">−0</button>
           <button type="button" data-pattern="0001">Smallest subnormal</button>
-          <button type="button" data-pattern="0400">Smallest normal</button>
           <button type="button" data-pattern="7bff">Largest finite</button>
           <button type="button" data-pattern="7c00">+Infinity</button>
           <button type="button" data-pattern="7e00">NaN</button>

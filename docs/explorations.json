@@ -23,5 +23,11 @@
     "lectures": [
       8
     ]
+  },
+  "control-flow": {
+    "title": "Control Flow",
+    "lectures": [
+      6
+    ]
   }
 }

@@ -1,4 +1,4 @@
-import { GAP_EXPONENTS, gapPosition, localLine, tickLabel } from "./line.js";
+import { GAP_EXPONENTS, COMPARE_SPAN, MIN_SPAN, MAX_SPAN, axisTicks, bounds, coordinate, gapPosition, nearestVisible, pan, resize, visibleValues, viewport } from "./line.js";
 import { adjacent, decode, display, exactDecimal, gap, hex, midpointDecimal, toggle } from "./model.js";
 
 const el = id => document.getElementById(id);
@@ -15,6 +15,7 @@ const presets = new Map([
 ]);
 const buttons = [];
 let bits = 0x3C00;
+let view = viewport(decode(bits).ticks, COMPARE_SPAN);
 
 function element(tag, cls, text) {
   const x = document.createElement(tag);
@@ -68,28 +69,61 @@ function meaning(d) {
 }
 
 function drawLine(d) {
-  const ruler = el("ruler");
-  const points = localLine(bits);
-  ruler.hidden = points.length === 0;
-  ruler.replaceChildren();
+  const points = visibleValues(view);
+  const x = t => 1000 * coordinate(t, view);
+  const [left,right] = bounds(view);
+  const current = d.ticks !== null && d.ticks >= left && d.ticks <= right;
+  const dense = points.length > 1000;
+  const occupied = new Set();
+  const marks = {normal: [], subnormal: []};
   for (const point of points) {
-    const mark = element("span", "line-mark line-" + point.role);
-    mark.style.left = (100 * point.offset / point.span) + "%";
-    mark.dataset.ticks = point.ticks;
-    const label = element("span", "line-tick-label", tickLabel(point.ticks));
-    label.title = exactDecimal(point.ticks);
-    mark.append(label);
-    ruler.append(mark);
+    const pos = x(point.ticks);
+    const band = point.kind === "Normal" ? "normal" : "subnormal";
+    // Very wide views can have many marks per screen column. Keep the first
+    // actual coordinate in each 1/1000-width bin; never replace it with a grid point.
+    const key = band + Math.floor(pos);
+    if (dense && occupied.has(key)) continue;
+    if (dense) occupied.add(key);
+    marks[band].push("M" + pos + " 40v" + (point.kind === "Zero" ? 13 : 10));
   }
-  const seam = points.findIndex((point, i) => i > 0 &&
-    new Set([point.kind, points[i - 1].kind]).has("Normal") &&
-    new Set([point.kind, points[i - 1].kind]).has("Subnormal"));
-  el("ruler-caption").textContent = points.length === 0
-    ? d.kind === "NaN" ? "NaN is unordered and has no position." : "Infinity has no finite position."
-    : d.kind === "Zero" ? "+0 and −0 share the same zero tick."
-      : seam !== -1 ? "Normal and subnormal values meet here without a change in spacing."
-        : points.length === 2 ? "Only finite values are plotted. Infinity is outside the ruler."
-          : "The ruler zooms to these neighbors. Use the shared scale below to compare actual gap sizes.";
+  el("normal-values").setAttribute("d",marks.normal.join(""));
+  el("subnormal-values").setAttribute("d",marks.subnormal.join(""));
+  el("selection-mark").setAttribute("d",current ? "M" + x(d.ticks) + " 23v32" : "");
+  const brackets = [];
+  for (const dir of [-1,1]) {
+    const b = adjacent(bits,dir);
+    if (b === null || !current) continue;
+    const n = decode(b).ticks;
+    if (n === null || n < left || n > right || Math.abs(x(n) - x(d.ticks)) < 18) continue;
+    const l = Math.min(x(n),x(d.ticks)), r = Math.max(x(n),x(d.ticks));
+    brackets.push("M" + l + " 64v5H" + r + "v-5");
+  }
+  el("neighbor-gaps").setAttribute("d",brackets.join(""));
+  const ruler = axisTicks(view);
+  const labels = el("viewport-ticks");
+  labels.replaceChildren();
+  for (const t of ruler.ticks) {
+    const label = element("span","",t.label);
+    label.title = t.exact;
+    labels.append(label);
+  }
+  el("ruler-grid").setAttribute("d",ruler.ticks.map(t=>"M"+x(t.ticks)+" 17v59").join(""));
+  el("ruler").dataset.left = left;
+  el("ruler").dataset.right = right;
+  el("ruler").dataset.count = points.length;
+  el("view-scale").textContent = "Window width: " + exactDecimal(view.span) +
+    (ruler.origin === null ? " number units." : " number units. Tick labels are offsets from " + exactDecimal(ruler.origin) + ".");
+  const status = current ? "Selected " + display(d) + " (oxide line)." : d.ticks !== null
+    ? "Selected " + display(d) + " is " + (d.ticks < left ? "left of" : "right of") + " the window."
+    : d.kind === "NaN" ? "NaN is unordered." : "Infinity has no finite position.";
+  el("ruler-caption").textContent = points.length.toLocaleString("en") + (points.length === 1 ? " finite position in view. " : " finite positions in view. ") + status +
+    (dense ? " Crowded marks overlap or share columns." : "");
+  const crossing = [-1024,1024].some(t=>left < t && t <= right) && points.some(v=>v.kind==="Subnormal");
+  el("boundary-note").textContent = crossing ? "Darker ticks are normal; olive ticks include subnormals and zero. Spacing is unchanged at the seam."
+    : "Each mark lies at its true numeric position. Stepping moves the selection, not the window.";
+  el("zoom-in").setAttribute("aria-disabled",String(view.span === MIN_SPAN));
+  el("zoom-out").setAttribute("aria-disabled",String(view.span === MAX_SPAN));
+  el("locate").setAttribute("aria-disabled",String(d.ticks === null));
 }
 
 const superscript = n => String(n).replace(/[0-9-]/g, ch => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(ch)] ?? "⁻");
@@ -188,9 +222,33 @@ for (const [id, direction] of [["previous", -1], ["next", 1]]) {
 for (const button of document.querySelectorAll("[data-pattern]")) {
   button.addEventListener("click", () => {
     bits = Number.parseInt(button.dataset.pattern, 16);
+    const d = decode(bits);
+    if (d.ticks !== null) {
+      const seam = d.kind === "Zero" || d.kind === "Subnormal" || bits === 0x0400;
+      view = viewport(d.ticks, seam ? 16 : bits === 0x7bff ? 2 ** 32 : COMPARE_SPAN);
+    }
     render("Loaded " + presets.get(bits) + ".");
   });
 }
+for (const [id, move] of [
+  ["zoom-in", () => resize(view,-1)], ["zoom-out", () => resize(view,1)],
+  ["pan-left", () => pan(view,-1)], ["pan-right", () => pan(view,1)],
+  ["locate", () => viewport(decode(bits).ticks,view.span)],
+]) {
+  el(id).addEventListener("click", () => {
+    if (el(id).getAttribute("aria-disabled") === "true") return;
+    view = move();
+    drawLine(decode(bits));
+  });
+}
+el("ruler").addEventListener("click", event => {
+  const rect = el("ruler").getBoundingClientRect();
+  const chosen = nearestVisible(view, (event.clientX - rect.left) / rect.width);
+  if (!chosen) return;
+  if (chosen.ticks === 0 && decode(bits).kind === "Zero") return;
+  bits = chosen.bits;
+  render("Selected " + display(chosen) + " from the viewport.");
+});
 createFields();
 render();
 el("explorer").hidden = false;

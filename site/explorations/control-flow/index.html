@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Walk through real x86-64 branches and a counted loop, one instruction at a time.">
+  <title>Control Flow Explorer · CSAPP Lab</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../related.css">
+  <link rel="stylesheet" href="explorer.css">
+  <script type="module" src="explorer.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="../../" aria-label="CSAPP Lab home"><span aria-hidden="true">&lt;&gt;</span>CSAPP Lab</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="../../">Home</a><a href="../../lectures/">Lectures</a><a href="../../labs/cache/">Experiment Preview</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="title-band">
+      <div><a class="crumb" href="../../#explorations">← All explorations</a>
+        <p class="label">Exploration 05 · Machine programming</p>
+        <h1>Control Flow Explorer</h1>
+        <p class="lede">How do machine instructions turn comparisons into decisions and loops?</p>
+        <!-- RELATED-LECTURES:START -->
+        <nav class="lecture-sources" aria-label="Lecture sources">
+          <p class="label">Lecture sources</p>
+          <ul>
+          <li><a href="../../lectures/#lecture-06">L06 · Machine Programming: Control</a></li>
+          </ul>
+        </nav>
+        <!-- RELATED-LECTURES:END -->
+      </div>
+      <span class="badge">x86-64 · machine control</span>
+    </header>
+    <p id="fallback" class="static-note">This plate needs JavaScript and the native trace asset. For the same subtraction, <code>jl</code> tests whether SF differs from OF; <code>jb</code> tests CF instead.</p>
+    <div id="explorer" class="control-atlas" hidden>
+      <article class="plate control-plate" aria-labelledby="plate-title">
+        <div class="plate-head"><span class="figure-id">Plate 05</span><span class="figure-id">Native instruction trace</span></div>
+        <h2 id="plate-title">Follow the branch</h2>
+        <div class="control-inputs">
+          <fieldset class="control-buttons">
+            <legend>Example</legend>
+            <button type="button" id="compare" aria-pressed="true">Compare two values</button>
+            <button type="button" id="loop" aria-pressed="false">Counted loop</button>
+          </fieldset>
+          <fieldset class="control-buttons" id="signedness">
+            <legend>Interpret the same bits as</legend>
+            <button type="button" id="signed" aria-pressed="true">Signed</button>
+            <button type="button" id="unsigned" aria-pressed="false">Unsigned</button>
+          </fieldset>
+          <label for="inputs">Input case
+            <select id="inputs"></select>
+          </label>
+        </div>
+        <p class="input-reading" id="input-reading"></p>
+        <figure class="flow-figure">
+          <figcaption class="label">Basic blocks · one observed path</figcaption>
+          <svg id="flow" viewBox="0 0 520 255" role="img" aria-labelledby="diagram-title">
+            <title id="diagram-title">Execution path</title>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10Z" fill="context-stroke"/>
+              </marker>
+            </defs>
+            <g id="flow-contents"></g>
+          </svg>
+          <p class="fine">Outlined: current block. Bold arrow: last block transition. Dashed arrows: routes not yet taken.</p>
+        </figure>
+        <fieldset class="control-buttons timeline">
+          <legend>Move through the capture</legend>
+          <button type="button" id="back">← Step back</button>
+          <button type="button" id="forward">Step forward →</button>
+          <button type="button" id="reset">Reset</button>
+          <span id="progress" class="figure-id"></span>
+        </fieldset>
+        <div class="execution-note" role="status" aria-live="polite">
+          <p class="label" id="current-block"></p>
+          <p id="c-condition" class="fine"></p>
+          <p id="instruction"></p>
+          <p id="last-action" class="fine"></p>
+        </div>
+        <div class="state-panels">
+          <section aria-labelledby="register-title">
+            <h3 id="register-title">Registers</h3>
+            <dl id="registers"></dl>
+          </section>
+          <section aria-labelledby="flags-title">
+            <h3 id="flags-title">Condition flags</h3>
+            <dl id="flags"></dl>
+          </section>
+        </div>
+        <p class="plate-caption">The diagram shows real states before the highlighted instruction. Step forward to execute it in the recorded path; step back to restore its preceding state.</p>
+      </article>
+      <aside class="control-notes">
+        <p class="label label--accent">Two readings of the program</p>
+        <h2 id="case-title"></h2>
+        <section>
+          <h3>C source</h3>
+          <pre><code id="source"></code></pre>
+        </section>
+        <section>
+          <h3>x86-64 instructions</h3>
+          <ol id="listing" class="listing"></ol>
+        </section>
+        <details>
+          <summary>What the machine actually does</summary>
+          <p>AT&amp;T operand order: <code>cmpl %esi, %edi</code> sets flags from <code>%edi − %esi</code>, without changing either register. ZF means zero, SF is the result sign, CF means borrow for subtraction, and OF means signed overflow. Signed and unsigned branches read different flags.</p>
+          <p>System V AMD64 passes these arguments in <code>%edi</code> and <code>%esi</code> and returns in <code>%eax</code>. The assembly is one equivalent implementation of the C, not a promise about compiler output. The replay covers only the listed inputs.</p>
+        </details>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <span>CSAPP Lab · Independent, unofficial educational project</span>
+    <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/schedule.html">CMU 15-213 Fall 2015 schedule</a>
+  </footer>
+</div>
+</body>
+</html>

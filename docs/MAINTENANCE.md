@@ -139,3 +139,23 @@ selectable field orders, and compares the browser model against native
 `sizeof`, `_Alignof`, `offsetof`, and the actual distance between two array
 elements. Native verification uses the same system C compiler already needed
 by the Stack Frame test.
+
+### Floating viewport and control-flow captures
+
+The floating-point viewport maintains its own center and span in exact
+binary16 ticks of 2⁻²⁴. Selecting or stepping changes only the highlighted
+value. Pan, zoom and explicit jump/centering controls change the viewport.
+The jump presets at 1, 2 and 1024 use the same width; the first-normal
+preset zooms in on the subnormal seam. Very dense views merge visually
+coincident marks, while the position count still covers every distinct
+finite value. Python checks complete visible sets and positions for
+hundreds of viewports, including the full finite range.
+
+Control Flow replays bounded native x86-64 instruction traces, not an
+instruction interpreter. Its checked-in C reference and equivalent original
+assembly are compiled separately in the same executable; the capture harness
+compares their returned values. Linux single-step snapshots record the CPU
+registers, flags and instruction addresses, and tests independently compare
+all of them against the arithmetic reference and the disassembled listing.
+To refresh the trace on Linux x86-64, run
+`python3 tests/control_capture.py --write`, then run the full suite.
