@@ -1,351 +1,98 @@
 name: Dot release relay
+run-name: ${{ github.event.workflow_run.head_branch }}@${{ github.event.workflow_run.id }}
 
 on:
-  issues:
-    types: [opened]
+  workflow_run:
+    workflows: ["Dot ref ingress"]
+    types: [completed]
+    branches: ['dot-publish-v3/*']
+  schedule:
+    - cron: '37 3 * * *'
 
 permissions: {}
 
 concurrency:
-  group: csapp-lab-dot-release-relay
+  group: csapp-lab-dot-publish-v3
+  queue: max
   cancel-in-progress: false
 
+# workflow_run and schedule run the default-branch revision. Never check out the request tree here.
 env:
-  DOT_PROTOCOL: |
-    import base64
-    import hashlib
-    import json
-    import os
-    from pathlib import Path
-    import re
-    import sys
-    import urllib.error
-    import urllib.request
-
-    REPO = "druidream/csapp-lab"
-    OWNER = 7624568
-    TITLE = "Dot release request v2"
-    BOT = {"name": "github-actions[bot]",
-           "email": "41898282+github-actions[bot]@users.noreply.github.com"}
-    BOT_ID = 41898282
-    SHA = re.compile(r"[0-9a-f]{40}")
-    COMPONENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}")
-    ROOT_FILES = {"AGENTS.md", "README.md"}
-    FOLDERS = {"docs", "site", "tests"}
-    MAX_FILES = 200
-    MAX_FILE_BYTES = 1_000_000
-    MAX_TREE_BYTES = 8_000_000
-    PROMOTE_BRANCH = "main"
-    MAX_REQUEST_BYTES = 1500
-    MAX_SUBJECT = 72
-    MAX_BODY = 720
-    MAX_BODY_LINES = 10
-    MAX_BODY_LINE = 88
-    CONVENTIONAL = re.compile(
-        r"(?:feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)"
-        r"(?:\([a-z0-9]+(?:[/-][a-z0-9]+)*\))?!?: [A-Za-z0-9].*"
-    )
-    MESSAGE_TEXT = re.compile(r"[A-Za-z0-9 .,:;!?()/#_+*=\[\]'\x22%&-]+")
-    TRAILER = re.compile(r"\s*[A-Za-z][A-Za-z0-9-]*\s*:")
-    COAUTHOR = "Co-authored-by: OpenAI Dot <noreply@openai.com>"
-
-
-    class ReleaseError(RuntimeError):
-        pass
-
-
-    def need(ok, reason):
-        if not ok:
-            raise ReleaseError(reason)
-
-
-    class NoRedirect(urllib.request.HTTPRedirectHandler):
-        def redirect_request(self, req, fp, code, msg, headers, newurl):
-            return None
-
-
-    class GitHub:
-        def __init__(self, token):
-            need(bool(token), "Missing job token")
-            self.token = token
-            self.opener = urllib.request.build_opener(NoRedirect())
-
-        def __call__(self, method, path, data=None, missing_ok=False):
-            need(path.startswith("/") and not path.startswith("//"), "Invalid API path")
-            url = f"https://api.github.com/repos/{REPO}" + path
-            request = urllib.request.Request(
-                url, method=method, data=None if data is None else json.dumps(data).encode(),
-                headers={"Authorization": f"Bearer {self.token}", "Accept": "application/vnd.github+json",
-                         "Content-Type": "application/json", "X-GitHub-Api-Version": "2022-11-28"})
-            try:
-                with self.opener.open(request, timeout=20) as resp:
-                    payload = resp.read(20_000_001)
-                    need(len(payload) <= 20_000_000, "API response too large")
-                    return json.loads(payload) if payload else {}
-            except urllib.error.HTTPError as err:
-                if err.code == 404 and missing_ok:
-                    return None
-                raise ReleaseError(f"GitHub API {method} returned HTTP {err.code}") from None
-
-
-    def unique_json(pairs):
-        d = dict(pairs)
-        need(len(d) == len(pairs), "Duplicate JSON fields")
-        return d
-
-
-    def commit_message(value):
-        need(type(value) is dict and value.keys() in ({"subject"}, {"subject", "body"}),
-             "Invalid message fields")
-        subject = value["subject"]
-        need(type(subject) is str and 1 <= len(subject) <= MAX_SUBJECT
-             and subject == subject.strip() and CONVENTIONAL.fullmatch(subject)
-             and MESSAGE_TEXT.fullmatch(subject), "Invalid Conventional Commit subject")
-        body = value.get("body", "")
-        need(type(body) is str and len(body) <= MAX_BODY and body == body.strip()
-             and ("body" not in value or bool(body)), "Invalid commit body")
-        if body:
-            lines = body.split("\n")
-            need(len(lines) <= MAX_BODY_LINES and "\n\n\n" not in body
-                 and all(not line or (len(line) <= MAX_BODY_LINE and line == line.strip()
-                         and MESSAGE_TEXT.fullmatch(line) and not TRAILER.match(line))
-                         for line in lines), "Invalid commit body lines")
-        # This is data for the Git API. Do not interpolate it into shell or Actions outputs.
-        return subject + ("\n\n" + body if body else "") + "\n\n" + COAUTHOR
-
-
-    def request(event):
-        repo, issue = event.get("repository", {}), event.get("issue", {})
-        need(repo.get("full_name") == REPO and repo.get("private") is False
-             and repo.get("default_branch") == "main", "Wrong repository or visibility")
-        need(event.get("action") == "opened" and event.get("sender", {}).get("id") == OWNER
-             and issue.get("user", {}).get("id") == OWNER and "pull_request" not in issue
-             and issue.get("title") == TITLE, "Not an owner release request")
-        number = issue.get("number")
-        need(type(number) is int and 0 < number < 10**9, "Invalid issue number")
-        body = issue.get("body")
-        need(type(body) is str and body.isascii() and len(body) <= MAX_REQUEST_BYTES,
-             "Invalid request body size or encoding")
-        try:
-            data = json.loads(body, object_pairs_hook=unique_json)
-        except ValueError:
-            raise ReleaseError("Request must be plain JSON") from None
-        need(isinstance(data, dict), "Invalid request object")
-        mode = data.get("mode")
-        need(mode in ("probe", "publish"), "Unsupported mode")
-        fields = {"mode", "base", "tree", "message"}
-        if mode == "publish":
-            fields |= {"candidate", "probe_issue"}
-            need(type(data.get("probe_issue")) is int and 0 < data["probe_issue"] < number,
-                 "Invalid probe issue")
-        need(data.keys() == fields, "Unexpected or missing request fields")
-        for k in fields & {"base", "tree", "candidate"}:
-            need(isinstance(data[k], str) and SHA.fullmatch(data[k]), f"Invalid {k} SHA")
-        return data | {"issue": number, "commit_message": commit_message(data["message"])}
-
-
-    def probe_branch(number):
-        return f"dot/release-probe-{number}"
-
-
-    def head(api, name="main", missing=False):
-        data = api("GET", f"/git/ref/heads/{name}", missing_ok=missing)
-        if data is None:
-            return None
-        value = data.get("object", {})
-        need(data.get("ref") == f"refs/heads/{name}" and value.get("type") == "commit"
-             and SHA.fullmatch(value.get("sha", "")), "Unexpected branch reference")
-        return value["sha"]
-
-
-    def tree_files(api, oid):
-        data = api("GET", f"/git/trees/{oid}?recursive=1")
-        need(data.get("sha") == oid and data.get("truncated") is False, "Invalid or truncated tree")
-        files = {}
-        for row in data.get("tree", []):
-            path = row.get("path", "")
-            # Existing .github files and .gitignore may be read, but cannot be changed.
-            parts = path.split("/")
-            need(all(COMPONENT.fullmatch(bit) or (bit in {".github", ".gitignore"} and i == 0)
-                     for i, bit in enumerate(parts)), "Unsafe Git path")
-            typ, mode = row.get("type"), row.get("mode")
-            if typ == "tree":
-                need(mode == "040000", "Unexpected tree mode")
-                continue
-            need(typ == "blob" and mode == "100644", "Only regular files are accepted")
-            ident, size = row.get("sha"), row.get("size")
-            need(SHA.fullmatch(ident or "") and type(size) is int and 0 <= size <= MAX_FILE_BYTES,
-                 "Invalid blob metadata")
-            need(path not in files, "Duplicate blob path")
-            files[path] = (ident, size)
-        need(0 < len(files) <= MAX_FILES and sum(x[1] for x in files.values()) <= MAX_TREE_BYTES,
-             "Source tree exceeds configured limits")
-        return files
-
-
-    def tree_plan(api, cfg):
-        base = cfg["base"]
-        commit = api("GET", "/git/commits/" + base)
-        need(commit.get("sha") == base and SHA.fullmatch(commit.get("tree", {}).get("sha", "")),
-             "Could not verify base commit")
-        before = tree_files(api, commit["tree"]["sha"])
-        after = tree_files(api, cfg["tree"])
-        changes = [p for p in sorted(before.keys() | after.keys()) if before.get(p) != after.get(p)]
-        need(changes, "No changes to publish")
-        for path in changes:
-            parts = path.split("/")
-            need(path in ROOT_FILES or (len(parts) > 1 and parts[0] in FOLDERS),
-                 f"Path is outside the release allowlist: {path}")
-            need(path.lower() not in {"site/cname", "site/.nojekyll"}, "Hosting controls are protected")
-        for path in ("site/index.html", "tests/test_preview.py", ".github/workflows/pages.yml"):
-            need(path in after, f"Required file missing: {path}")
-        return after
-
-
-    def checkout_tree(api, files, root):
-        root.mkdir(parents=True, exist_ok=False)
-        for path, (oid, size) in files.items():
-            b = api("GET", "/git/blobs/" + oid)
-            need(b.get("sha") == oid and b.get("encoding") == "base64",
-                 "Unexpected Git blob response")
-            content = base64.b64decode("".join(b["content"].split()), validate=True)
-            digest = hashlib.sha1(b"blob " + str(len(content)).encode() + b"\0" + content).hexdigest()
-            need(len(content) == size and digest == oid, "Blob byte verification failed")
-            out = root / path
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_bytes(content)
-
-
-    def verified_bot_commit(api, oid, cfg):
-        c = api("GET", "/commits/" + oid)
-        inner = c.get("commit", {})
-        need(c.get("sha") == oid and [p.get("sha") for p in c.get("parents", [])] == [cfg["base"]]
-             and inner.get("tree", {}).get("sha") == cfg["tree"], "Unexpected commit content or parent")
-        for role in ("author", "committer"):
-            need((c.get(role) or {}).get("id") == BOT_ID
-                 and (c.get(role) or {}).get("login") == "github-actions[bot]"
-                 and inner.get(role, {}).get("email") == BOT["email"], "Bot attribution not verified")
-        need(inner.get("message") == cfg["commit_message"], "Commit message differs from request")
-        return c
-
-
-    def verify_base(api, cfg):
-        current = head(api)
-        if cfg["mode"] == "publish" and current == cfg["candidate"]:
-            return False
-        need(current == cfg["base"], "main changed; prepare a fresh tree and request")
-        return True
-
-
-    def apply(api, cfg):
-        # Privileged job revalidates independently; no candidate code is executed here.
-        tree_plan(api, cfg)
-        if not verify_base(api, cfg):
-            verified_bot_commit(api, cfg["candidate"], cfg)
-            return cfg["candidate"], False
-        if cfg["mode"] == "probe":
-            branch = probe_branch(cfg["issue"])
-            existing = head(api, branch, missing=True)
-            if existing:
-                verified_bot_commit(api, existing, cfg)
-                return existing, False
-            c = api("POST", "/git/commits", {
-                "message": cfg["commit_message"],
-                "tree": cfg["tree"], "parents": [cfg["base"]], "author": BOT, "committer": BOT,
-            })
-            oid = c.get("sha", "")
-            need(SHA.fullmatch(oid), "No commit SHA returned")
-            verified_bot_commit(api, oid, cfg)
-            need(verify_base(api, cfg), "main changed before staging")
-            api("POST", "/git/refs", {"ref": f"refs/heads/{branch}", "sha": oid})
-            need(head(api, branch) == oid, "Probe branch could not be verified")
-            return oid, False
-        oid = cfg["candidate"]
-        need(head(api, probe_branch(cfg["probe_issue"])) == oid,
-             "Candidate is not the verified probe branch head")
-        verified_bot_commit(api, oid, cfg)
-        need(verify_base(api, cfg), "main changed before promotion")
-        # Non-force and the verified single parent make this a compare-and-advance.
-        api("PATCH", "/git/refs/heads/main", {"sha": oid, "force": False})
-        need(head(api) == oid, "Promotion could not be verified")
-        return oid, True
-
-
-    def dispatch(api, cfg, attempt="1"):
-        need(cfg["mode"] == "publish" and head(api) == cfg["candidate"],
-             "main is no longer the reviewed deployment commit")
-        verified_bot_commit(api, cfg["candidate"], cfg)
-        path = f"/actions/workflows/pages.yml/runs?head_sha={cfg['candidate']}&per_page=10"
-        runs = api("GET", path).get("workflow_runs", [])
-        if any(run.get("head_sha") == cfg["candidate"] for run in runs):
-            return False
-        need(attempt == "1", "Do not repeat an ambiguous Pages dispatch from a rerun")
-        api("POST", "/actions/workflows/pages.yml/dispatches", {"ref": "main"})
-        return True
-
-
-    def write_output(key, value):
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-            f.write(f"{key}={value}\n")
-
-
-    def main():
-        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
-        need(os.environ.get("GITHUB_REPOSITORY") == REPO, "Wrong runtime repository")
-        cfg = request(event)
-        api = GitHub(os.environ.get("GH_TOKEN"))
-        operation = sys.argv[1]
-        if operation == "test":
-            if not verify_base(api, cfg):
-                verified_bot_commit(api, cfg["candidate"], cfg)
-            files = tree_plan(api, cfg)
-            if cfg["mode"] == "publish":
-                need(head(api, probe_branch(cfg["probe_issue"])) == cfg["candidate"], "Probe ref mismatch")
-                verified_bot_commit(api, cfg["candidate"], cfg)
-            checkout_tree(api, files, Path(os.environ["RUNNER_TEMP"]) / "csapp-publish-staged")
-            print(f"Verified and materialized tree {cfg['tree']}")
-        elif operation == "commit":
-            oid, changed = apply(api, cfg)
-            write_output("promoted", str(changed).lower())
-            print(f"Verified commit: {oid}; mode: {cfg['mode']}; main updated: {changed}")
-        elif operation == "dispatch":
-            started = dispatch(api, cfg, os.environ.get("GITHUB_RUN_ATTEMPT"))
-            print(f"Pages workflow dispatched: {started}; expected SHA: {cfg['candidate']}")
-        else:
-            raise ReleaseError("Invalid job operation")
-
-
-    if __name__ == "__main__":
-        try:
-            main()
-        except ReleaseError as exc:
-            sys.exit(str(exc))
+  DOT_LOADER: |
+    set -euo pipefail
+    test "$GITHUB_REF" = refs/heads/main
+    gh api -H 'Accept: application/vnd.github.raw+json' \
+      "repos/druidream/csapp-lab/contents/.github/scripts/dot_publish.py?ref=$GITHUB_SHA" > "$RUNNER_TEMP/dot.py"
+    python3 -I -B "$RUNNER_TEMP/dot.py" "$1"
 
 jobs:
-  test:
+  admit:
+    name: admit
     if: >-
+      github.event_name == 'workflow_run' &&
       github.repository == 'druidream/csapp-lab' &&
-      github.event.repository.private == false &&
-      github.event.issue.title == 'Dot release request v2' &&
-      github.event.issue.user.id == 7624568 &&
-      github.event.sender.id == 7624568 &&
-      github.triggering_actor == 'druidream'
+      github.ref == 'refs/heads/main' &&
+      github.event.workflow_run.event == 'create' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.actor == 'druidream' &&
+      github.actor_id == 7624568 &&
+      github.triggering_actor == 'druidream' &&
+      github.run_attempt == 1
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      transport: ${{ steps.gate.outputs.transport }}
+      mode: ${{ steps.gate.outputs.mode }}
+      candidate: ${{ steps.gate.outputs.candidate }}
+      started: ${{ steps.gate.outputs.started }}
+    steps:
+      - name: Authenticate the ingress and verify the request
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash -c "$DOT_LOADER" -- admit
+
+  test:
+    name: test
+    needs: admit
     permissions:
       contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: Fetch and verify tested tree
+      - name: Restore only verified files
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -c "$DOT_PROTOCOL" test
+          MANIFEST: ${{ needs.admit.outputs.transport }}
+        run: bash -c "$DOT_LOADER" -- test
       - name: Run staged preview tests
+        env: {}
         run: |
           cd "$RUNNER_TEMP/csapp-publish-staged"
           python3 -m unittest discover -s tests -v
 
-  commit:
-    needs: test
+  probe:
+    name: probe
+    needs: [admit, test]
+    if: needs.admit.outputs.mode == 'probe'
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Report the exact tested candidate without creating a commit
+        env:
+          CANDIDATE: ${{ needs.admit.outputs.candidate }}
+          MANIFEST: ${{ needs.admit.outputs.transport }}
+        run: |
+          printf 'probe_manifest=%s\nprobe_run=%s\ncandidate=%s\n' "$MANIFEST" "$GITHUB_RUN_ID" "$CANDIDATE"
+
+  promote:
+    name: promote
+    needs: [admit, test]
+    if: needs.admit.outputs.mode == 'publish'
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -353,22 +100,58 @@ jobs:
     outputs:
       promoted: ${{ steps.apply.outputs.promoted }}
     steps:
-      - name: Verify Bot commit before advancing any ref
+      - name: Create and verify the authorized commit before advancing main
         id: apply
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -c "$DOT_PROTOCOL" commit
+          MANIFEST: ${{ needs.admit.outputs.transport }}
+          PROBE_STARTED: ${{ needs.admit.outputs.started }}
+        run: bash -c "$DOT_LOADER" -- promote
 
   deploy:
-    needs: commit
-    if: needs.commit.outputs.promoted == 'true'
+    name: deploy
+    needs: promote
+    if: needs.promote.result == 'success' && needs.promote.outputs.promoted != ''
     permissions:
       contents: read
       actions: write
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 25
     steps:
-      - name: Dispatch existing test-gated Pages workflow
+      - name: Dispatch once and verify the actual Pages deployment
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -c "$DOT_PROTOCOL" dispatch
+          PROMOTED: ${{ needs.promote.outputs.promoted }}
+        run: bash -c "$DOT_LOADER" -- deploy
+
+  cleanup:
+    name: cleanup
+    needs: [admit, test, promote]
+    if: always() && github.run_attempt == 1 && needs.admit.outputs.transport != ''
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Remove only this authenticated transport at its captured tip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MANIFEST: ${{ needs.admit.outputs.transport }}
+        run: bash -c "$DOT_LOADER" -- cleanup
+
+  sweep:
+    name: sweep
+    if: >-
+      github.event_name == 'schedule' &&
+      github.repository == 'druidream/csapp-lab' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1
+    permissions:
+      actions: read
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Recover abandoned owner transports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash -c "$DOT_LOADER" -- sweep

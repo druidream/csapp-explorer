@@ -1,0 +1,38 @@
+name: Dot ref ingress
+
+on: create
+
+permissions: {}
+
+concurrency:
+  group: csapp-lab-dot-ref-ingress-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  admit:
+    name: admit
+    if: >-
+      github.repository == 'druidream/csapp-lab' &&
+      github.event.repository.private == false &&
+      github.event.repository.fork == false &&
+      github.event.ref_type == 'branch' &&
+      github.event.sender.id == 7624568 &&
+      github.event.sender.login == 'druidream' &&
+      github.actor == 'druidream' &&
+      github.actor_id == 7624568 &&
+      github.triggering_actor == 'druidream' &&
+      github.run_attempt == 1 &&
+      startsWith(github.event.ref, 'dot-publish-v3/')
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Validate the create identity, ref, and manifest binding
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/druidream/csapp-lab/git/ref/heads/main --jq '.object.sha')" = "$GITHUB_SHA"
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/druidream/csapp-lab/contents/.github/scripts/dot_publish.py?ref=$GITHUB_SHA" > "$RUNNER_TEMP/dot.py"
+          python3 -I -B "$RUNNER_TEMP/dot.py" ingress

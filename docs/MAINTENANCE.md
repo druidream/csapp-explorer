@@ -43,9 +43,13 @@ python3 -m unittest discover -s tests -v
 
 The public repository publishes only `site/` via the
 `Test and deploy GitHub Pages` workflow. A normal push to `main` triggers its
-tests; an Actions Bot release explicitly dispatches it after a verified
-fast-forward. Pages deploys only after the tests pass and only from public
-`main`, using standard GitHub-hosted runners.
+tests. A manual dispatch may leave `expected_sha` blank, or set it to the
+exact commit to deploy; any other value skips both the test job and the
+deploy job. An Actions Bot
+release dispatches that workflow only for the SHA it just promoted. Before
+deploying, the workflow rereads `main` and continues only when that tip
+equals `GITHUB_SHA`. Pages deploys only after the tests pass and only from
+public `main`, using standard GitHub-hosted runners.
 
 ## Add a lab
 
@@ -99,21 +103,65 @@ before updating main. Recheck the deployed commit, test run and live website
 after release. If identity cannot be kept private, stage validated changes
 and report the authorization blocker rather than publishing them anyway.
 
-### Relay v2
+### Relay v3
 
-Normal production releases use the owner-authenticated `Dot release request v2`
-issue protocol. Dot prepares the exact tested tree and supplies an English
-Conventional Commit via `message.subject` and optional `message.body`. Keep the
-subject to 72 characters, and the body to 720 characters, at most 10 lines of
-88 characters each. Use permitted printable ASCII punctuation; do not include
-metadata trailers, email addresses, secrets, or private information in a
-public release request. The complete JSON payload is limited to 1,500 bytes.
+Normal production releases use the owner-authenticated Dot publish v3
+transport. Install `.github/workflows/dot-ref-ingress.yml`,
+`.github/workflows/dot-publish.yml` (still named `Dot release relay`), and
+`.github/scripts/dot_publish.py` together on `main`. Both entry points load
+that script from the immutable default-branch revision. The owner creates
+`dot-publish-v3/<manifest-blob-sha>` at the current main SHA. Ingress is
+read-only. The publisher runs from `main` and binds the upstream identity,
+attempt, repository, workflow path, ref, and baseline.
 
-Send the identical message object in Probe and Publish. The relay appends the
-fixed AI co-author trailer and compares the full commit message, tree, parent,
-and bot identity before promotion. A mismatch fails closed. The allowlist
-continues to prohibit changes to workflows: a future protocol upgrade needs a
-separately reviewed owner bootstrap, not a relay self-update.
+The release allowlist is unchanged: root files `AGENTS.md` and `README.md`,
+plus `docs/`, `site/`, and `tests/`. Hosting controls (`site/CNAME`,
+`site/.nojekyll`) and the whole `.github/` tree stay protected. A later
+protocol change is a reviewed owner bootstrap, not a relay self-update.
+`dry-run` accepts only a new `docs/dot-publish-v3-fixture.txt` whose bytes
+are `Public Dot publish v3 fixture.` plus one LF. Do not commit that fixture
+to `main`.
+
+Keep the subject to 72 characters, and the body to 720 characters, at most
+10 lines of 88 characters each. Use permitted printable ASCII punctuation.
+Do not include metadata trailers, email addresses, secrets, or private
+information in a public manifest. The manifest blob is at most 2,048 bytes.
+Probe and Publish use the same subject and body. The relay adds the protocol
+trailers and `Co-authored-by: OpenAI Dot <noreply@openai.com>`, then compares
+the full message, tree, parent, and bot identity. A mismatch fails closed.
+Probe does not create a candidate commit. Publish recomputes that Git SHA,
+creates it as `github-actions[bot]`, and fast-forwards `main` with
+`force: false`.
+
+Switch this installation as one ordinary non-forced commit,
+`ci: migrate CSAPP Lab publish to v3 [skip ci]`, only after the owner
+authorizes it and only when no v2 release request is in flight. Do not
+deploy the site as part of that commit, and do not dispatch Pages by hand
+for the workflow change. The first Publish after the switch stays unrun
+until the owner approves one specific candidate.
+
+#### Acceptance
+
+Dot accepts the installed protocol only when all of the following hold:
+
+- `Dot ref ingress`, `Dot release relay`, and `Test and deploy GitHub Pages`
+  are registered on those exact workflow paths.
+- A real Connector dry-run passes, and a dry-run outside the fixture is
+  rejected.
+- A probe completes without a production commit. Dot recomputes the printed
+  candidate SHA independently.
+- `main`, Pages, Issues, and pull requests are unchanged, and the transport
+  ref has been deleted.
+
+#### Recovery
+
+Stop on an unexpected result and keep the run evidence. Do not automatically
+retry a write, force-push, roll `main` back, or restore the retired Issue
+publisher. If `main` has advanced but Pages looks wrong, first record the
+actual `main` SHA, the Pages run, and the deployed revision. Any recovery
+action needs a separate owner authorization. If nothing was deployed and
+`main` is still the candidate, retry only the existing Pages manual dispatch
+with that `expected_sha`. Do not promote again to recover a deployment.
 
 ## Native example verification
 
@@ -146,7 +194,9 @@ Publish a coherent milestone once it is complete, tested, and independently
 verifiable. Batch related changes and skip redundant deploys, but there is no
 daily limit or required release window. Dot may publish authorized work through
 the verified GitHub Actions Bot as soon as it is ready, without obtaining a
-separate release approval. The owner still decides experiment Intent and scope.
+separate release approval. The first Publish after the v3 installation is
+the exception: it waits for the owner to approve one specific candidate.
+The owner still decides experiment Intent and scope.
 Verify the deployed commit, CI, and live Pages output before reporting success.
 
 ### Numeric figures and C layout
