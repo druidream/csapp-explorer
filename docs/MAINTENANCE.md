@@ -129,7 +129,12 @@ information in a public manifest. The manifest blob is at most 2,048 bytes.
 Probe and Publish use the same subject and body. The relay adds the protocol
 trailers and `Co-authored-by: OpenAI Dot <noreply@openai.com>`, then compares
 the full message, tree, parent, and bot identity. A mismatch fails closed.
-Probe does not create a candidate commit. Publish recomputes that Git SHA,
+Probe does not create a candidate commit. The printed SHA is a prediction,
+not a resolvable commit link. If a Probe expires, rerun it against the
+current main and use the newly reported SHA for approval: the Probe run ID
+and timestamp are part of the predicted commit.
+
+Publish recomputes that Git SHA,
 creates it as `github-actions[bot]`, and fast-forwards `main` with
 `force: false`.
 
