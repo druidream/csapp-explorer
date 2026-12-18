@@ -5,14 +5,14 @@ on: create
 permissions: {}
 
 concurrency:
-  group: csapp-lab-dot-ref-ingress-${{ github.ref }}
+  group: csapp-explorer-dot-ref-ingress-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   admit:
     name: admit
     if: >-
-      github.repository == 'druidream/csapp-lab' &&
+      github.repository == 'druidream/csapp-explorer' &&
       github.event.repository.private == false &&
       github.event.repository.fork == false &&
       github.event.ref_type == 'branch' &&
@@ -32,7 +32,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(gh api repos/druidream/csapp-lab/git/ref/heads/main --jq '.object.sha')" = "$GITHUB_SHA"
+          test "$(gh api repos/druidream/csapp-explorer/git/ref/heads/main --jq '.object.sha')" = "$GITHUB_SHA"
           gh api -H 'Accept: application/vnd.github.raw+json' \
-            "repos/druidream/csapp-lab/contents/.github/scripts/dot_publish.py?ref=$GITHUB_SHA" > "$RUNNER_TEMP/dot.py"
+            "repos/druidream/csapp-explorer/contents/.github/scripts/dot_publish.py?ref=$GITHUB_SHA" > "$RUNNER_TEMP/dot.py"
           python3 -I -B "$RUNNER_TEMP/dot.py" ingress

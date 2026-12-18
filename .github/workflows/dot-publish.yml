@@ -12,7 +12,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: csapp-lab-dot-publish-v3
+  group: csapp-explorer-dot-publish-v3
   queue: max
   cancel-in-progress: false
 
@@ -22,7 +22,7 @@ env:
     set -euo pipefail
     test "$GITHUB_REF" = refs/heads/main
     gh api -H 'Accept: application/vnd.github.raw+json' \
-      "repos/druidream/csapp-lab/contents/.github/scripts/dot_publish.py?ref=$GITHUB_SHA" > "$RUNNER_TEMP/dot.py"
+      "repos/druidream/csapp-explorer/contents/.github/scripts/dot_publish.py?ref=$GITHUB_SHA" > "$RUNNER_TEMP/dot.py"
     python3 -I -B "$RUNNER_TEMP/dot.py" "$1"
 
 jobs:
@@ -30,7 +30,7 @@ jobs:
     name: admit
     if: >-
       github.event_name == 'workflow_run' &&
-      github.repository == 'druidream/csapp-lab' &&
+      github.repository == 'druidream/csapp-explorer' &&
       github.ref == 'refs/heads/main' &&
       github.event.workflow_run.event == 'create' &&
       github.event.workflow_run.head_repository.full_name == github.repository &&
@@ -143,7 +143,7 @@ jobs:
     name: sweep
     if: >-
       github.event_name == 'schedule' &&
-      github.repository == 'druidream/csapp-lab' &&
+      github.repository == 'druidream/csapp-explorer' &&
       github.ref == 'refs/heads/main' && github.run_attempt == 1
     permissions:
       actions: read

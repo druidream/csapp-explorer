@@ -492,7 +492,7 @@ class Protocol(unittest.TestCase):
         self.assertFalse(self.api.writes)
 
     def test_baseline_and_migrated_tree(self):
-        self.assertEqual(p.REPO, "druidream/csapp-lab")
+        self.assertEqual(p.REPO, "druidream/csapp-explorer")
         self.assertEqual(p.OWNER, 7624568)
         self.assertEqual(p.PUBLISH_WORKFLOW_ID, IDS[p.PUBLISH_FILE])
         self.assertEqual(p.PAGES_WORKFLOW_ID, IDS[p.PAGES_FILE])
