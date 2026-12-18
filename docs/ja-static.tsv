@@ -55,11 +55,11 @@ C language reference: WG14 N1570 (§6.2.5, §6.3.1.1, §6.5)	C 言語の仕様�
 C source	C のソースコード
 CMU 15-213 Fall 2015 schedule	CMU 15-213 2015年秋学期の講義日程
 CMU 15-213 · Fall 2015	CMU 15-213 · 2015年秋学期
-CSAPP Lab home	CSAPP Lab ホーム
-CSAPP Lab · Independent, unofficial educational project	CSAPP Lab · 独立した非公式の学習プロジェクト
+CSAPP Explorer home	CSAPP Explorer ホーム
+CSAPP Explorer · Independent, unofficial educational project	CSAPP Explorer · 独立した非公式の学習プロジェクト
 Cache	キャッシュ
 Cache Explorer	キャッシュの実験
-Cache Explorer · CSAPP Lab	キャッシュの実験 · CSAPP Lab
+Cache Explorer · CSAPP Explorer	キャッシュの実験 · CSAPP Explorer
 Cache Memories	キャッシュメモリ
 Cache contents	キャッシュの内容
 Cache geometry	キャッシュ構成
@@ -77,7 +77,7 @@ Conflict	競合（conflict）
 Conflict pair	競合する 2 アドレス
 Control Flow	制御フロー
 Control Flow Explorer	制御フローの実験
-Control Flow Explorer · CSAPP Lab	制御フローの実験 · CSAPP Lab
+Control Flow Explorer · CSAPP Explorer	制御フローの実験 · CSAPP Explorer
 Counted loop	カウントループ
 Course topics	講義のトピック
 Current	現在値
@@ -125,7 +125,7 @@ Flip any bit. The two weight rows show what that position contributes when its b
 Flip bits and compare unsigned and two's-complement interpretations on one interactive plate.	ビットを切り替え、符号なしと 2 の補数の解釈を一つの図で比べます。
 Floating Point	浮動小数点数
 Floating Point Explorer	浮動小数点数の実験
-Floating Point Explorer · CSAPP Lab	浮動小数点数の実験 · CSAPP Lab
+Floating Point Explorer · CSAPP Explorer	浮動小数点数の実験 · CSAPP Explorer
 Follow a real x86-64 call and return one instruction at a time.	実際の x86-64 の呼び出しと復帰を 1 命令ずつ追います。
 Follow an address into the cache	アドレスがキャッシュに入るまでを追う
 Follow comparisons and loops through real machine instructions.	実際の機械命令で比較とループを追います。
@@ -154,7 +154,7 @@ Instructions, ABI, and this specimen	命令、ABI、この実例の違い
 Instructions, data, and code optimization.	命令、データ、コードの最適化。
 Integer Representation	整数表現
 Integer Representation Explorer	整数表現の実験
-Integer Representation Explorer · CSAPP Lab	整数表現の実験 · CSAPP Lab
+Integer Representation Explorer · CSAPP Explorer	整数表現の実験 · CSAPP Explorer
 Interactive plate	インタラクティブ図版
 Interpret the same bits as	同じビットの解釈を切り替える
 L02 · Bits, Bytes, and Ints: Part 1	L02 · ビット・バイト・整数（前編）
@@ -176,7 +176,7 @@ Lectures 01–04	第 01〜04 講
 Lectures 05–10	第 05〜10 講
 Lectures 11–12	第 11〜12 講
 Lectures 21–27	第 21〜27 講
-Lectures · CSAPP Lab	講義 · CSAPP Lab
+Lectures · CSAPP Explorer	講義 · CSAPP Explorer
 Linear viewport · absolute numerical positions	表示範囲 · 線形の数直線
 Linking	リンク処理
 Live-captured Linux x86-64 trace	Linux x86-64 実機で記録したトレース
@@ -195,7 +195,7 @@ Maximum unsigned value	符号なしの最大値
 Memory	メモリ
 Memory Layout	メモリ配置
 Memory Layout Explorer	メモリ配置の実験
-Memory Layout Explorer · CSAPP Lab	メモリ配置の実験 · CSAPP Lab
+Memory Layout Explorer · CSAPP Explorer	メモリ配置の実験 · CSAPP Explorer
 Memory hierarchy	メモリ階層
 Minimum two’s-complement value	2 の補数の最小値
 Model assumptions	モデルの前提
@@ -262,7 +262,7 @@ Skip to content	本文へ移動
 Smallest subnormal	最小の正の非正規化数
 Stack Frame	スタックフレーム
 Stack Frame Explorer	スタックフレームの実験
-Stack Frame Explorer · CSAPP Lab	スタックフレームの実験 · CSAPP Lab
+Stack Frame Explorer · CSAPP Explorer	スタックフレームの実験 · CSAPP Explorer
 Step forward →	1 ステップ進む →
 Step through one real function call and follow the return address.	実際の関数呼び出しを 1 命令ずつ進め、戻りアドレスを追います。
 Storage	記憶装置

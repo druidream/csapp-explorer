@@ -1,3 +1,4 @@
+import re
 from functools import partial
 from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -61,7 +62,7 @@ class PreviewTests(unittest.TestCase):
 
     def test_catalog_links_to_candidate(self):
         home = self.get("/")
-        self.assertIn("<title>CSAPP Lab</title>", home)
+        self.assertIn("<title>CSAPP Explorer</title>", home)
         self.assertIn("explorations/cache/", Document(home).references)
 
     def test_cache_model_provenance_and_legacy_route(self):
@@ -98,7 +99,12 @@ class PreviewTests(unittest.TestCase):
                 source = self.get(route)
                 doc = Document(source)
                 url = urljoin(self.base, route)
+                canonical = re.findall(r'<link rel="canonical" href="([^"]+)">', source)
                 if suffix != "labs/cache/":
+                    live_url = "https://druidream.github.io/csapp-explorer/" + route.lstrip("/")
+                    self.assertEqual(canonical, [live_url])
+                    self.assertIn(f'<meta property="og:url" content="{live_url}">', source)
+                    self.assertIn('<meta property="og:site_name" content="CSAPP Explorer">', source)
                     target = ("ja", "/ja/") if root == "/" else ("en", "/")
                     self.assertEqual(set(doc.pairs), {target[0]})
                     self.assertEqual(urlsplit(urljoin(url, doc.pairs[target[0]])).path, target[1]+suffix)
@@ -109,7 +115,10 @@ class PreviewTests(unittest.TestCase):
                     self.assertEqual(Document(self.get(target[1]+suffix)).language, target[0])
                 else:
                     self.assertIn("explorations/cache/", doc.references[0])
+                    self.assertEqual(canonical, ["../../explorations/cache/"])
                 for ref in doc.references:
+                    if ref in canonical and suffix != "labs/cache/":
+                        continue
                     if urlsplit(ref).netloc:
                         parsed = urlsplit(ref)
                         self.assertEqual(parsed.scheme, "https")

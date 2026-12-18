@@ -1,6 +1,6 @@
 # Visual foundation: Systems Atlas
 
-Systems Atlas is the approved visual direction for CSAPP Lab. It should feel like
+Systems Atlas is the approved visual direction for CSAPP Explorer. It should feel like
 a carefully set technical publication whose figures can become experiments:
 warm paper, dark ink, one restrained oxide accent, and a readable serif for
 headings. Use a compact monospace face for figure numbers and other metadata,

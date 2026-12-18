@@ -15,7 +15,8 @@ ATTR = re.compile(r'(?P<name>aria-label|placeholder|title|alt|content)="(?P<valu
 SRC = re.compile(r'(href|src)="([^"]+)"')
 SWITCH = re.compile(r'<span class="languages"[^>]*>.*?</a></span>',re.S)
 ALTERNATES = re.compile(r"  <!-- LOCALIZED EDITIONS -->.*?  <!-- /LOCALIZED EDITIONS -->\n",re.S)
-EXEMPT = re.compile(r"^(?:CSAPP Lab|0x[0-9A-Fa-f]+|A\[r\]\[c\]|[A-Z][0-9]+|[A-Z]|[0-9]+|[A-Z_]+|ret|movq|call|add_one|cache|rsp|rbp|rax|edi|eax|SF|ZF|CF|OF|NaN|Infinity|TMin|TMax|UMax|L[0-9]+)$")
+EXEMPT = re.compile(r"^(?:CSAPP Explorer|0x[0-9A-Fa-f]+|A\[r\]\[c\]|[A-Z][0-9]+|[A-Z]|[0-9]+|[A-Z_]+|ret|movq|call|add_one|cache|rsp|rbp|rax|edi|eax|SF|ZF|CF|OF|NaN|Infinity|TMin|TMax|UMax|L[0-9]+)$")
+PUBLIC_BASE = "https://druidream.github.io/csapp-explorer/"
 RAW_TAGS = {"pre","code","script","style"}
 
 
@@ -39,7 +40,13 @@ def alternate_links(page,language):
     source=page if language=="en" else PurePosixPath("ja")/page
     en=relative(source,page.parent)+"/"
     ja=relative(source,PurePosixPath("ja")/page.parent)+"/"
+    suffix = "" if source.parent == PurePosixPath(".") else str(source.parent) + "/"
+    canonical = PUBLIC_BASE + suffix
     return ("  <!-- LOCALIZED EDITIONS -->\n"
+            + f'  <link rel="canonical" href="{canonical}">\n'
+            + '  <meta property="og:site_name" content="CSAPP Explorer">\n'
+            + f'  <meta property="og:url" content="{canonical}">\n'
+            + f'  <meta property="og:locale" content="{"en_US" if language=="en" else "ja_JP"}">\n'
             + "".join(f'  <link rel="alternate" hreflang="{code}" href="{url}">\n'
                       for code,url in [("en",en),("ja",ja),("x-default",en)])
             + "  <!-- /LOCALIZED EDITIONS -->\n")
@@ -48,7 +55,13 @@ def alternate_links(page,language):
 def with_alternates(text,page,language):
     if 'http-equiv="refresh"' in text:
         return text
-    return ALTERNATES.sub("",text).replace("</head>",alternate_links(page,language)+"</head>",1)
+    title = re.search(r"<title>([^<]+)</title>", text)[1]
+    metadata = alternate_links(page,language).replace(
+        "  <!-- /LOCALIZED EDITIONS -->",
+        f'  <meta property="og:title" content="{html.escape(html.unescape(title), quote=True)}">\n'
+        "  <!-- /LOCALIZED EDITIONS -->",
+    )
+    return ALTERNATES.sub("",text).replace("</head>",metadata+"</head>",1)
 
 
 def english_nav(path,text):

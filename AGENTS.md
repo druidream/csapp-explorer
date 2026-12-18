@@ -1,6 +1,6 @@
 # Repository instructions
 
-- GitHub `druidream/csapp-lab` is the sole source of truth. Treat local
+- GitHub `druidream/csapp-explorer` is the sole source of truth. Treat local
   checkouts as disposable; do not read or modify any other repository.
 - Start with README and docs/MAINTENANCE.md. Check status and sync with
   `git pull --ff-only` when clean. Never discard uncommitted work or force-push.

@@ -1,11 +1,11 @@
-# CSAPP Lab
+# CSAPP Explorer
 
-CSAPP Lab is a collection of small, interactive explorations for learning how
+CSAPP Explorer is a collection of small, interactive explorations for learning how
 computer systems work. Change a model, observe what happens, and build intuition.
 
 ## Website
 
-[Open CSAPP Lab](https://druidream.github.io/csapp-lab/)
+[Open CSAPP Explorer](https://druidream.github.io/csapp-explorer/)
 
 ## Acknowledgments
 
@@ -14,7 +14,7 @@ Inspired by Carnegie Mellon University's
 
 ## Unofficial project
 
-CSAPP Lab is an independent educational project, not affiliated with or endorsed
+CSAPP Explorer is an independent educational project, not affiliated with or endorsed
 by Carnegie Mellon University. Its explorations are not replicas of official
 labs and do not provide course assignment solutions or redistribute course materials.
 

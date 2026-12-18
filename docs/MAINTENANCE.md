@@ -1,6 +1,6 @@
 # Maintenance and recovery
 
-The canonical remote is `https://github.com/druidream/csapp-lab.git`; GitHub
+The canonical remote is `https://github.com/druidream/csapp-explorer.git`; GitHub
 `main` is the sole source of truth. Local bundles are recovery or staging artifacts.
 Fetching via the connector is not the same as an authenticated Git CLI session.
 
@@ -21,8 +21,8 @@ Fetching via the connector is not the same as an authenticated Git CLI session.
 
 Python 3.10+ runs the preview server and test harness. Node.js 20+ runs the
 browser model tests. The Linux x86-64 native trace check additionally uses a
-C compiler and GNU binutils (already on the CI runner). The website itself
-needs no packages.
+C compiler and GNU binutils (already on the CI runner). The static website needs no packages or Vite build. Pages publishes `site/`
+unchanged; use relative asset and navigation URLs under the project prefix.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
@@ -175,8 +175,10 @@ checks the original x86-64 example. No compiler or debugger runs in the browser.
 
 ## Website language and existing reference pages
 
-The English site at the original URLs is canonical. The paired Japanese edition
-lives under `/ja/`. Edit English HTML, then update `docs/ja-static.tsv` for plain
+The English edition is canonical at
+`https://druidream.github.io/csapp-explorer/`. The paired Japanese edition
+lives under `/csapp-explorer/ja/`. The former `/csapp-lab/` Pages path is
+not a redirect; update saved links to the new prefix. Edit English HTML, then update `docs/ja-static.tsv` for plain
 text/accessible attributes and `docs/ja-rich.tsv` for intact inline code.
 Run `python3 tests/course_links.py --write` followed by
 `python3 tests/localize.py --write` and commit both editions. CI checks the
