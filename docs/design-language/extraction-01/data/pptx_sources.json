@@ -1,0 +1,22 @@
+{
+  "pptx": {
+    "filename": "02-bits-bytes-ints.pptx",
+    "sha256": "5993f8be42a38fc9db407d191802b88cde8ee32e6207838fc2ccebf843f32dcc",
+    "bytes": 9130996
+  },
+  "metadata": {
+    "title": "Introduction to Computer Systems 15-213/18-243, spring 2009 1st Lecture, Jan. 12th",
+    "creator": "Markus Pueschel",
+    "description": "Redesign of slides created by Randal E. Bryant and David R. O'Hallaron",
+    "lastModifiedBy": "Phil Gibbons",
+    "created": "2012-08-28T17:04:18Z",
+    "modified": "2025-08-25T16:54:10Z",
+    "application": "Microsoft Office PowerPoint"
+  },
+  "slide_size": {
+    "cx": "9144000",
+    "cy": "6858000",
+    "type": "screen4x3"
+  },
+  "slide_count": 65
+}

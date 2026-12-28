@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSAPP Design Language Extraction 01</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #000000;
+      --header: #990000;
+      --navy: #000066;
+      --link: #009999;
+      --muted: #a6a6a6;
+      --muted-2: #c0c0c0;
+      --emph: #c00000;
+      --annot: #cc0000;
+      --panel: #f2f2f2;
+      --yellow: #ffff99;
+      --green: #cdf1c5;
+      --pink: #f1c7c7;
+      --sign: #efbfbf;
+      --lav: #d1d1f0;
+      --warn: #ffc000;
+      --line: #ff0000;
+      --sans: Calibri, Carlito, "Segoe UI", sans-serif;
+      --mono: "Courier New", Courier, monospace;
+      --word: "Times New Roman", Times, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e8e8e8;
+      color: var(--ink);
+      font: 16px/1.45 var(--sans);
+    }
+    main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+    h1, h2, h3 { font-family: var(--sans); font-weight: 700; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    h2 { font-size: 22px; margin: 36px 0 12px; }
+    p.lead, .note { max-width: 72ch; }
+    .note { color: #333; font-size: 14px; }
+    .slide {
+      width: min(100%, 720px);
+      aspect-ratio: 4 / 3;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px #bbb;
+      margin: 12px 0 8px;
+    }
+    @media (max-width: 640px) {
+      .slide { aspect-ratio: auto; min-height: 460px; }
+      .slide-body { padding-bottom: 48px; }
+      .slide h3.title { font-size: 24px; }
+    }
+    .bar {
+      height: 18px;
+      background: var(--header);
+      color: #fff;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 0 10px;
+      font: 700 12px/1 var(--word);
+    }
+    .slide-body { padding: 18px 28px 36px; }
+    .slide h3.title {
+      font-size: 28px;
+      margin: 8px 0 16px;
+      font-weight: 700;
+    }
+    .footer {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+    }
+    .footer .num { font-weight: 700; }
+    ul.lvl1 { list-style: none; padding: 0; margin: 0; }
+    ul.lvl1 > li { margin: 0 0 8px; font-size: 20px; font-weight: 700; }
+    ul.lvl1 > li::before, ul.lvl2 > li::before {
+      content: "";
+      display: inline-block;
+      width: 0.55em;
+      height: 0.55em;
+      background: var(--header);
+      margin-right: 0.45em;
+      vertical-align: 0.05em;
+    }
+    ul.lvl2 { list-style: none; padding: 4px 0 0 1.2em; }
+    ul.lvl2 > li { font-size: 16px; font-weight: 400; margin: 3px 0; }
+    ul.lvl2 > li::before { width: 0.42em; height: 0.42em; }
+    .muted { color: var(--muted); }
+    .muted2 { color: var(--muted-2); }
+    a { color: var(--link); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .swatch { background: #fff; border: 1px solid #ccc; }
+    .swatch .chip { height: 56px; }
+    .swatch .meta { padding: 8px; font-size: 12px; }
+    .swatch code { font-family: var(--mono); }
+    table.hex { border-collapse: collapse; color: var(--navy); font: 700 14px/1.2 var(--mono); }
+    table.hex th, table.hex td { border: 1.5px solid var(--navy); padding: 3px 8px; text-align: center; }
+    table.hex th { font-family: var(--sans); font-weight: 400; }
+    .bits { display: flex; gap: 0; font: 700 16px/1 var(--mono); }
+    .bits span { width: 28px; height: 28px; border: 1.5px solid var(--navy); display: grid; place-items: center; }
+    .bits .chg { color: var(--annot); }
+    .mem { display: flex; }
+    .mem div { width: 52px; text-align: center; }
+    .mem .addr { color: var(--navy); font: 700 12px var(--mono); margin-bottom: 4px; }
+    .mem .cell { background: var(--yellow); border: 1.5px solid var(--navy); font: 700 16px/32px var(--mono); height: 32px; }
+    .panel { background: var(--panel); padding: 10px 14px; font: 700 15px/1.45 var(--mono); color: var(--navy); }
+    .map { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 360px; }
+    .map table { width: 100%; border-collapse: collapse; font: 700 13px var(--mono); }
+    .map th { background: #ffff00; border: 1px solid #000; }
+    .map td { border: 1px solid #000; text-align: center; }
+    .map .pos { background: var(--green); }
+    .map .neg { background: var(--pink); }
+    .callout { background: var(--emph); color: #fff; padding: 14px 16px; font-weight: 700; }
+    .warn { background: var(--warn); padding: 10px 14px; font-weight: 700; }
+    .nline { position: relative; height: 48px; margin: 12px 0 4px; }
+    .nline .axis { position: absolute; left: 0; right: 0; top: 16px; height: 2px; background: var(--line); }
+    .nline .dot { position: absolute; top: 8px; width: 18px; height: 18px; border-radius: 50%; background: var(--line); }
+    .combo { display: grid; grid-template-columns: 140px 1fr; gap: 8px; align-items: center; margin: 6px 0; }
+    .combo .sample { padding: 8px 10px; border: 1px solid #ddd; }
+    .type-row { display: grid; grid-template-columns: 180px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid #ddd; }
+    .kicker { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">Extraction 01 · not a redesign</p>
+    <h1>CSAPP lecture color and type</h1>
+    <p class="lead">Independent showcase of values extracted from one Bits, Bytes, and Integers deck. Specimens use original short examples. Lecture slides are not reproduced.</p>
+    <p class="note">Calibri and some lecture faces may be missing on this machine. The CSS stacks keep the extracted family names first, then local fallbacks.</p>
+
+    <h2>Canvas chrome</h2>
+    <div class="slide" aria-label="Specimen slide using extracted chrome and outline styles">
+      <div class="bar">Carnegie Mellon</div>
+      <div class="slide-body">
+        <h3 class="title">Specimen title, 36 pt bold</h3>
+        <ul class="lvl1">
+          <li>Level-1 item, Calibri Bold
+            <ul class="lvl2">
+              <li>Level-2 item, Calibri regular</li>
+              <li class="muted">Dimmed sibling, #A6A6A6</li>
+            </ul>
+          </li>
+          <li class="muted2">Inactive outline item, #C0C0C0</li>
+        </ul>
+        <p><a href="#links">https://example.edu/course/quiz</a></p>
+      </div>
+      <div class="footer"><span>Footer citation, Calibri 10 pt</span><span class="num">1</span></div>
+    </div>
+
+    <h2>Stable palette</h2>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#990000"></div><div class="meta"><strong>Header / bullet</strong><br><code>#990000</code><br>declared accent1</div></div>
+      <div class="swatch"><div class="chip" style="background:#000066"></div><div class="meta"><strong>Data navy</strong><br><code>#000066</code><br>observed, not accent2</div></div>
+      <div class="swatch"><div class="chip" style="background:#009999"></div><div class="meta"><strong>Link</strong><br><code>#009999</code><br>declared hlink</div></div>
+      <div class="swatch"><div class="chip" style="background:#000000"></div><div class="meta"><strong>Ink</strong><br><code>#000000</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#ffffff;border-bottom:1px solid #ddd"></div><div class="meta"><strong>Ground</strong><br><code>#FFFFFF</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#a6a6a6"></div><div class="meta"><strong>Muted agenda</strong><br><code>#A6A6A6</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#c0c0c0"></div><div class="meta"><strong>Muted secondary</strong><br><code>#C0C0C0</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#c00000"></div><div class="meta"><strong>Emphasis</strong><br><code>#C00000</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#cc0000"></div><div class="meta"><strong>Annotation</strong><br><code>#CC0000</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#f2f2f2"></div><div class="meta"><strong>Code panel</strong><br><code>#F2F2F2</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#ffff99"></div><div class="meta"><strong>Cell highlight</strong><br><code>#FFFF99</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#cdf1c5"></div><div class="meta"><strong>Map positive</strong><br><code>#CDF1C5</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#f1c7c7"></div><div class="meta"><strong>Map negative</strong><br><code>#F1C7C7</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#efbfbf"></div><div class="meta"><strong>Sign / carry</strong><br><code>#EFBFBF</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#d1d1f0"></div><div class="meta"><strong>Diagram fill</strong><br><code>#D1D1F0</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#ffc000"></div><div class="meta"><strong>Warning</strong><br><code>#FFC000</code><br>local</div></div>
+    </div>
+
+    <h2>Semantic combinations</h2>
+    <div class="combo"><div>Ink on ground</div><div class="sample" style="background:#fff;color:#000">Primary teaching text</div></div>
+    <div class="combo"><div>Inverse chrome</div><div class="sample" style="background:#990000;color:#fff;font-family:Times New Roman, Times, serif;font-weight:700">Carnegie Mellon</div></div>
+    <div class="combo"><div>Navy data</div><div class="sample" style="color:#000066;font-family:Courier New, monospace;font-weight:700">0xA5  1010 0101</div></div>
+    <div class="combo"><div>Link</div><div class="sample"><a href="#links">underlined teal link</a></div></div>
+    <div class="combo"><div>Callout</div><div class="sample callout">White text on #C00000</div></div>
+    <div class="combo"><div>Warning</div><div class="sample warn">Black text on #FFC000</div></div>
+
+    <h2>Type hierarchy</h2>
+    <div class="type-row"><div>Title</div><div style="font-size:36px;font-weight:700">Bits and bytes</div></div>
+    <div class="type-row"><div>Level 1</div><div style="font-size:24px;font-weight:700">Represent a value as bits</div></div>
+    <div class="type-row"><div>Level 2</div><div style="font-size:20px">A byte is eight bits</div></div>
+    <div class="type-row"><div>Figure label</div><div style="font-size:18px">Address 0x100</div></div>
+    <div class="type-row"><div>Mono data</div><div style="font:700 18px Courier New, monospace;color:#000066">FA 1D 37</div></div>
+    <div class="type-row"><div>Footer</div><div style="font-size:10px">Citation line and page number</div></div>
+    <div class="type-row"><div>Wordmark</div><div style="font:700 12px Times New Roman, Times, serif">Carnegie Mellon</div></div>
+
+    <h2>Technical specimens</h2>
+    <h3>Hex table</h3>
+    <table class="hex">
+      <thead><tr><th>Hex</th><th>Decimal</th><th>Binary</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>10</td><td>1010</td></tr>
+        <tr><td>B</td><td>11</td><td>1011</td></tr>
+        <tr><td>C</td><td>12</td><td>1100</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Bit row with changed bits</h3>
+    <div class="bits" aria-label="Eight bit cells">
+      <span class="chg">1</span><span>0</span><span class="chg">1</span><span>0</span>
+      <span>0</span><span>1</span><span>0</span><span>1</span>
+    </div>
+
+    <h3>Memory row</h3>
+    <div class="mem">
+      <div><div class="addr">0x100</div><div class="cell">01</div></div>
+      <div><div class="addr">0x101</div><div class="cell">23</div></div>
+      <div><div class="addr">0x102</div><div class="cell">45</div></div>
+      <div><div class="addr">0x103</div><div class="cell">67</div></div>
+    </div>
+
+    <h3>Code panel</h3>
+    <div class="panel">unsigned x = 0xA5;<br>x = x &amp; 0x0F;</div>
+
+    <h3>Mapping bands</h3>
+    <div class="map">
+      <table>
+        <tr><th>Signed</th></tr>
+        <tr><td class="pos">0</td></tr>
+        <tr><td class="pos">1</td></tr>
+        <tr><td class="neg">-2</td></tr>
+        <tr><td class="neg">-1</td></tr>
+      </table>
+      <table>
+        <tr><th>Unsigned</th></tr>
+        <tr><td class="pos">0</td></tr>
+        <tr><td class="pos">1</td></tr>
+        <tr><td class="neg">2</td></tr>
+        <tr><td class="neg">3</td></tr>
+      </table>
+    </div>
+
+    <h3>Number line, local #FF0000</h3>
+    <div class="nline" aria-hidden="true">
+      <div class="axis"></div>
+      <div class="dot" style="left:18%"></div>
+      <div class="dot" style="left:48%"></div>
+      <div class="dot" style="left:78%"></div>
+    </div>
+
+    <h2 id="links">Reading the labels</h2>
+    <p class="note">Names such as “data navy” and “map positive” are extraction labels. Theme accent2 is #333399; this deck’s measured data navy is #000066. See DESIGN_LANGUAGE.md and EXTRACTION_REPORT.md.</p>
+  </main>
+</body>
+</html>

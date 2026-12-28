@@ -1,0 +1,79 @@
+[
+  {
+    "slide": 32,
+    "source_part": "ppt/slides/slide32.xml",
+    "progId": "Word.Document.8",
+    "name": "Document",
+    "embed": "ppt/embeddings/oleObject1.bin"
+  },
+  {
+    "slide": 32,
+    "source_part": "ppt/slides/slide32.xml",
+    "progId": "Word.Document.8",
+    "name": "Document",
+    "embed": "ppt/embeddings/oleObject2.bin"
+  },
+  {
+    "slide": 33,
+    "source_part": "ppt/slides/slide33.xml",
+    "progId": "Equation.3",
+    "name": "Equation",
+    "embed": "ppt/embeddings/oleObject3.bin"
+  },
+  {
+    "slide": 33,
+    "source_part": "ppt/slides/slide33.xml",
+    "progId": "Equation.3",
+    "name": "Equation",
+    "embed": "ppt/embeddings/oleObject4.bin"
+  },
+  {
+    "slide": 33,
+    "source_part": "ppt/slides/slide33.xml",
+    "progId": "Word.Document.8",
+    "name": "Document",
+    "embed": "ppt/embeddings/oleObject5.bin"
+  },
+  {
+    "slide": 34,
+    "source_part": "ppt/slides/slide34.xml",
+    "progId": "Word.Document.8",
+    "name": "Document",
+    "embed": "ppt/embeddings/oleObject6.bin"
+  },
+  {
+    "slide": 52,
+    "source_part": "ppt/slides/slide52.xml",
+    "progId": "Excel.Sheet.8",
+    "name": "Chart",
+    "embed": "ppt/embeddings/oleObject7.bin"
+  },
+  {
+    "slide": 53,
+    "source_part": "ppt/slides/slide53.xml",
+    "progId": "Excel.Sheet.8",
+    "name": "Chart",
+    "embed": "ppt/embeddings/oleObject8.bin"
+  },
+  {
+    "slide": 54,
+    "source_part": "ppt/slides/slide54.xml",
+    "progId": "Excel.Sheet.8",
+    "name": "Chart",
+    "embed": "ppt/embeddings/oleObject9.bin"
+  },
+  {
+    "slide": 57,
+    "source_part": "ppt/slides/slide57.xml",
+    "progId": "Word.Document.8",
+    "name": "Document",
+    "embed": "ppt/embeddings/oleObject10.bin"
+  },
+  {
+    "slide": 58,
+    "source_part": "ppt/slides/slide58.xml",
+    "progId": "Word.Document.8",
+    "name": "Document",
+    "embed": "ppt/embeddings/oleObject11.bin"
+  }
+]

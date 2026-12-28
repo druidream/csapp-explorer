@@ -1,0 +1,6463 @@
+[
+  {
+    "page": 1,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 110,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        82
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "GillSansMT-Bold",
+        6
+      ],
+      [
+        "GillSansMT-Condensed",
+        6
+      ],
+      [
+        "Calibri-Bold",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        9.96,
+        83
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        18.0,
+        6
+      ],
+      [
+        15.96,
+        6
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        83
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "BFBFBF",
+        12
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 2,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 203,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        162
+      ],
+      [
+        "Calibri-Bold",
+        26
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        9.96,
+        83
+      ],
+      [
+        20.04,
+        78
+      ],
+      [
+        36.0,
+        25
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        13.32,
+        2
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        188
+      ],
+      [
+        "FFFFFF",
+        15
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 3,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 380,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        201
+      ],
+      [
+        "Calibri-Bold",
+        156
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings2",
+        4
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        24.0,
+        130
+      ],
+      [
+        20.04,
+        119
+      ],
+      [
+        9.96,
+        83
+      ],
+      [
+        36.0,
+        25
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        14.4,
+        4
+      ],
+      [
+        21.96,
+        4
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        319
+      ],
+      [
+        "7F7F7F",
+        38
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        8
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 4,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 636,
+    "rect_count": 3,
+    "curve_count": 4,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        501
+      ],
+      [
+        "Calibri-Bold",
+        116
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings2",
+        2
+      ],
+      [
+        "Wingdings-Regular",
+        2
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        12.0,
+        218
+      ],
+      [
+        20.04,
+        216
+      ],
+      [
+        24.0,
+        99
+      ],
+      [
+        9.96,
+        83
+      ],
+      [
+        36.0,
+        16
+      ],
+      [
+        14.4,
+        2
+      ],
+      [
+        21.96,
+        2
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        414
+      ],
+      [
+        "009999",
+        203
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        4
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        2
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 5,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 466,
+    "rect_count": 7,
+    "curve_count": 7,
+    "line_count": 11,
+    "fonts_by_chars": [
+      [
+        "Calibri-Bold",
+        233
+      ],
+      [
+        "Calibri",
+        193
+      ],
+      [
+        "ArialMT",
+        19
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings2",
+        3
+      ],
+      [
+        "Wingdings-Regular",
+        3
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        18.0,
+        320
+      ],
+      [
+        9.96,
+        83
+      ],
+      [
+        36.0,
+        42
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        10.8,
+        3
+      ],
+      [
+        19.8,
+        3
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        426
+      ],
+      [
+        "000066",
+        19
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        6
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        4
+      ],
+      [
+        "00FF99",
+        2
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 6,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 629,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        339
+      ],
+      [
+        "Calibri-Bold",
+        268
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ],
+      [
+        "Wingdings2",
+        3
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        257
+      ],
+      [
+        24.0,
+        246
+      ],
+      [
+        9.96,
+        83
+      ],
+      [
+        36.0,
+        21
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        4
+      ],
+      [
+        14.4,
+        3
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        607
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        7
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 7,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 590,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        419
+      ],
+      [
+        "Calibri-Bold",
+        145
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        9
+      ],
+      [
+        "Wingdings2",
+        2
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        281
+      ],
+      [
+        24.0,
+        108
+      ],
+      [
+        9.96,
+        83
+      ],
+      [
+        13.32,
+        56
+      ],
+      [
+        36.0,
+        36
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        15.96,
+        8
+      ],
+      [
+        14.4,
+        2
+      ],
+      [
+        21.96,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        572
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        3
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 8,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 558,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        335
+      ],
+      [
+        "Calibri-Bold",
+        201
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ],
+      [
+        "Wingdings2",
+        3
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        253
+      ],
+      [
+        24.0,
+        179
+      ],
+      [
+        9.96,
+        83
+      ],
+      [
+        36.0,
+        21
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        4
+      ],
+      [
+        14.4,
+        3
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        536
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        7
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 9,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 618,
+    "rect_count": 53,
+    "curve_count": 25,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        396
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        132
+      ],
+      [
+        "Calibri-Bold",
+        65
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        8
+      ],
+      [
+        "Wingdings2",
+        2
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        304
+      ],
+      [
+        18.0,
+        102
+      ],
+      [
+        9.96,
+        83
+      ],
+      [
+        24.0,
+        79
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        36.0,
+        11
+      ],
+      [
+        13.32,
+        10
+      ],
+      [
+        15.96,
+        6
+      ],
+      [
+        21.96,
+        6
+      ],
+      [
+        14.4,
+        2
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        493
+      ],
+      [
+        "000066",
+        102
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        8
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        52
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 10,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 334,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        201
+      ],
+      [
+        "Calibri-Bold",
+        110
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings2",
+        4
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        119
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        76
+      ],
+      [
+        36.0,
+        32
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        14.4,
+        4
+      ],
+      [
+        21.96,
+        4
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        139
+      ],
+      [
+        "C0C0C0",
+        132
+      ],
+      [
+        "A6A6A6",
+        40
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        8
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 11,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 378,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri-Bold",
+        206
+      ],
+      [
+        "Calibri",
+        150
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        6
+      ],
+      [
+        "Wingdings2",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        190
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        41
+      ],
+      [
+        32.04,
+        26
+      ],
+      [
+        12.0,
+        19
+      ],
+      [
+        36.0,
+        15
+      ],
+      [
+        14.4,
+        1
+      ],
+      [
+        21.96,
+        1
+      ],
+      [
+        15.96,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        357
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "980002",
+        4
+      ],
+      [
+        "990000",
+        2
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 12,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 356,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 4,
+    "fonts_by_chars": [
+      [
+        "CourierNewPS-BoldMT",
+        136
+      ],
+      [
+        "Calibri",
+        108
+      ],
+      [
+        "Calibri-Bold",
+        94
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings2",
+        2
+      ],
+      [
+        "Wingdings-Regular",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        162
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        68
+      ],
+      [
+        36.0,
+        24
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        14.4,
+        2
+      ],
+      [
+        21.96,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        202
+      ],
+      [
+        "000066",
+        72
+      ],
+      [
+        "FFFFFF",
+        47
+      ],
+      [
+        "CC0000",
+        32
+      ],
+      [
+        "990000",
+        3
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 13,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 480,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        369
+      ],
+      [
+        "Calibri-Bold",
+        67
+      ],
+      [
+        "Calibri-Italic",
+        16
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        10
+      ],
+      [
+        "Wingdings2",
+        2
+      ],
+      [
+        "CambriaMath",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        303
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        41
+      ],
+      [
+        24.0,
+        24
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        6
+      ],
+      [
+        15.96,
+        4
+      ],
+      [
+        14.4,
+        2
+      ],
+      [
+        13.32,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        449
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        8
+      ],
+      [
+        "FF0000",
+        8
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 14,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 594,
+    "rect_count": 50,
+    "curve_count": 25,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        376
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        102
+      ],
+      [
+        "Calibri-Bold",
+        87
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        12
+      ],
+      [
+        "Wingdings2",
+        2
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        18.0,
+        294
+      ],
+      [
+        20.04,
+        88
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        64
+      ],
+      [
+        12.0,
+        25
+      ],
+      [
+        36.0,
+        25
+      ],
+      [
+        14.4,
+        7
+      ],
+      [
+        19.8,
+        4
+      ],
+      [
+        21.96,
+        3
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        358
+      ],
+      [
+        "FFFFFF",
+        125
+      ],
+      [
+        "000066",
+        102
+      ],
+      [
+        "990000",
+        9
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        49
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 15,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 594,
+    "rect_count": 50,
+    "curve_count": 25,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        376
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        102
+      ],
+      [
+        "Calibri-Bold",
+        87
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        12
+      ],
+      [
+        "Wingdings2",
+        2
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        18.0,
+        294
+      ],
+      [
+        20.04,
+        88
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        64
+      ],
+      [
+        12.0,
+        25
+      ],
+      [
+        36.0,
+        25
+      ],
+      [
+        14.4,
+        7
+      ],
+      [
+        19.8,
+        4
+      ],
+      [
+        21.96,
+        3
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        468
+      ],
+      [
+        "000066",
+        102
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        9
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        49
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 16,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 769,
+    "rect_count": 50,
+    "curve_count": 25,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        551
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        102
+      ],
+      [
+        "Calibri-Bold",
+        91
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        8
+      ],
+      [
+        "Wingdings2",
+        2
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        18.0,
+        472
+      ],
+      [
+        20.04,
+        88
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        64
+      ],
+      [
+        12.0,
+        26
+      ],
+      [
+        36.0,
+        25
+      ],
+      [
+        14.4,
+        4
+      ],
+      [
+        21.96,
+        3
+      ],
+      [
+        19.8,
+        3
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        514
+      ],
+      [
+        "FFFFFF",
+        145
+      ],
+      [
+        "000066",
+        102
+      ],
+      [
+        "990000",
+        8
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        49
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 17,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 495,
+    "rect_count": 2,
+    "curve_count": 2,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        351
+      ],
+      [
+        "Calibri-Bold",
+        116
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        11
+      ],
+      [
+        "Wingdings2",
+        2
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        209
+      ],
+      [
+        18.0,
+        87
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        56
+      ],
+      [
+        36.0,
+        31
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        19.8,
+        6
+      ],
+      [
+        15.96,
+        4
+      ],
+      [
+        14.4,
+        2
+      ],
+      [
+        21.96,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        354
+      ],
+      [
+        "FFFFFF",
+        89
+      ],
+      [
+        "C00000",
+        43
+      ],
+      [
+        "990000",
+        9
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 18,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 682,
+    "rect_count": 36,
+    "curve_count": 0,
+    "line_count": 4,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        350
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        148
+      ],
+      [
+        "Calibri-Bold",
+        61
+      ],
+      [
+        "ArialMT",
+        42
+      ],
+      [
+        "CourierNewPS-BoldItalicMT",
+        42
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "CourierNewPSMT",
+        12
+      ],
+      [
+        "Wingdings-Regular",
+        9
+      ],
+      [
+        "Wingdings2",
+        3
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        270
+      ],
+      [
+        18.0,
+        230
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        55
+      ],
+      [
+        36.0,
+        16
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        5
+      ],
+      [
+        15.96,
+        4
+      ],
+      [
+        14.4,
+        3
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        431
+      ],
+      [
+        "000066",
+        160
+      ],
+      [
+        "FFFFFF",
+        77
+      ],
+      [
+        "990000",
+        8
+      ],
+      [
+        "C00000",
+        6
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "000066",
+        19
+      ],
+      [
+        "FFFFFF",
+        9
+      ],
+      [
+        "A8E799",
+        4
+      ],
+      [
+        "F1C7C7",
+        2
+      ],
+      [
+        "990000",
+        1
+      ],
+      [
+        "000000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 19,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 320,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        201
+      ],
+      [
+        "Calibri-Bold",
+        97
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ],
+      [
+        "Wingdings2",
+        3
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        119
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        63
+      ],
+      [
+        36.0,
+        32
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        4
+      ],
+      [
+        14.4,
+        3
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        159
+      ],
+      [
+        "C0C0C0",
+        84
+      ],
+      [
+        "A6A6A6",
+        55
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        7
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 20,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 589,
+    "rect_count": 2,
+    "curve_count": 28,
+    "line_count": 3,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        411
+      ],
+      [
+        "Calibri-Bold",
+        157
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ],
+      [
+        "Wingdings2",
+        2
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        329
+      ],
+      [
+        24.0,
+        136
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        19
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        4
+      ],
+      [
+        14.4,
+        2
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        568
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        6
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 21,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 635,
+    "rect_count": 2,
+    "curve_count": 80,
+    "line_count": 5,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        570
+      ],
+      [
+        "Calibri-Bold",
+        49
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings2",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        12.0,
+        503
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        30
+      ],
+      [
+        24.0,
+        17
+      ],
+      [
+        14.4,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        619
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        1
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 22,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 697,
+    "rect_count": 2,
+    "curve_count": 16,
+    "line_count": 1,
+    "fonts_by_chars": [
+      [
+        "Calibri-Bold",
+        470
+      ],
+      [
+        "Calibri",
+        205
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings2",
+        4
+      ],
+      [
+        "Wingdings-Regular",
+        3
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        12.0,
+        368
+      ],
+      [
+        20.04,
+        123
+      ],
+      [
+        24.0,
+        107
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        8
+      ],
+      [
+        14.4,
+        4
+      ],
+      [
+        21.96,
+        3
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        675
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        7
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 23,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 374,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        228
+      ],
+      [
+        "Calibri-Bold",
+        122
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        7
+      ],
+      [
+        "Wingdings2",
+        2
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        146
+      ],
+      [
+        24.0,
+        102
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        18
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        7
+      ],
+      [
+        14.4,
+        2
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        350
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        9
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 24,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 649,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        330
+      ],
+      [
+        "Calibri-Bold",
+        300
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings2",
+        2
+      ],
+      [
+        "Wingdings-Regular",
+        2
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        24.0,
+        264
+      ],
+      [
+        20.04,
+        248
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        34
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        14.4,
+        2
+      ],
+      [
+        21.96,
+        2
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        630
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        4
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 25,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 715,
+    "rect_count": 2,
+    "curve_count": 16,
+    "line_count": 1,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        566
+      ],
+      [
+        "Calibri-Bold",
+        124
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        7
+      ],
+      [
+        "Wingdings2",
+        3
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        265
+      ],
+      [
+        12.0,
+        234
+      ],
+      [
+        24.0,
+        91
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        31
+      ],
+      [
+        21.96,
+        6
+      ],
+      [
+        14.4,
+        3
+      ],
+      [
+        15.96,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        691
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        9
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 26,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 432,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        284
+      ],
+      [
+        "Calibri-Bold",
+        122
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        7
+      ],
+      [
+        "Wingdings2",
+        4
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        202
+      ],
+      [
+        24.0,
+        106
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        36.0,
+        14
+      ],
+      [
+        21.96,
+        6
+      ],
+      [
+        14.4,
+        4
+      ],
+      [
+        15.96,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        404
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        10
+      ],
+      [
+        "C00000",
+        3
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 27,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 301,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        179
+      ],
+      [
+        "Calibri-Bold",
+        99
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        5
+      ],
+      [
+        "Wingdings2",
+        3
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        97
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        81
+      ],
+      [
+        36.0,
+        16
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        5
+      ],
+      [
+        14.4,
+        3
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        278
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        8
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 28,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 584,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        295
+      ],
+      [
+        "Calibri-Bold",
+        265
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        6
+      ],
+      [
+        "Wingdings2",
+        3
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        24.0,
+        240
+      ],
+      [
+        20.04,
+        213
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        23
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        6
+      ],
+      [
+        14.4,
+        3
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        560
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        9
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 29,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 502,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri-Bold",
+        319
+      ],
+      [
+        "Calibri",
+        160
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings2",
+        4
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        24.0,
+        298
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        20.04,
+        78
+      ],
+      [
+        36.0,
+        19
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        14.4,
+        4
+      ],
+      [
+        21.96,
+        4
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        479
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        8
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 30,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 350,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        224
+      ],
+      [
+        "Calibri-Bold",
+        102
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        6
+      ],
+      [
+        "Wingdings2",
+        3
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        142
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        75
+      ],
+      [
+        36.0,
+        25
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        6
+      ],
+      [
+        14.4,
+        3
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        326
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        9
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 31,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 611,
+    "rect_count": 2,
+    "curve_count": 16,
+    "line_count": 1,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        492
+      ],
+      [
+        "Calibri-Bold",
+        96
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        6
+      ],
+      [
+        "Wingdings2",
+        2
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        12.0,
+        234
+      ],
+      [
+        20.04,
+        191
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        66
+      ],
+      [
+        36.0,
+        28
+      ],
+      [
+        21.96,
+        3
+      ],
+      [
+        15.96,
+        3
+      ],
+      [
+        14.4,
+        2
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        579
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "FF0000",
+        12
+      ],
+      [
+        "990000",
+        5
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 32,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 447,
+    "rect_count": 146,
+    "curve_count": 0,
+    "line_count": 168,
+    "fonts_by_chars": [
+      [
+        "CourierNewPS-BoldMT",
+        164
+      ],
+      [
+        "Calibri-Bold",
+        117
+      ],
+      [
+        "Calibri",
+        82
+      ],
+      [
+        "Arial-BoldMT",
+        68
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "TimesNewRomanPSMT",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        17.43,
+        122
+      ],
+      [
+        17.92,
+        109
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        84
+      ],
+      [
+        36.0,
+        31
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        11.62,
+        1
+      ],
+      [
+        11.95,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        407
+      ],
+      [
+        "C00000",
+        25
+      ],
+      [
+        "FFFFFF",
+        15
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "000000",
+        144
+      ],
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 33,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 548,
+    "rect_count": 61,
+    "curve_count": 3,
+    "line_count": 77,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        246
+      ],
+      [
+        "Calibri-Bold",
+        95
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        53
+      ],
+      [
+        "CourierNewPSMT",
+        50
+      ],
+      [
+        "ArialMT",
+        33
+      ],
+      [
+        "TimesNewRomanPS-ItalicMT",
+        19
+      ],
+      [
+        "TimesNewRomanPSMT",
+        16
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "SymbolMT",
+        15
+      ],
+      [
+        "Wingdings2",
+        3
+      ],
+      [
+        "Wingdings-Regular",
+        3
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        132
+      ],
+      [
+        24.0,
+        97
+      ],
+      [
+        17.4,
+        85
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        18.0,
+        69
+      ],
+      [
+        12.0,
+        37
+      ],
+      [
+        36.0,
+        29
+      ],
+      [
+        42.0,
+        8
+      ],
+      [
+        14.4,
+        3
+      ],
+      [
+        21.96,
+        2
+      ],
+      [
+        15.96,
+        1
+      ],
+      [
+        9.63,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        528
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        5
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "000000",
+        58
+      ],
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ],
+      [
+        "CDF1C5",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 34,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 444,
+    "rect_count": 102,
+    "curve_count": 0,
+    "line_count": 112,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        162
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        140
+      ],
+      [
+        "Calibri-Bold",
+        55
+      ],
+      [
+        "Arial-BoldMT",
+        24
+      ],
+      [
+        "Calibri-Italic",
+        20
+      ],
+      [
+        "ArialMT",
+        20
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        5
+      ],
+      [
+        "Wingdings2",
+        2
+      ],
+      [
+        "TimesNewRomanPSMT",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        17.79,
+        184
+      ],
+      [
+        20.04,
+        107
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        18.0,
+        25
+      ],
+      [
+        12.0,
+        17
+      ],
+      [
+        36.0,
+        14
+      ],
+      [
+        13.32,
+        7
+      ],
+      [
+        21.96,
+        5
+      ],
+      [
+        11.86,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        422
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        7
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "000000",
+        100
+      ],
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 35,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 170,
+    "rect_count": 2,
+    "curve_count": 1,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        82
+      ],
+      [
+        "Calibri-Bold",
+        73
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        9.96,
+        84
+      ],
+      [
+        26.04,
+        61
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        36.0,
+        10
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        104
+      ],
+      [
+        "009999",
+        51
+      ],
+      [
+        "FFFFFF",
+        15
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 36,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 334,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        182
+      ],
+      [
+        "Calibri-Bold",
+        129
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings2",
+        4
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        119
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        76
+      ],
+      [
+        36.0,
+        32
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        14.4,
+        4
+      ],
+      [
+        21.96,
+        4
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "A6A6A6",
+        155
+      ],
+      [
+        "000000",
+        143
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "C0C0C0",
+        13
+      ],
+      [
+        "990000",
+        8
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 37,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 259,
+    "rect_count": 37,
+    "curve_count": 4,
+    "line_count": 62,
+    "fonts_by_chars": [
+      [
+        "CourierNewPS-BoldMT",
+        110
+      ],
+      [
+        "Calibri",
+        89
+      ],
+      [
+        "Calibri-Bold",
+        44
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "SymbolMT",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        15.96,
+        128
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        25
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        20.04,
+        7
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        244
+      ],
+      [
+        "FFFFFF",
+        15
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "CDF1C5",
+        16
+      ],
+      [
+        "F1C7C7",
+        16
+      ],
+      [
+        "FFFF99",
+        3
+      ],
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 38,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 269,
+    "rect_count": 19,
+    "curve_count": 4,
+    "line_count": 4,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        200
+      ],
+      [
+        "Calibri-Bold",
+        36
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "TimesNewRomanPS-ItalicMT",
+        8
+      ],
+      [
+        "Calibri-Italic",
+        7
+      ],
+      [
+        "TimesNewRomanPSMT",
+        3
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        136
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        34
+      ],
+      [
+        12.0,
+        15
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        254
+      ],
+      [
+        "FFFFFF",
+        15
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        16
+      ],
+      [
+        "990000",
+        1
+      ],
+      [
+        "F1C7C7",
+        1
+      ],
+      [
+        "D1D1F0",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 39,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 256,
+    "rect_count": 6,
+    "curve_count": 22,
+    "line_count": 2,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        168
+      ],
+      [
+        "Calibri-Bold",
+        42
+      ],
+      [
+        "Calibri-Italic",
+        26
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "SymbolMT",
+        2
+      ],
+      [
+        "Wingdings-Regular",
+        2
+      ],
+      [
+        "Wingdings2",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        133
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        21
+      ],
+      [
+        12.0,
+        16
+      ],
+      [
+        21.96,
+        2
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        238
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        3
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "CDF1C5",
+        2
+      ],
+      [
+        "EFBFBF",
+        2
+      ],
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 40,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 510,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        285
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        162
+      ],
+      [
+        "Calibri-Bold",
+        42
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ],
+      [
+        "Wingdings2",
+        2
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        218
+      ],
+      [
+        18.0,
+        147
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        24
+      ],
+      [
+        24.0,
+        16
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        4
+      ],
+      [
+        14.4,
+        2
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        489
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        6
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 41,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 788,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        583
+      ],
+      [
+        "Calibri-Bold",
+        135
+      ],
+      [
+        "Calibri-BoldItalic",
+        41
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        8
+      ],
+      [
+        "Wingdings-Regular",
+        3
+      ],
+      [
+        "Wingdings2",
+        2
+      ],
+      [
+        "Calibri-Italic",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        455
+      ],
+      [
+        21.0,
+        152
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        58
+      ],
+      [
+        36.0,
+        17
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        3
+      ],
+      [
+        14.4,
+        2
+      ],
+      [
+        15.96,
+        2
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        537
+      ],
+      [
+        "FFFFFF",
+        157
+      ],
+      [
+        "C00000",
+        89
+      ],
+      [
+        "990000",
+        5
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 42,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 313,
+    "rect_count": 3,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri-Bold",
+        186
+      ],
+      [
+        "Calibri",
+        96
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "CourierNewPSMT",
+        11
+      ],
+      [
+        "Wingdings2",
+        4
+      ],
+      [
+        "Wingdings-Regular",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        24.0,
+        139
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        44
+      ],
+      [
+        20.04,
+        25
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        14.4,
+        4
+      ],
+      [
+        15.96,
+        1
+      ],
+      [
+        21.96,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        293
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        5
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ],
+      [
+        "FFC000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 43,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 334,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        180
+      ],
+      [
+        "Calibri-Bold",
+        131
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings2",
+        4
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        119
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        76
+      ],
+      [
+        36.0,
+        32
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        14.4,
+        4
+      ],
+      [
+        21.96,
+        4
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "A6A6A6",
+        153
+      ],
+      [
+        "000000",
+        145
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "C0C0C0",
+        13
+      ],
+      [
+        "990000",
+        8
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 44,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 302,
+    "rect_count": 25,
+    "curve_count": 17,
+    "line_count": 13,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        231
+      ],
+      [
+        "Calibri-Bold",
+        26
+      ],
+      [
+        "Calibri-Italic",
+        20
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ],
+      [
+        "TimesNewRomanPS-ItalicMT",
+        3
+      ],
+      [
+        "Wingdings2",
+        2
+      ],
+      [
+        "TimesNewRomanPSMT",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        122
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        14.04,
+        34
+      ],
+      [
+        13.32,
+        17
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        36.0,
+        14
+      ],
+      [
+        24.0,
+        10
+      ],
+      [
+        21.96,
+        4
+      ],
+      [
+        14.4,
+        2
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        281
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        6
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        16
+      ],
+      [
+        "A3A3E0",
+        8
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 45,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 235,
+    "rect_count": 46,
+    "curve_count": 4,
+    "line_count": 43,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        112
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        54
+      ],
+      [
+        "Calibri-Bold",
+        32
+      ],
+      [
+        "CourierNewPSMT",
+        22
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        9.96,
+        84
+      ],
+      [
+        20.04,
+        44
+      ],
+      [
+        15.96,
+        32
+      ],
+      [
+        36.0,
+        30
+      ],
+      [
+        32.04,
+        30
+      ],
+      [
+        12.0,
+        15
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        190
+      ],
+      [
+        "909090",
+        30
+      ],
+      [
+        "FFFFFF",
+        15
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "F2F2F2",
+        44
+      ],
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 46,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 293,
+    "rect_count": 24,
+    "curve_count": 12,
+    "line_count": 9,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        232
+      ],
+      [
+        "Calibri-Bold",
+        22
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Calibri-Italic",
+        14
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ],
+      [
+        "TimesNewRomanPS-ItalicMT",
+        3
+      ],
+      [
+        "Wingdings2",
+        2
+      ],
+      [
+        "TimesNewRomanPSMT",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        159
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        36.0,
+        10
+      ],
+      [
+        24.0,
+        10
+      ],
+      [
+        13.32,
+        9
+      ],
+      [
+        21.96,
+        4
+      ],
+      [
+        14.4,
+        2
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        272
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        6
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        16
+      ],
+      [
+        "F2F2F2",
+        5
+      ],
+      [
+        "A3A3E0",
+        2
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 47,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 382,
+    "rect_count": 82,
+    "curve_count": 0,
+    "line_count": 73,
+    "fonts_by_chars": [
+      [
+        "CourierNewPSMT",
+        148
+      ],
+      [
+        "Calibri",
+        107
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        84
+      ],
+      [
+        "Calibri-Bold",
+        28
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        15.96,
+        158
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        20.04,
+        74
+      ],
+      [
+        36.0,
+        26
+      ],
+      [
+        32.04,
+        25
+      ],
+      [
+        12.0,
+        15
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        232
+      ],
+      [
+        "909090",
+        135
+      ],
+      [
+        "FFFFFF",
+        15
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "F2F2F2",
+        60
+      ],
+      [
+        "FFFFFF",
+        9
+      ],
+      [
+        "CDF1C5",
+        8
+      ],
+      [
+        "F1C7C7",
+        4
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 48,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 456,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        308
+      ],
+      [
+        "Calibri-Bold",
+        123
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        8
+      ],
+      [
+        "Wingdings2",
+        2
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        226
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        79
+      ],
+      [
+        36.0,
+        42
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        8
+      ],
+      [
+        14.4,
+        2
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        431
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        10
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 49,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 334,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        157
+      ],
+      [
+        "Calibri-Bold",
+        154
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings2",
+        4
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        119
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        76
+      ],
+      [
+        36.0,
+        32
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        14.4,
+        4
+      ],
+      [
+        21.96,
+        4
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        168
+      ],
+      [
+        "A6A6A6",
+        130
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "C0C0C0",
+        13
+      ],
+      [
+        "990000",
+        8
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 50,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 496,
+    "rect_count": 100,
+    "curve_count": 25,
+    "line_count": 8,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        181
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        181
+      ],
+      [
+        "Calibri-Bold",
+        74
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "ArialNarrow",
+        12
+      ],
+      [
+        "TimesNewRomanPSMT",
+        12
+      ],
+      [
+        "Calibri-Italic",
+        10
+      ],
+      [
+        "TimesNewRomanPS-ItalicMT",
+        8
+      ],
+      [
+        "Wingdings2",
+        2
+      ],
+      [
+        "Wingdings-Regular",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        186
+      ],
+      [
+        14.04,
+        102
+      ],
+      [
+        24.0,
+        86
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        17
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        14.4,
+        2
+      ],
+      [
+        13.32,
+        2
+      ],
+      [
+        21.96,
+        1
+      ],
+      [
+        15.96,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        310
+      ],
+      [
+        "000066",
+        137
+      ],
+      [
+        "CC0000",
+        31
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        3
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        97
+      ],
+      [
+        "990000",
+        1
+      ],
+      [
+        "F2F2F2",
+        1
+      ],
+      [
+        "FF9999",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 51,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 444,
+    "rect_count": 39,
+    "curve_count": 0,
+    "line_count": 8,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        177
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        139
+      ],
+      [
+        "Calibri-Bold",
+        74
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "ArialNarrow",
+        12
+      ],
+      [
+        "TimesNewRomanPSMT",
+        11
+      ],
+      [
+        "TimesNewRomanPS-ItalicMT",
+        8
+      ],
+      [
+        "Calibri-Italic",
+        3
+      ],
+      [
+        "Wingdings-Regular",
+        2
+      ],
+      [
+        "Wingdings2",
+        1
+      ],
+      [
+        "CourierNewPSMT",
+        1
+      ],
+      [
+        "ArialNarrow-Bold",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        176
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        18.0,
+        73
+      ],
+      [
+        24.0,
+        67
+      ],
+      [
+        36.0,
+        25
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        2
+      ],
+      [
+        14.4,
+        1
+      ],
+      [
+        13.32,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        360
+      ],
+      [
+        "000066",
+        35
+      ],
+      [
+        "CC0000",
+        31
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        3
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        37
+      ],
+      [
+        "990000",
+        1
+      ],
+      [
+        "FF9999",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 52,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 329,
+    "rect_count": 5,
+    "curve_count": 1538,
+    "line_count": 80,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        180
+      ],
+      [
+        "Calibri-Bold",
+        66
+      ],
+      [
+        "ArialMT",
+        53
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Calibri-Italic",
+        6
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ],
+      [
+        "Calibri-BoldItalic",
+        4
+      ],
+      [
+        "Wingdings2",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        103
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        39
+      ],
+      [
+        8.37,
+        37
+      ],
+      [
+        24.0,
+        28
+      ],
+      [
+        9.94,
+        16
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        4
+      ],
+      [
+        14.4,
+        1
+      ],
+      [
+        13.32,
+        1
+      ],
+      [
+        15.96,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        309
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        5
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "990000",
+        3
+      ],
+      [
+        "FFFFFF",
+        2
+      ]
+    ]
+  },
+  {
+    "page": 53,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 262,
+    "rect_count": 5,
+    "curve_count": 1482,
+    "line_count": 89,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        122
+      ],
+      [
+        "Calibri-Bold",
+        80
+      ],
+      [
+        "ArialMT",
+        35
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Calibri-BoldItalic",
+        4
+      ],
+      [
+        "Calibri-Italic",
+        3
+      ],
+      [
+        "Wingdings-Regular",
+        2
+      ],
+      [
+        "Wingdings2",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        47
+      ],
+      [
+        8.37,
+        35
+      ],
+      [
+        36.0,
+        29
+      ],
+      [
+        20.04,
+        27
+      ],
+      [
+        15.96,
+        21
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        2
+      ],
+      [
+        14.4,
+        1
+      ],
+      [
+        13.32,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        244
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        3
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "990000",
+        3
+      ],
+      [
+        "FFFFFF",
+        2
+      ]
+    ]
+  },
+  {
+    "page": 54,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 346,
+    "rect_count": 5,
+    "curve_count": 1480,
+    "line_count": 82,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        198
+      ],
+      [
+        "Calibri-Bold",
+        79
+      ],
+      [
+        "ArialMT",
+        25
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "MicrosoftSansSerif",
+        12
+      ],
+      [
+        "Wingdings-Regular",
+        8
+      ],
+      [
+        "Calibri-BoldItalic",
+        4
+      ],
+      [
+        "Wingdings2",
+        2
+      ],
+      [
+        "Calibri-Italic",
+        2
+      ],
+      [
+        "SymbolMT",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        113
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        8.37,
+        37
+      ],
+      [
+        36.0,
+        35
+      ],
+      [
+        24.0,
+        31
+      ],
+      [
+        15.96,
+        19
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        13.32,
+        6
+      ],
+      [
+        21.96,
+        4
+      ],
+      [
+        14.4,
+        2
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        325
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        6
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "990000",
+        3
+      ],
+      [
+        "FFFFFF",
+        2
+      ]
+    ]
+  },
+  {
+    "page": 55,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 759,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        521
+      ],
+      [
+        "Calibri-Bold",
+        211
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        8
+      ],
+      [
+        "Wingdings2",
+        4
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        439
+      ],
+      [
+        24.0,
+        195
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        36.0,
+        14
+      ],
+      [
+        21.96,
+        5
+      ],
+      [
+        14.4,
+        4
+      ],
+      [
+        15.96,
+        3
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        735
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        9
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 56,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 464,
+    "rect_count": 36,
+    "curve_count": 0,
+    "line_count": 2,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        290
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        54
+      ],
+      [
+        "Calibri-Bold",
+        50
+      ],
+      [
+        "TimesNewRomanPSMT",
+        26
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "TimesNewRomanPS-ItalicMT",
+        12
+      ],
+      [
+        "Wingdings-Regular",
+        6
+      ],
+      [
+        "Calibri-Italic",
+        6
+      ],
+      [
+        "Wingdings2",
+        2
+      ],
+      [
+        "Calibri-BoldItalic",
+        2
+      ],
+      [
+        "ArialNarrow-Bold",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        243
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        30
+      ],
+      [
+        15.96,
+        27
+      ],
+      [
+        18.0,
+        27
+      ],
+      [
+        24.0,
+        26
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        5
+      ],
+      [
+        10.68,
+        4
+      ],
+      [
+        14.4,
+        2
+      ],
+      [
+        13.32,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        442
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        7
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "D1D1F0",
+        18
+      ],
+      [
+        "FFFFFF",
+        16
+      ],
+      [
+        "990000",
+        1
+      ],
+      [
+        "A8E799",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 57,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 517,
+    "rect_count": 144,
+    "curve_count": 1,
+    "line_count": 121,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        169
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        129
+      ],
+      [
+        "Calibri-Bold",
+        93
+      ],
+      [
+        "Arial-BoldMT",
+        81
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "TimesNewRomanPS-ItalicMT",
+        11
+      ],
+      [
+        "TimesNewRomanPSMT",
+        7
+      ],
+      [
+        "SymbolMT",
+        4
+      ],
+      [
+        "Calibri-BoldItalic",
+        3
+      ],
+      [
+        "Wingdings-Regular",
+        2
+      ],
+      [
+        "Wingdings2",
+        1
+      ],
+      [
+        "ArialMT",
+        1
+      ],
+      [
+        "ArialNarrow-Bold",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        17.89,
+        200
+      ],
+      [
+        24.0,
+        88
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        20.04,
+        46
+      ],
+      [
+        36.0,
+        37
+      ],
+      [
+        18.0,
+        36
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        15.96,
+        6
+      ],
+      [
+        13.32,
+        2
+      ],
+      [
+        14.4,
+        1
+      ],
+      [
+        21.96,
+        1
+      ],
+      [
+        11.93,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        500
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        2
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "000000",
+        104
+      ],
+      [
+        "FFFFFF",
+        17
+      ],
+      [
+        "FFFF99",
+        12
+      ],
+      [
+        "D1D1F0",
+        8
+      ],
+      [
+        "990000",
+        1
+      ],
+      [
+        "A8E799",
+        1
+      ],
+      [
+        "00CCFF",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 58,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 617,
+    "rect_count": 144,
+    "curve_count": 1,
+    "line_count": 121,
+    "fonts_by_chars": [
+      [
+        "Calibri-Bold",
+        182
+      ],
+      [
+        "Calibri",
+        140
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        131
+      ],
+      [
+        "Arial-BoldMT",
+        88
+      ],
+      [
+        "ArialNarrow",
+        23
+      ],
+      [
+        "TimesNewRomanPSMT",
+        18
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "TimesNewRomanPS-ItalicMT",
+        9
+      ],
+      [
+        "Wingdings-Regular",
+        3
+      ],
+      [
+        "Calibri-BoldItalic",
+        3
+      ],
+      [
+        "SymbolMT",
+        2
+      ],
+      [
+        "Wingdings2",
+        1
+      ],
+      [
+        "ArialNarrow-Bold",
+        1
+      ],
+      [
+        "ArialMT",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        17.57,
+        209
+      ],
+      [
+        15.96,
+        94
+      ],
+      [
+        20.04,
+        86
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        82
+      ],
+      [
+        36.0,
+        35
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        18.0,
+        6
+      ],
+      [
+        13.32,
+        2
+      ],
+      [
+        14.4,
+        1
+      ],
+      [
+        21.96,
+        1
+      ],
+      [
+        19.2,
+        1
+      ],
+      [
+        11.72,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        587
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "C00000",
+        13
+      ],
+      [
+        "990000",
+        2
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "000000",
+        104
+      ],
+      [
+        "EFBFBF",
+        11
+      ],
+      [
+        "FFFFFF",
+        9
+      ],
+      [
+        "FFFF99",
+        9
+      ],
+      [
+        "D1D1F0",
+        8
+      ],
+      [
+        "990000",
+        1
+      ],
+      [
+        "A8E799",
+        1
+      ],
+      [
+        "00CCFF",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 59,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 434,
+    "rect_count": 55,
+    "curve_count": 1,
+    "line_count": 3,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        238
+      ],
+      [
+        "Calibri-Bold",
+        92
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        33
+      ],
+      [
+        "Calibri-BoldItalic",
+        26
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "TimesNewRomanPS-ItalicMT",
+        9
+      ],
+      [
+        "TimesNewRomanPSMT",
+        9
+      ],
+      [
+        "SymbolMT",
+        6
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ],
+      [
+        "Wingdings2",
+        1
+      ],
+      [
+        "ArialNarrow-Bold",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        123
+      ],
+      [
+        24.0,
+        114
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        18.0,
+        62
+      ],
+      [
+        36.0,
+        21
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        15.96,
+        7
+      ],
+      [
+        13.32,
+        5
+      ],
+      [
+        21.96,
+        2
+      ],
+      [
+        14.4,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        416
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        3
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        29
+      ],
+      [
+        "FFFF99",
+        9
+      ],
+      [
+        "D1D1F0",
+        8
+      ],
+      [
+        "EFBFBF",
+        7
+      ],
+      [
+        "990000",
+        1
+      ],
+      [
+        "A8E799",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 60,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 314,
+    "rect_count": 47,
+    "curve_count": 3,
+    "line_count": 3,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        197
+      ],
+      [
+        "Calibri-Bold",
+        51
+      ],
+      [
+        "Calibri-BoldItalic",
+        30
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "TimesNewRomanPS-ItalicMT",
+        9
+      ],
+      [
+        "TimesNewRomanPSMT",
+        9
+      ],
+      [
+        "SymbolMT",
+        2
+      ],
+      [
+        "ArialNarrow-Bold",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        24.0,
+        124
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        18.0,
+        53
+      ],
+      [
+        36.0,
+        33
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        15.96,
+        5
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        299
+      ],
+      [
+        "FFFFFF",
+        15
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        21
+      ],
+      [
+        "FFFF99",
+        9
+      ],
+      [
+        "D1D1F0",
+        8
+      ],
+      [
+        "EFBFBF",
+        7
+      ],
+      [
+        "990000",
+        1
+      ],
+      [
+        "A8E799",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 61,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 334,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        201
+      ],
+      [
+        "Calibri-Bold",
+        110
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings2",
+        4
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        119
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        76
+      ],
+      [
+        36.0,
+        32
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        14.4,
+        4
+      ],
+      [
+        21.96,
+        4
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "A6A6A6",
+        182
+      ],
+      [
+        "000000",
+        129
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        8
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 62,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 633,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        447
+      ],
+      [
+        "Calibri-Bold",
+        149
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Calibri-Italic",
+        11
+      ],
+      [
+        "Wingdings-Regular",
+        7
+      ],
+      [
+        "Wingdings2",
+        4
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        20.04,
+        376
+      ],
+      [
+        24.0,
+        134
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        36.0,
+        13
+      ],
+      [
+        21.96,
+        5
+      ],
+      [
+        14.4,
+        4
+      ],
+      [
+        15.96,
+        2
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        598
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "C00000",
+        11
+      ],
+      [
+        "990000",
+        9
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 63,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 294,
+    "rect_count": 46,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        151
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        72
+      ],
+      [
+        "Calibri-Bold",
+        30
+      ],
+      [
+        "ArialMT",
+        23
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        2
+      ],
+      [
+        "Wingdings2",
+        1
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        9.96,
+        84
+      ],
+      [
+        20.04,
+        69
+      ],
+      [
+        18.0,
+        55
+      ],
+      [
+        14.04,
+        40
+      ],
+      [
+        36.0,
+        21
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        24.0,
+        7
+      ],
+      [
+        21.96,
+        2
+      ],
+      [
+        14.4,
+        1
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        181
+      ],
+      [
+        "000066",
+        56
+      ],
+      [
+        "FFFFFF",
+        31
+      ],
+      [
+        "980002",
+        23
+      ],
+      [
+        "990000",
+        3
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        33
+      ],
+      [
+        "FFFF99",
+        12
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 64,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 556,
+    "rect_count": 3,
+    "curve_count": 3,
+    "line_count": 2,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        222
+      ],
+      [
+        "CourierNewPS-BoldMT",
+        189
+      ],
+      [
+        "Calibri-Bold",
+        78
+      ],
+      [
+        "ArialMT",
+        43
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings-Regular",
+        6
+      ],
+      [
+        "Wingdings2",
+        3
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        18.0,
+        232
+      ],
+      [
+        20.04,
+        140
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        24.0,
+        46
+      ],
+      [
+        36.0,
+        30
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        21.96,
+        6
+      ],
+      [
+        14.4,
+        3
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        338
+      ],
+      [
+        "000066",
+        151
+      ],
+      [
+        "800000",
+        43
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "990000",
+        9
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ],
+      [
+        "F2F2F2",
+        1
+      ]
+    ]
+  },
+  {
+    "page": 65,
+    "width": 720.0,
+    "height": 540.0,
+    "char_count": 398,
+    "rect_count": 2,
+    "curve_count": 0,
+    "line_count": 0,
+    "fonts_by_chars": [
+      [
+        "Calibri",
+        201
+      ],
+      [
+        "Calibri-Bold",
+        174
+      ],
+      [
+        "TimesNewRomanPS-BoldMT",
+        15
+      ],
+      [
+        "Wingdings2",
+        4
+      ],
+      [
+        "Wingdings-Regular",
+        4
+      ]
+    ],
+    "sizes_by_chars": [
+      [
+        24.0,
+        130
+      ],
+      [
+        20.04,
+        119
+      ],
+      [
+        9.96,
+        84
+      ],
+      [
+        36.0,
+        42
+      ],
+      [
+        12.0,
+        15
+      ],
+      [
+        14.4,
+        4
+      ],
+      [
+        21.96,
+        4
+      ]
+    ],
+    "text_colors_by_chars": [
+      [
+        "000000",
+        327
+      ],
+      [
+        "7F7F7F",
+        38
+      ],
+      [
+        "FFFFFF",
+        15
+      ],
+      [
+        "C00000",
+        10
+      ],
+      [
+        "990000",
+        8
+      ]
+    ],
+    "rect_fills_by_count": [
+      [
+        "FFFFFF",
+        1
+      ],
+      [
+        "990000",
+        1
+      ]
+    ]
+  }
+]
