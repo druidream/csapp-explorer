@@ -1,0 +1,169 @@
+/* Lecture Companion · exploration only. Do not install in site/. */
+:root {
+  --paper:#ffffff; --panel:#f2f2f2; --ink:#000000; --muted:#595959;
+  --line:#c9cbd1; --accent:#990000; --link:#006e70; --fill:#e7e8ee; --on-accent:#ffffff;
+  --navy:#000066; --navy-07:#262699; --emphasis:#c00000;
+  --sans:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;
+  --serif:var(--sans); --mono:"Courier New","Liberation Mono",Menlo,monospace;
+  font-family:var(--sans); font-size:100%; line-height:1.55;
+}
+html[lang="ja"] { --sans:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",system-ui,sans-serif;--serif:var(--sans);--mono:"Courier New",Menlo,"Noto Sans Mono CJK JP",monospace;font-family:var(--sans) }
+body { font-family:var(--sans); font-size:1.04rem }
+h1,h2,h3,.lecture-name {font-family:var(--sans); font-weight:700; letter-spacing:-.018em}
+h1 {font-size:clamp(2.45rem,4.5vw,3.8rem);line-height:1.05;letter-spacing:-.035em}
+h2 {font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.18;letter-spacing:-.02em}
+h3 {font-size:1.1rem;line-height:1.35}
+code,pre,kbd,samp{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--navy)}
+a {color:var(--link);text-decoration-thickness:1px;text-underline-offset:.17em}
+:focus-visible {outline:3px solid var(--navy-07);outline-offset:3px}
+.shell {width:min(78rem,calc(100% - 5rem))}
+.masthead {
+  min-height:3.85rem; background:var(--accent); color:white; border:0;
+  box-shadow:0 0 0 100vmax var(--accent);clip-path:inset(0 -100vmax);
+}
+.wordmark {color:#fff;font:700 1.27rem/1.2 var(--sans);letter-spacing:-.012em}
+.wordmark span {color:#fff;font-size:.84rem;opacity:.93}
+.nav a,.nav a[aria-current=page],.languages,.languages [aria-current]{color:white}
+.nav a {font-weight:600}
+.nav a[aria-current=page]{text-decoration:underline 2px #fff;text-underline-offset:.3em}
+.languages{border-color:#fff8}
+.masthead :focus-visible{outline-color:#ffff99;outline-offset:2px}
+.label,.figure-id,.badge,.number,.topic {
+  font-family:var(--sans);font-size:.76rem;font-weight:700;letter-spacing:.045em
+}
+.label--accent {border:0;padding-left:0;display:flex;align-items:center;gap:.55rem;color:var(--accent)}
+.label--accent::before {content:"";display:inline-block;width:.54rem;height:.54rem;background:var(--accent);flex:0 0 auto}
+.lede{font-size:1.1rem;line-height:1.55;max-width:52ch;color:#333}
+.hero {padding:clamp(2.3rem,5vw,4.3rem) 0;gap:clamp(1.4rem,4vw,3.4rem);border-bottom:1px solid var(--line)}
+.hero-copy > * + * {margin-top:1rem}
+.cta {background:var(--accent);color:white;border-radius:2px;padding:.64rem 1rem;font-weight:700;font-size:.95rem}
+.cta:hover{background:#800000;color:#fff}
+.plate {background:#fff;outline:none;border:1px solid var(--line);border-radius:2px;padding:1.15rem}
+.plate-head {border-bottom:2px solid var(--navy);padding:.15rem .1rem .48rem;color:var(--navy)}
+.plate-head .figure-id {color:var(--navy);font-family:var(--mono);font-weight:700;font-size:.76rem}
+.plate-caption {border-top:1px solid var(--line);font-size:.88rem;color:#595959;padding:.7rem .1rem .1rem}
+.diagram{font-family:var(--sans)}
+.diagram text{fill:var(--navy);font-weight:700}
+.diagram .small{fill:#595959;font-family:var(--mono);font-size:12px}
+.diagram .outline{fill:#f2f2f2;stroke:var(--navy)}
+.diagram .hot{fill:#adadeb;stroke:var(--navy);vector-effect:non-scaling-stroke}
+.diagram .light{fill:var(--navy)}
+.diagram .wire{stroke:var(--navy);stroke-width:1.7}
+.diagram .marker{fill:var(--navy)}
+.band{padding:1.85rem 0 2rem}
+.chapter-card{border-top:3px solid var(--accent);padding:.8rem .2rem .2rem}
+.chapter-card p:not(.label),.reference p:not(.label){color:#333;font-size:.96rem}
+.chapter-card .label{color:var(--muted);font-size:.76rem}
+.reference{padding:1.2rem 0}
+.reference .cta{background:white;color:var(--accent);border:1px solid var(--accent)}
+.reference .cta:hover{background:#990000;color:#fff}
+.badge{color:var(--navy);border-color:var(--navy);background:#f2f2f2}
+.title-band{padding:1.7rem 0 1.25rem;gap:.7rem 1.2rem;border-color:var(--line)}
+.title-band h1,html[lang=ja] .title-band h1{font-size:clamp(2.15rem,4vw,3.2rem);margin:.32rem 0 .48rem;line-height:1.12}
+html[lang=ja] .hero h1{font-size:clamp(2.35rem,4.2vw,3.4rem);line-height:1.18}
+.title-band .label{color:var(--accent)}
+.crumb{font-size:.9rem}
+.footer{color:#595959;font-size:.85rem;border-top:1px solid var(--line)}
+.lecture-sources a{font-size:.88rem;text-decoration:underline}
+.question{background:#f2f2f2;border-color:var(--accent)}
+.metric strong,.measurements dd,.counts dd{font-family:var(--mono);color:var(--navy)}
+button,input,select{accent-color:var(--accent)}
+/* L02: local mapping and sign grammar; bit=1 is not "changed". */
+.integer-plate .plate-intro h2{font-size:1.85rem}
+.nibble{background:#fff;border-color:#9fa6b8}
+.nibble legend,.weight-legend abbr{color:var(--navy)}
+.bit-cell.sign-bit{background:#efbfbf}
+.bit-button{color:var(--navy);border-color:#747b91;border-radius:2px;font-size:1.4rem}
+.bit-button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sign-bit .bit-button[aria-pressed=true]{background:#990000;color:#fff}
+.bit-weight{color:var(--navy);font-size:.72rem}
+.sign-bit .bit-weight:last-child,.msb-key,.sign-bit .bit-index{color:#990000}
+.readings{border-color:#a6a9b6}
+.readings dd{color:var(--navy);font-size:clamp(.96rem,2vw,1.15rem)}
+.readings > div:nth-child(3){background:#cdf1c5}
+.readings > div:nth-child(4){background:#f1c7c7}
+#signed{color:#990000}
+.readings dt{font-family:var(--sans);color:#333;font-size:.75rem}
+.action-band button{font-family:var(--mono);border-color:#818796;border-radius:2px}
+.action-band button:hover{background:#f2f2f2;color:var(--navy)}
+.step-control button{background:var(--accent);color:#fff;border-color:var(--accent)}
+.step-control button:hover{background:#800000;color:white}
+.reading-notes{border-top-color:var(--accent);padding-top:.75rem}
+.transition{background:#ffff99;border-left-color:#c00000;color:#000}
+.contrast-note{line-height:1.5}
+/* L07: caller/callee are distinct. Next and Changed are explicit text states. */
+.stack-plate{padding:1.15rem}
+.stack-plate .plate-intro h2{font-size:1.85rem}
+.step-summary{background:#f2f2f2;border-left-color:#c00000}
+.step-summary .figure-id{color:var(--navy-07)}
+.listing-panel .asm-function{padding:.42rem .48rem .45rem;border:1px solid #c9cbd1}
+.listing-panel .asm-function:nth-child(1){background:#f6f5bd}
+.listing-panel .asm-function:nth-child(2){background:#d5f1cf}
+.listing-panel .asm-function:nth-child(3){background:#f2f2f2}
+.asm-function h4{color:var(--navy-07);font-size:.88rem}
+.asm-lines{border-color:#b7b8b8}
+.asm-line{border-bottom-color:#b7b8b8}
+.asm-line code{font-size:.9rem;color:#000;font-weight:600}
+.asm-next{color:#595959;font:700 .72rem var(--sans);flex-basis:2.25rem}
+.asm-line.just-ran{background:#fff9}
+.asm-line[aria-current=step]{background:white;border-left-color:#c00000}
+.asm-line[aria-current=step] code,.asm-line[aria-current=step] .asm-next{color:#c00000;font-weight:700}
+.register{border-color:#b9bec8;background:#f2f2f2}
+.register dt{color:var(--navy-07);font-size:.77rem}
+.register dd{color:var(--navy-07);font-size:.87rem}
+.register.changed{background:#f1c7c7}
+.changed-marker{color:#990000;font-family:var(--sans);font-size:.74rem}
+.stack-table{font-size:.88rem}
+.stack-table thead th{background:#990000;color:white;font-family:var(--sans);font-size:.8rem;font-weight:700}
+.stack-table tbody tr{background:#d6d6f4}
+.stack-table tbody th{color:var(--navy-07)}
+.stack-table tr.inactive{background:#f2f2f2;color:#595959}
+.stack-table tr.changed{background:#f1c7c7}
+.stack-table .pointer th{box-shadow:inset 3px 0 #c00000;color:#990000}
+.stack-table td code{color:var(--navy-07)}
+.word-note{color:#45454c;font-size:.78rem}
+.stack-table tr.inactive .word-note{color:#595959}
+.stack-notes li::marker{color:var(--accent)}
+.step-controls button,.action-band button,.move button,.memory-controls button{min-height:2.75rem}
+.step-controls #forward{background:var(--accent);color:#fff}
+.step-controls #forward[aria-disabled=true]{background:#f2f2f2;color:#595959}
+.step-controls button[aria-disabled=true]{color:#595959}
+/* L08: proposed local assignments, not a claim about lecture 17's semantics. */
+.memory-plate h2{font-size:1.85rem}
+.measurements{background:#f2f2f2;border-left-color:var(--navy)}
+.measurements dt{color:#595959;font-family:var(--sans);font-size:.75rem}
+.measurements dd{font:700 1.2rem/1.4 var(--mono);color:var(--navy)}
+.byte-figure{background:#fff;border-color:#c9cbd1}
+.array-item h3{color:var(--navy)}
+.array-item + .array-item{border-left-color:var(--navy)}
+.byte-cell{background:#f6f5bd;color:var(--navy);border-color:#939bb5}
+.byte-cell[data-field="value"],.byte-cell[data-field="total"]{background:#d5f1cf}
+.byte-cell[data-field="count"],.byte-cell[data-field="rate"]{background:#f1c7c7}
+.byte-cell[data-field="flags"]{background:#d6d6f4}
+.byte-internal{background:#f2f2f2;border-style:dashed;border-color:#747b91}
+.byte-tail{background:repeating-linear-gradient(-45deg,#fff 0 3px,#d9d9d9 3px 5px);border-color:#747b91}
+.cell-offset{color:var(--navy);font-size:.68rem}
+.byte-key{color:var(--navy);font-size:.79rem}
+.members thead th{background:#990000;color:white;padding:.4rem .22rem}
+.members .num{color:var(--navy);font-size:.85rem}
+.members tbody th{color:#000}
+.memory-notes pre{background:#f2f2f2;color:var(--navy);font-size:.9rem}
+.memory-result{background:#f2f2f2;border-color:var(--accent)}
+.memory-controls button[aria-pressed=true]{color:#fff;background:var(--accent)}
+.move button,.memory-controls button{border-color:#747b91;border-radius:2px}
+.move button[aria-disabled=true]{color:#595959}
+@media(max-width:55rem){.shell{width:calc(100% - 3rem)}}
+@media(max-width:40rem){
+  .shell{width:calc(100% - 2rem)}
+  .masthead{padding-top:.65rem;padding-bottom:.1rem;min-height:auto}
+  .wordmark{font-size:1.22rem}.nav a{font-size:.87rem}
+  h1,html[lang=ja] .hero h1{font-size:clamp(2.05rem,8.7vw,2.75rem);line-height:1.12}
+  .title-band h1,html[lang=ja] .title-band h1{font-size:clamp(2rem,7.9vw,2.6rem);line-height:1.16}
+  .hero{padding:1.75rem 0 1.6rem}
+  .plate{padding:.82rem}.plate-head .figure-id{font-size:.7rem}
+  .asm-line code{font-size:.84rem}
+  .register dd{font-size:.8rem}
+  .stack-table{font-size:.81rem}
+  .word-note{font-size:.74rem}
+}
+@media(max-width:35rem){.array-item + .array-item{border-left:0;border-top:1px dashed var(--navy)}}

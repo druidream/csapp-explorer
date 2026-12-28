@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CSAPP Explorer — Visual Redesign · Review 01</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.45 system-ui,sans-serif;color:#24272a;background:#e9ebed}
+body{margin:0}
+header{background:#fff;border-bottom:1px solid #c8cdd2;padding:12px clamp(12px,3vw,36px);display:grid;gap:8px}
+.heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.heading b{font-size:18px;letter-spacing:-.03em}
+.heading span{font-size:12px;color:#52606b}
+.summary{margin:0;color:#54606a;font-size:13px}
+.control-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.group{border:0;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.group legend{float:left;padding:0 8px 0 0;color:#52606b;font-size:12px;font-weight:650;align-self:center}
+button{font:inherit;cursor:pointer;min-height:36px;padding:6px 10px;border:1px solid #c7cbd0;background:white;color:#292d32;border-radius:4px}
+button[aria-pressed=true]{background:#28323b;color:white;border-color:#28323b}
+button:focus-visible{outline:3px solid #006e70;outline-offset:2px}
+.hint{color:#5b636c;font-size:12px;margin:0}
+.stage{padding:12px clamp(6px,1.5vw,20px) 24px;overflow:auto}
+.status{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px;padding:0 0 7px;font-size:12px;color:#53616c}
+.window{background:#fff;box-shadow:0 1px 10px #0001;border:1px solid #b6bec5;margin:auto;width:100%;max-width:1440px}
+.window.phone{max-width:390px}
+.window iframe{width:100%;height:calc(100vh - 182px);min-height:520px;display:block;border:none;background:white}
+@media(max-width:640px){header{padding:9px 8px}.group legend{float:none;width:100%;padding:0}button{font-size:13px}.summary{font-size:12px}.window iframe{height:75vh;min-height:480px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="heading"><b>CSAPP Explorer / Visual Redesign 01</b><span>Maintainer review · independent artifact · no production changes</span></div>
+ <p class="summary">Lecture Companion — white technical workbook, maroon identity, local instructional colors. Compare the same live controls and content before and after.</p>
+ <div class="control-row">
+  <fieldset class="group" aria-label="Specimen"><legend>Page</legend>
+   <button data-page="home" aria-pressed="true">Home</button><button data-page="integer" aria-pressed="false">Integer</button><button data-page="stack" aria-pressed="false">Stack Frame</button><button data-page="memory" aria-pressed="false">Memory Layout</button>
+  </fieldset>
+  <fieldset class="group" aria-label="Direction"><legend>Visual</legend>
+   <button data-mode="proposed" aria-pressed="true">Lecture Companion</button><button data-mode="baseline" aria-pressed="false">Current Systems Atlas</button>
+  </fieldset>
+  <fieldset class="group" aria-label="Edition"><legend>Language</legend><button data-lang="en" aria-pressed="true">EN</button><button data-lang="ja" aria-pressed="false">日本語</button></fieldset>
+  <fieldset class="group" aria-label="Viewport"><legend>Width</legend><button data-width="desktop" aria-pressed="true">Desktop</button><button data-width="phone" aria-pressed="false">Phone</button></fieldset>
+ </div>
+ <p class="hint">Use the page buttons here to inspect each specimen. The visual switch preserves the current experiment state; changing page or language resets it. Ordinary site links open the live website separately.</p>
+</header>
+<main class="stage">
+ <div class="status"><b id="specimen-note"></b><span id="size-note">Desktop · actual available width</span></div>
+ <div class="window" id="window"><iframe id="sample" title="Interactive design specimen" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+</main>
+<script type="application/json" id="showcase-data">__SHOWCASE_JSON__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("showcase-data").textContent);
+const frame=document.getElementById("sample");
+const state={page:"home",mode:"proposed",lang:"en",width:"desktop"};
+function css(){
+ const doc=frame.contentDocument;
+ if(!doc?.head)return;
+ let style=doc.getElementById("review-direction");
+ if(state.mode==="baseline"){style?.remove();return}
+ if(!style){style=doc.createElement("style");style.id="review-direction";doc.head.append(style)}
+ style.textContent=data.direction;
+}
+function load(){
+ const page=data.pages[state.page];
+ document.getElementById("specimen-note").textContent=page.note;
+ frame.title=page.label+" — interactive design specimen";
+ // Inject the initial style before rendering to avoid a flash of the baseline.
+ const style=state.mode==="proposed"?'<style id="review-direction">'+data.direction+'</style>':"";
+ frame.srcdoc=page[state.lang].replace("</head>",style+"</head>");
+}
+function controls(){
+ for(const key of ["page","mode","lang","width"])for(const b of document.querySelectorAll("[data-"+key+"]"))b.setAttribute("aria-pressed",String(b.dataset[key]===state[key]));
+ document.getElementById("window").classList.toggle("phone",state.width==="phone");
+ document.getElementById("size-note").textContent=state.width==="phone"?"Phone · up to 390 CSS px":"Desktop · actual available width";
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ for(const key of ["page","mode","lang","width"]){if(!b.dataset[key])continue;if(state[key]===b.dataset[key])return;state[key]=b.dataset[key];controls();if(key==="page"||key==="lang")load();else if(key==="mode")css();return}
+});
+frame.addEventListener("load",css);
+controls();load();
+</script>
+</body>
+</html>
