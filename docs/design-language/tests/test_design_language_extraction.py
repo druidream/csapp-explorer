@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 SCRIPT_DIR = ROOT / "docs" / "design-language" / "extraction-01" / "scripts"
 DATA = ROOT / "docs" / "design-language" / "extraction-01" / "data"
 sys.path.insert(0, str(SCRIPT_DIR))

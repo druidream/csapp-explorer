@@ -7,7 +7,7 @@ Virtual Memory Concepts lecture PDF. Color and typography only.
   observations, classified findings, hypothesis tests, PDF limits
 - [THREE_LECTURE_FINDINGS.md](THREE_LECTURE_FINDINGS.md) — pre-Consolidation
   summary across lectures 02, 07, and 17
-- [data/](data/) — traceable JSON evidence
+- [archived data manifest](../RESEARCH_ARCHIVE_MANIFEST.json) — traceable JSON evidence
 - [scripts/](scripts/) — independent extract, then comparison
 
 The source PDF is not redistributed here. Re-run:

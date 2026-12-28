@@ -5,7 +5,7 @@ Procedures lecture PDF. Color and typography only.
 
 - [VALIDATION_REPORT.md](VALIDATION_REPORT.md) — method, independent
   observations, classified findings, PDF limits, revision suggestions
-- [data/](data/) — traceable JSON evidence
+- [archived data manifest](../RESEARCH_ARCHIVE_MANIFEST.json) — traceable JSON evidence
 - [scripts/](scripts/) — independent extract, then comparison
 
 The source PDF is not redistributed here. Re-run:

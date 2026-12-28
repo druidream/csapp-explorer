@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "original_git_commit": "f5e99bcab7081013d4d6c14b694efe00346b5f93",
+  "files": [
+    {
+      "path": "docs/design-language/extraction-01/data/pdf_page_fonts.json",
+      "size": 54838,
+      "sha256": "445131ca231d4af0dc6de4341804d9cebb97c1d567b9c18b71c403e4af734a04"
+    },
+    {
+      "path": "docs/design-language/extraction-01/data/pdf_pages.json",
+      "size": 81335,
+      "sha256": "fe27f89ed39638df623d76cd8d9ed60c37d41943e51954936ddbfc0192ebcb97"
+    },
+    {
+      "path": "docs/design-language/extraction-01/data/pdf_sources.json",
+      "size": 5509,
+      "sha256": "a5a07dbb40c1f4dfb8b6b8fd3e314b5dbaf4b1e0a4c0568022c69c62c221b888"
+    },
+    {
+      "path": "docs/design-language/extraction-01/data/pdf_statistics.json",
+      "size": 15416,
+      "sha256": "1f26c7da9c21bd1fdcac8ec10dd24bd85f016025bdcc8482aa619e3e4f3e406d"
+    },
+    {
+      "path": "docs/design-language/extraction-01/data/pptx_declared.json",
+      "size": 128084,
+      "sha256": "94440e431a7d80093313926f91791db43e3f29346c97379c78da3bfbff658372"
+    },
+    {
+      "path": "docs/design-language/extraction-01/data/pptx_ole.json",
+      "size": 1883,
+      "sha256": "29b82e6cc205fd6b5ca73e21aa51581193e9de5ea08fa62b6d48355c8e493dcc"
+    },
+    {
+      "path": "docs/design-language/extraction-01/data/pptx_pictures.json",
+      "size": 1638,
+      "sha256": "8aca33a2c7c7b953f248fe4f0c8cdd8eda168ac746125ed3b7a8b248336f4ca3"
+    },
+    {
+      "path": "docs/design-language/extraction-01/data/pptx_runs.jsonl",
+      "size": 3613127,
+      "sha256": "93d2e70ca3ae8bf3a7a8dc0b9ad1c5770def147e306e0fee85b1748aa9ae227a"
+    },
+    {
+      "path": "docs/design-language/extraction-01/data/pptx_shapes.jsonl",
+      "size": 823820,
+      "sha256": "334883f1514a6e873154357aee1f461b941d8cbb5962af6c3cfe7251f78f36f6"
+    },
+    {
+      "path": "docs/design-language/extraction-01/data/pptx_slides.json",
+      "size": 35528,
+      "sha256": "b242f0295701f9c9dc6ba8fd209bb9d1416a1614a6f91e1dfdb09c2baab0d2fe"
+    },
+    {
+      "path": "docs/design-language/extraction-01/data/pptx_sources.json",
+      "size": 689,
+      "sha256": "851e8a69014a42586e00785f3e1c4853a9f32500e9db097f757e47d314d79a6a"
+    },
+    {
+      "path": "docs/design-language/extraction-01/data/pptx_statistics.json",
+      "size": 60057,
+      "sha256": "eff1b8166fac68da72e64b73d83cac1aeffc98f779d9c11a193a518acdfa125f"
+    },
+    {
+      "path": "docs/design-language/extraction-01/data/pptx_table_cells.jsonl",
+      "size": 49734,
+      "sha256": "99b0ab51d7eaecf8558a6abd41e05f115fd7ca27f0d8227b223e6a9ea78a36ef"
+    },
+    {
+      "path": "docs/design-language/extraction-01/data/tokens.json",
+      "size": 12662,
+      "sha256": "0257167b254c7def07ca7a7063ab6abccaf20abbb2be90238425ed1dfb069bd5"
+    },
+    {
+      "path": "docs/design-language/validation-01/data/comparison.json",
+      "size": 15035,
+      "sha256": "13e982c449f365b46d4250e06083de98a942be6d4d05aeada3dd51701de3dc4d"
+    },
+    {
+      "path": "docs/design-language/validation-01/data/independent_observations.json",
+      "size": 45467,
+      "sha256": "e455abe4627aa296c1ec104d031b813b64fd3cc3f95b63d910fc848f2818a65d"
+    },
+    {
+      "path": "docs/design-language/validation-01/data/page_chrome.json",
+      "size": 23727,
+      "sha256": "65e9fc00a84ec1a96e3bbfce8667eecf5df311576051ce4d0a01e8d862459d15"
+    },
+    {
+      "path": "docs/design-language/validation-01/data/pdf_page_fonts.json",
+      "size": 50736,
+      "sha256": "bd7560d1170ba89415cb886d942b83ddbf943909b7338dc52a2d927517d74b47"
+    },
+    {
+      "path": "docs/design-language/validation-01/data/pdf_pages.json",
+      "size": 67984,
+      "sha256": "1954b2a0d7c5f0c4d3f770099d6da1b058cd78e8f402e55197fafdf2ecab9810"
+    },
+    {
+      "path": "docs/design-language/validation-01/data/pdf_sources.json",
+      "size": 4494,
+      "sha256": "65f27360005d54404c97d4844895dc0931b1fe58b3fd18f3208dab1f22b06e75"
+    },
+    {
+      "path": "docs/design-language/validation-01/data/pdf_statistics.json",
+      "size": 12093,
+      "sha256": "1b1458d5d90e96c93cf75c5dc192413021db06fd7e9dbe1c4df6efd49186ba70"
+    },
+    {
+      "path": "docs/design-language/validation-02/data/color_family_distances.json",
+      "size": 3202,
+      "sha256": "da398f0023f47f09b2372a69d3c5270e074deafc4bc7c0f374d6ab2411bf295b"
+    },
+    {
+      "path": "docs/design-language/validation-02/data/comparison.json",
+      "size": 15770,
+      "sha256": "daf725e905f38d3dcd333e937e10859b8e40ebd1f584c472bdc15694a5969433"
+    },
+    {
+      "path": "docs/design-language/validation-02/data/hypotheses.json",
+      "size": 4292,
+      "sha256": "c71fbdbe607808cfade8139ee798ce65f5cc8fa38e08b95ce6f3bf1d4a9822bb"
+    },
+    {
+      "path": "docs/design-language/validation-02/data/independent_observations.json",
+      "size": 69945,
+      "sha256": "59588687bd2f255eeb3783af073e52c488f66de3dd8317c5875fe8cbebc44663"
+    },
+    {
+      "path": "docs/design-language/validation-02/data/page_chrome.json",
+      "size": 19051,
+      "sha256": "a112fe2f1f357caaa13356a4dd1b00b9b8e718774bccc80ae8d2a16d5ef559db"
+    },
+    {
+      "path": "docs/design-language/validation-02/data/pdf_page_fonts.json",
+      "size": 33704,
+      "sha256": "a1f6725d9fb812acc866fe95ef824baffbd80946d64e4ef5045d7901761632e6"
+    },
+    {
+      "path": "docs/design-language/validation-02/data/pdf_pages.json",
+      "size": 52240,
+      "sha256": "54ebe84d94b85325c995494b35aadfaf842ae44a0dd5c9d755dc2b251925d3a0"
+    },
+    {
+      "path": "docs/design-language/validation-02/data/pdf_sources.json",
+      "size": 3361,
+      "sha256": "94ba40aae40328290edae7137f0c0c5f0da77db9a94045107969e22831366106"
+    },
+    {
+      "path": "docs/design-language/validation-02/data/pdf_statistics.json",
+      "size": 10991,
+      "sha256": "d1c67ed6ed00b33713332401b04a753614118b90c37f11a8ffb48ea1784698c6"
+    },
+    {
+      "path": "docs/design-language/validation-02/data/text_color_samples.json",
+      "size": 28426,
+      "sha256": "ee72d49077fb04497a169539c94f9f1513dbbe81fd3b1b4e0205648fbd4932af"
+    },
+    {
+      "path": "docs/design-language/validation-02/data/three_lecture_findings.json",
+      "size": 1148,
+      "sha256": "c500c39ff92a14523748e722e651afacfb27daf1868b233d179ebd136288c1d2"
+    }
+  ]
+}

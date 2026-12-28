@@ -35,7 +35,8 @@ python3 -m unittest discover -s tests -v
 - `site/`: published static files; `site/lectures/` holds the Fall 2015 course index.
 - `site/explorations/`: interactive Explorations, including Cache. The old
   Cache preview URL under `site/labs/` redirects to the Cache Explorer.
-- `tests/`: served-site checks, model tests, and the related-lecture generator.
+- `tests/`: product served-site checks, model tests, and the related-lecture generator.
+- [Design Language research archive](design-language/RESEARCH_ARCHIVE.md): independent evidence and research tests; not a release dependency.
 - `docs/`: maintenance notes, [Systems Atlas visual foundation](VISUAL_FOUNDATION.md),
   and the [Cache reference notes](CACHE_SIMULATOR.md).
 

@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 VALIDATION = ROOT / "docs" / "design-language" / "validation-02"
 VALIDATION_01 = ROOT / "docs" / "design-language" / "validation-01"
 EXTRACTION = ROOT / "docs" / "design-language" / "extraction-01"
