@@ -1,0 +1,52 @@
+{
+  "engine": "webkit",
+  "version": "26.5",
+  "page_combinations": 48,
+  "interacted_states": 36,
+  "checked_style_properties": 41,
+  "home_samples": [
+    {
+      "width": 1440,
+      "wordmark_rect": [
+        96,
+        18.609375,
+        148.0625,
+        24.375
+      ],
+      "size": [
+        149,
+        25
+      ],
+      "pixel_sha256": "ea9064df913d3c39a58f4fc98d1005b5cff5d82464330a28d0f2d752055ebd4e"
+    },
+    {
+      "width": 390,
+      "wordmark_rect": [
+        16,
+        10.390625,
+        142.21875,
+        23.421875
+      ],
+      "size": [
+        143,
+        24
+      ],
+      "pixel_sha256": "2be388e029d9969a087e2f728e9b971e8869736eb5df50dc3bdb5a0123044956"
+    },
+    {
+      "width": 320,
+      "wordmark_rect": [
+        16,
+        10.390625,
+        142.21875,
+        23.421875
+      ],
+      "size": [
+        143,
+        24
+      ],
+      "pixel_sha256": "2be388e029d9969a087e2f728e9b971e8869736eb5df50dc3bdb5a0123044956"
+    }
+  ],
+  "errors": []
+}

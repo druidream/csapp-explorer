@@ -58,3 +58,62 @@ class LanguageLayoutTests(unittest.TestCase):
                 ja = Graphics((SITE / "ja" / rel).read_text(encoding="utf-8"))
                 self.assertEqual(en.graphics, ja.graphics)
                 self.assertEqual(en.styles, ja.styles)
+
+
+class Wordmark(HTMLParser):
+    def __init__(self, markup):
+        super().__init__()
+        self.inside = False
+        self.anchors = []
+        self.images = []
+        self.feed(markup)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a" and attrs.get("class") == "wordmark":
+            self.inside = True
+            self.anchors.append(attrs)
+        if self.inside and tag == "img":
+            self.images.append(attrs)
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.inside = False
+
+
+class LanguageIdentityTests(unittest.TestCase):
+    def test_one_fixed_wordmark_asset_on_every_page(self):
+        asset = SITE / "assets" / "wordmark.svg"
+        svg = asset.read_text(encoding="utf-8")
+        self.assertNotRegex(svg, r"<(?:text|style|script|foreignObject)\b")
+        self.assertIn('viewBox="0 0 148.0625 24.375"', svg)
+        for page in SITE.rglob("*.html"):
+            source = page.read_text(encoding="utf-8")
+            if 'http-equiv="refresh"' in source:
+                continue
+            with self.subTest(page=page.relative_to(SITE)):
+                wordmark = Wordmark(source)
+                self.assertEqual(len(wordmark.anchors), 1)
+                self.assertIn("CSAPP Explorer", wordmark.anchors[0]["aria-label"])
+                self.assertEqual(len(wordmark.images), 1)
+                image = wordmark.images[0]
+                self.assertEqual(image.get("class"), "wordmark-image")
+                self.assertEqual(image.get("alt"), "CSAPP Explorer")
+                self.assertEqual(image.get("lang"), "en")
+                self.assertNotIn("style", image)
+                self.assertNotIn("srcset", image)
+                self.assertEqual((page.parent / image["src"]).resolve(), asset.resolve())
+
+    def test_locale_input_is_private_to_text_translation_helper(self):
+        locale_input = re.compile(
+            r"document\.documentElement\.lang|navigator\.languages?\b|"
+            r"document\.documentElement\.getAttribute\([\x22\x27]lang[\x22\x27]\)|\bjapanese\b"
+        )
+        for path in SITE.rglob("*.js"):
+            text = path.read_text(encoding="utf-8")
+            if path == SITE / "i18n.js":
+                self.assertNotRegex(text, r"export\s+const\s+japanese")
+                continue
+            with self.subTest(file=path.relative_to(SITE)):
+                self.assertIsNone(locale_input.search(text),
+                    "Use the content translator; do not let locale select state or layout.")

@@ -1,0 +1,52 @@
+{
+  "engine": "chromium",
+  "version": "143.0.7499.0",
+  "page_combinations": 48,
+  "interacted_states": 36,
+  "checked_style_properties": 41,
+  "home_samples": [
+    {
+      "width": 1440,
+      "wordmark_rect": [
+        96,
+        18.609375,
+        148.0625,
+        24.375
+      ],
+      "size": [
+        149,
+        25
+      ],
+      "pixel_sha256": "2ca0273bb558ee202ef4c96fb9243e3e42ac2562072f8679bdfa43b0539a39ea"
+    },
+    {
+      "width": 390,
+      "wordmark_rect": [
+        16,
+        10.390625,
+        142.21875,
+        23.421875
+      ],
+      "size": [
+        143,
+        24
+      ],
+      "pixel_sha256": "80803e89d75ca40e72c93c7ed1a613b366838bf440c0d66dde4368c01eba2a9c"
+    },
+    {
+      "width": 320,
+      "wordmark_rect": [
+        16,
+        10.390625,
+        142.21875,
+        23.421875
+      ],
+      "size": [
+        143,
+        24
+      ],
+      "pixel_sha256": "80803e89d75ca40e72c93c7ed1a613b366838bf440c0d66dde4368c01eba2a9c"
+    }
+  ],
+  "errors": []
+}

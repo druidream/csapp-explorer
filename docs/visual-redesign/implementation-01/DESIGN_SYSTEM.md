@@ -95,3 +95,12 @@ coordinates in every edition. Natural text wrapping is allowed; avoid
 locale-specific CSS selectors and localized SVG layout variants. See the
 [Language Parity 01 audit](../language-parity-01/REPORT.md) and the
 product layout regression tests.
+
+### Fixed wordmark
+
+The untranslated product identity is one shared
+`site/assets/wordmark.svg` vector artwork. The brand is not a locally
+shaped text run, so content language or fallback font selection cannot
+change its dimensions or glyphs. Maintain its shared size tokens and
+localized accessible anchor label. See the
+[Wordmark Parity 02 report](../wordmark-parity-02/REPORT.md).
