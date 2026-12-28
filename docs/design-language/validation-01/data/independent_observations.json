@@ -1,0 +1,2814 @@
+{
+  "method": "independent_pdf_extract_then_geometry",
+  "comparison_deferred": true,
+  "source": {
+    "pdf": {
+      "filename": "07-machine-procedures.pdf",
+      "sha256": "8c666a4c5dc3239375d484b97ad1e52fd405d241044209a745fb7d3f3cdfa1d0",
+      "bytes": 2532852
+    },
+    "page_count": 54,
+    "metadata": {
+      "/Producer": "Mac OS X 10.9.5 Quartz PDFContext",
+      "/Creator": "PowerPoint",
+      "/CreationDate": "D:20150817164352Z00'00'",
+      "/ModDate": "D:20150817164352Z00'00'",
+      "/Keywords": "",
+      "/AAPL:Keywords": "[]"
+    },
+    "page_boxes": [
+      {
+        "page": 1,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 2,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 3,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 4,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 5,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 6,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 7,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 8,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 9,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 10,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 11,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 12,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 13,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 14,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 15,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 16,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 17,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 18,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 19,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 20,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 21,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 22,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 23,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 24,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 25,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 26,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 27,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 28,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 29,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 30,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 31,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 32,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 33,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 34,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 35,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 36,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 37,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 38,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 39,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 40,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 41,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 42,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 43,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 44,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 45,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 46,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 47,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 48,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 49,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 50,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 51,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 52,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 53,
+        "width": 720.0,
+        "height": 540.0
+      },
+      {
+        "page": 54,
+        "width": 720.0,
+        "height": 540.0
+      }
+    ]
+  },
+  "canvas": {
+    "page_count": 54,
+    "width_pt": 720.0,
+    "height_pt": 540.0,
+    "aspect": "4:3"
+  },
+  "fonts_by_chars": [
+    [
+      "Calibri",
+      8671
+    ],
+    [
+      "CourierNewPS-BoldMT",
+      5536
+    ],
+    [
+      "CourierNewPSMT",
+      3904
+    ],
+    [
+      "Calibri-Bold",
+      2771
+    ],
+    [
+      "GillSans",
+      825
+    ],
+    [
+      "Helvetica",
+      164
+    ],
+    [
+      "Wingdings-Regular",
+      119
+    ],
+    [
+      "ArialNarrow-Bold",
+      98
+    ],
+    [
+      "Wingdings2",
+      45
+    ],
+    [
+      "TimesNewRomanPSMT",
+      16
+    ],
+    [
+      "ArialNarrow",
+      16
+    ],
+    [
+      "GillSans-Bold",
+      10
+    ],
+    [
+      "Calibri-Italic",
+      2
+    ],
+    [
+      "ZapfDingbatsITC",
+      1
+    ]
+  ],
+  "sizes_by_chars": [
+    [
+      "18.0",
+      10289
+    ],
+    [
+      "10.0",
+      4472
+    ],
+    [
+      "20.0",
+      3765
+    ],
+    [
+      "24.0",
+      1470
+    ],
+    [
+      "36.0",
+      1030
+    ],
+    [
+      "12.0",
+      752
+    ],
+    [
+      "22.0",
+      168
+    ],
+    [
+      "14.4",
+      90
+    ],
+    [
+      "16.0",
+      76
+    ],
+    [
+      "42.0",
+      64
+    ],
+    [
+      "13.33",
+      2
+    ]
+  ],
+  "text_colors_by_chars": [
+    [
+      "000000",
+      19417
+    ],
+    [
+      "FFFFFF",
+      960
+    ],
+    [
+      "FF0000",
+      675
+    ],
+    [
+      "7F7F7F",
+      478
+    ],
+    [
+      "990000",
+      258
+    ],
+    [
+      "A5A5A5",
+      140
+    ],
+    [
+      "262699",
+      135
+    ],
+    [
+      "980002",
+      92
+    ],
+    [
+      "C00000",
+      14
+    ],
+    [
+      "008000",
+      5
+    ],
+    [
+      "A6A6A6",
+      4
+    ]
+  ],
+  "text_color_page_coverage": {
+    "000000": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "FFFFFF": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "990000": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      14,
+      15,
+      17,
+      18,
+      20,
+      32,
+      39,
+      40,
+      41,
+      42,
+      45,
+      53,
+      54
+    ],
+    "7F7F7F": [
+      3,
+      7,
+      14,
+      17,
+      32,
+      45,
+      54
+    ],
+    "262699": [
+      4,
+      5,
+      6,
+      20
+    ],
+    "980002": [
+      9,
+      18,
+      39,
+      40
+    ],
+    "FF0000": [
+      16,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      43,
+      44,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52
+    ],
+    "A5A5A5": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "A6A6A6": [
+      29
+    ],
+    "008000": [
+      33
+    ],
+    "C00000": [
+      39
+    ]
+  },
+  "top_combos_by_chars": [
+    [
+      "CourierNewPS-BoldMT | 18.0pt | 000000",
+      4698
+    ],
+    [
+      "Calibri | 10.0pt | 000000",
+      4374
+    ],
+    [
+      "CourierNewPSMT | 18.0pt | 000000",
+      3498
+    ],
+    [
+      "Calibri | 20.0pt | 000000",
+      2959
+    ],
+    [
+      "Calibri | 18.0pt | 000000",
+      1019
+    ],
+    [
+      "Calibri-Bold | 36.0pt | 000000",
+      998
+    ],
+    [
+      "Calibri-Bold | 24.0pt | 000000",
+      958
+    ],
+    [
+      "GillSans | 12.0pt | FFFFFF",
+      736
+    ],
+    [
+      "CourierNewPS-BoldMT | 18.0pt | FF0000",
+      675
+    ],
+    [
+      "Calibri-Bold | 20.0pt | 7F7F7F",
+      460
+    ],
+    [
+      "Calibri-Bold | 18.0pt | FFFFFF",
+      206
+    ],
+    [
+      "CourierNewPSMT | 20.0pt | 000000",
+      173
+    ],
+    [
+      "CourierNewPSMT | 18.0pt | A5A5A5",
+      140
+    ],
+    [
+      "Calibri | 24.0pt | 262699",
+      135
+    ],
+    [
+      "Calibri-Bold | 20.0pt | 000000",
+      111
+    ],
+    [
+      "Calibri | 24.0pt | 000000",
+      108
+    ],
+    [
+      "CourierNewPS-BoldMT | 24.0pt | 000000",
+      100
+    ],
+    [
+      "ArialNarrow-Bold | 10.0pt | 000000",
+      98
+    ],
+    [
+      "CourierNewPSMT | 24.0pt | 000000",
+      88
+    ],
+    [
+      "Wingdings-Regular | 22.0pt | 990000",
+      84
+    ],
+    [
+      "Helvetica | 22.0pt | 990000",
+      84
+    ],
+    [
+      "Calibri | 20.0pt | 980002",
+      54
+    ],
+    [
+      "GillSans | 42.0pt | 000000",
+      53
+    ],
+    [
+      "Wingdings2 | 14.4pt | 990000",
+      45
+    ],
+    [
+      "Helvetica | 14.4pt | 990000",
+      45
+    ],
+    [
+      "Calibri-Bold | 24.0pt | 980002",
+      38
+    ],
+    [
+      "GillSans | 24.0pt | 000000",
+      36
+    ],
+    [
+      "Wingdings-Regular | 16.0pt | 000000",
+      35
+    ],
+    [
+      "Helvetica | 16.0pt | 000000",
+      35
+    ],
+    [
+      "CourierNewPS-BoldMT | 36.0pt | 000000",
+      32
+    ],
+    [
+      "TimesNewRomanPSMT | 12.0pt | FFFFFF",
+      16
+    ],
+    [
+      "Calibri | 18.0pt | 7F7F7F",
+      13
+    ],
+    [
+      "CourierNewPS-BoldMT | 18.0pt | C00000",
+      12
+    ],
+    [
+      "ArialNarrow | 42.0pt | 000000",
+      11
+    ],
+    [
+      "GillSans-Bold | 18.0pt | 000000",
+      10
+    ],
+    [
+      "CourierNewPS-BoldMT | 20.0pt | 000000",
+      7
+    ],
+    [
+      "Calibri | 16.0pt | 000000",
+      6
+    ],
+    [
+      "CourierNewPS-BoldMT | 18.0pt | 7F7F7F",
+      5
+    ],
+    [
+      "CourierNewPS-BoldMT | 18.0pt | 008000",
+      5
+    ],
+    [
+      "ArialNarrow | 24.0pt | 000000",
+      5
+    ],
+    [
+      "CourierNewPSMT | 18.0pt | A6A6A6",
+      4
+    ],
+    [
+      "Calibri | 13.33pt | 000000",
+      2
+    ],
+    [
+      "Calibri-Italic | 18.0pt | 000000",
+      2
+    ],
+    [
+      "CourierNewPS-BoldMT | 24.0pt | C00000",
+      2
+    ],
+    [
+      "Calibri | 18.0pt | FFFFFF",
+      1
+    ],
+    [
+      "CourierNewPSMT | 18.0pt | FFFFFF",
+      1
+    ],
+    [
+      "ZapfDingbatsITC | 20.0pt | 000000",
+      1
+    ]
+  ],
+  "fills_by_count": [
+    [
+      "FFFFFF",
+      142
+    ],
+    [
+      "D6D6F4",
+      122
+    ],
+    [
+      "F6F5BD",
+      114
+    ],
+    [
+      "000000",
+      80
+    ],
+    [
+      "990000",
+      77
+    ],
+    [
+      "D5F1CF",
+      54
+    ],
+    [
+      "A5A5A5",
+      35
+    ],
+    [
+      "F1C7C7",
+      34
+    ],
+    [
+      "DECBCB",
+      30
+    ],
+    [
+      "EFE7E7",
+      18
+    ],
+    [
+      "CCFFCC",
+      16
+    ],
+    [
+      "7F7F7F",
+      15
+    ],
+    [
+      "D1D1F0",
+      14
+    ],
+    [
+      "CBCCF3",
+      12
+    ],
+    [
+      "F2F2F2",
+      12
+    ],
+    [
+      "FFFEB2",
+      11
+    ],
+    [
+      "C00000",
+      11
+    ],
+    [
+      "CDF1C5",
+      11
+    ],
+    [
+      "980002",
+      10
+    ],
+    [
+      "FF0000",
+      9
+    ],
+    [
+      "FFCCCC",
+      8
+    ],
+    [
+      "008000",
+      6
+    ],
+    [
+      "D9D9D9",
+      4
+    ],
+    [
+      "8484E0",
+      2
+    ],
+    [
+      "FFB8B8",
+      2
+    ],
+    [
+      "D8D8D8",
+      1
+    ],
+    [
+      "A6A6A6",
+      1
+    ]
+  ],
+  "font_page_coverage": {
+    "Calibri": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "TimesNewRomanPSMT": [
+      1
+    ],
+    "Calibri-Bold": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "ArialNarrow-Bold": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "GillSans": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "Wingdings2": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      14,
+      15,
+      17,
+      18,
+      20,
+      32,
+      39,
+      40,
+      41,
+      42,
+      45,
+      53,
+      54
+    ],
+    "Helvetica": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      14,
+      15,
+      17,
+      18,
+      20,
+      32,
+      39,
+      40,
+      41,
+      42,
+      45,
+      53,
+      54
+    ],
+    "Wingdings-Regular": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      14,
+      17,
+      18,
+      20,
+      32,
+      39,
+      40,
+      41,
+      42,
+      45,
+      53,
+      54
+    ],
+    "CourierNewPSMT": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      11,
+      12,
+      13,
+      15,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      48,
+      52,
+      54
+    ],
+    "CourierNewPS-BoldMT": [
+      4,
+      5,
+      6,
+      9,
+      16,
+      20,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52
+    ],
+    "ArialNarrow": [
+      4,
+      5,
+      6,
+      19,
+      32,
+      42,
+      54
+    ],
+    "Calibri-Italic": [
+      15
+    ],
+    "GillSans-Bold": [
+      16
+    ],
+    "ZapfDingbatsITC": [
+      39
+    ]
+  },
+  "chrome": {
+    "header_pages": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "no_header_pages": [
+      2,
+      8,
+      10,
+      11,
+      12,
+      13,
+      16
+    ],
+    "header_page_count": 47,
+    "wordmark_font_page_counts": {
+      "TimesNewRomanPSMT": 1,
+      "GillSans": 46
+    },
+    "pages": [
+      {
+        "page": 1,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "TimesNewRomanPSMT"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "",
+        "page_number_fonts": [],
+        "page_number_sizes": []
+      },
+      {
+        "page": 2,
+        "header_bar": false,
+        "wordmark_present": false,
+        "wordmark_fonts": [],
+        "wordmark_sizes": [],
+        "wordmark_colors": [],
+        "page_number_text": "2",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 3,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "3",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 4,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "4",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 5,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "5",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 6,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "6",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 7,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "7",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 8,
+        "header_bar": false,
+        "wordmark_present": false,
+        "wordmark_fonts": [],
+        "wordmark_sizes": [],
+        "wordmark_colors": [],
+        "page_number_text": "8",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 9,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "9",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 10,
+        "header_bar": false,
+        "wordmark_present": false,
+        "wordmark_fonts": [],
+        "wordmark_sizes": [],
+        "wordmark_colors": [],
+        "page_number_text": "10",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 11,
+        "header_bar": false,
+        "wordmark_present": false,
+        "wordmark_fonts": [],
+        "wordmark_sizes": [],
+        "wordmark_colors": [],
+        "page_number_text": "11",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 12,
+        "header_bar": false,
+        "wordmark_present": false,
+        "wordmark_fonts": [],
+        "wordmark_sizes": [],
+        "wordmark_colors": [],
+        "page_number_text": "12",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 13,
+        "header_bar": false,
+        "wordmark_present": false,
+        "wordmark_fonts": [],
+        "wordmark_sizes": [],
+        "wordmark_colors": [],
+        "page_number_text": "13",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 14,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "14",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 15,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "15",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 16,
+        "header_bar": false,
+        "wordmark_present": false,
+        "wordmark_fonts": [],
+        "wordmark_sizes": [],
+        "wordmark_colors": [],
+        "page_number_text": "16",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 17,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "17",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 18,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "18",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 19,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "19",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 20,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "20",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 21,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "21",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 22,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "22",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 23,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "23",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 24,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "24",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 25,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "25",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 26,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "26",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 27,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "27",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 28,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "28",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 29,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "29",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 30,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "30",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 31,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "31",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 32,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "32",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 33,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "33",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 34,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "34",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 35,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "35",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 36,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "36",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 37,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "37",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 38,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "38",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 39,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "39",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 40,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "40",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 41,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "41",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 42,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "42",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 43,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "43",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 44,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "44",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 45,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "45",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 46,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "46",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 47,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "47",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 48,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "48",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 49,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "49",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 50,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "50",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 51,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "51",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 52,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "52",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 53,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "53",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      },
+      {
+        "page": 54,
+        "header_bar": true,
+        "wordmark_present": true,
+        "wordmark_fonts": [
+          "GillSans"
+        ],
+        "wordmark_sizes": [
+          12.0
+        ],
+        "wordmark_colors": [
+          "FFFFFF"
+        ],
+        "page_number_text": "54",
+        "page_number_fonts": [
+          "ArialNarrow-Bold"
+        ],
+        "page_number_sizes": [
+          10.0
+        ]
+      }
+    ]
+  },
+  "fill_page_coverage": {
+    "008000": [
+      2,
+      10,
+      11,
+      12,
+      13
+    ],
+    "7F7F7F": [
+      5,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      54
+    ],
+    "8484E0": [
+      5
+    ],
+    "980002": [
+      4,
+      5,
+      6,
+      20
+    ],
+    "A5A5A5": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "A6A6A6": [
+      29
+    ],
+    "C00000": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "CBCCF3": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "CCFFCC": [
+      8,
+      10,
+      11,
+      12,
+      13,
+      16
+    ],
+    "CDF1C5": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      33
+    ],
+    "D1D1F0": [
+      41,
+      42
+    ],
+    "D5F1CF": [
+      2,
+      10,
+      11,
+      12,
+      13,
+      15,
+      19,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      39,
+      42
+    ],
+    "D6D6F4": [
+      4,
+      5,
+      6,
+      10,
+      11,
+      12,
+      13,
+      15,
+      32,
+      34,
+      35,
+      36,
+      37,
+      38,
+      43,
+      44,
+      48,
+      52,
+      54
+    ],
+    "D8D8D8": [
+      19
+    ],
+    "D9D9D9": [
+      32,
+      54
+    ],
+    "DECBCB": [
+      33,
+      35,
+      36,
+      37,
+      38,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52
+    ],
+    "EFE7E7": [
+      33,
+      35,
+      36,
+      47,
+      49,
+      50,
+      51
+    ],
+    "F1C7C7": [
+      19,
+      23,
+      24,
+      25,
+      26,
+      27,
+      29,
+      42
+    ],
+    "F2F2F2": [
+      32,
+      54
+    ],
+    "F6F5BD": [
+      2,
+      8,
+      10,
+      11,
+      12,
+      13,
+      16,
+      19,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      41,
+      43,
+      44,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52
+    ],
+    "FF0000": [
+      2,
+      10,
+      11,
+      12,
+      13
+    ],
+    "FFB8B8": [
+      41
+    ],
+    "FFCCCC": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "FFFEB2": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  },
+  "absent_extraction_01_tokens_not_used_as_search_keys": true,
+  "measured_absences": {
+    "text_color_000066": true,
+    "text_color_009999": true,
+    "fill_F2F2F2_count": 12,
+    "fill_FFFF99_count": 0,
+    "font_TimesNewRomanPS-BoldMT": true,
+    "font_Calibri-Bold_page_number": true
+  },
+  "visual_page_notes": [
+    {
+      "page": 1,
+      "note": "Title slide: maroon header, white wordmark, large black title, footer, no page number."
+    },
+    {
+      "page": 2,
+      "note": "No header bar. Yellow caller panel and green callee panel with Courier listings."
+    },
+    {
+      "page": 3,
+      "note": "Agenda: current item black, inactive items gray, maroon bullets."
+    },
+    {
+      "page": 4,
+      "note": "Stack diagram with navy labels, lavender stack body, dark-red arrows."
+    },
+    {
+      "page": 8,
+      "note": "No header. Yellow C panel and green assembly panel."
+    },
+    {
+      "page": 10,
+      "note": "No header. Yellow/green code panels; red highlight on current instruction or register."
+    },
+    {
+      "page": 15,
+      "note": "Green register boxes and lavender stack argument boxes."
+    },
+    {
+      "page": 16,
+      "note": "No header. Yellow caller and green callee C/asm panels; red comments and argument annotations."
+    },
+    {
+      "page": 19,
+      "note": "Yellow, green, and pink procedure boxes; gray call-chain panel."
+    },
+    {
+      "page": 20,
+      "note": "Stack-frame diagram with lavender saved/local regions and gray optional regions."
+    },
+    {
+      "page": 21,
+      "note": "Call-chain example: gray inactive frames, yellow current frame, red current-call arrow, lavender prior stack."
+    },
+    {
+      "page": 29,
+      "note": "Nested call stack: yellow/green/pink frames matching procedure identity; gray inactive call-chain nodes."
+    },
+    {
+      "page": 32,
+      "note": "Stack-frame diagram with lavender regions and a gray panel."
+    },
+    {
+      "page": 33,
+      "note": "Maroon table header, pink rows, red highlighted register."
+    },
+    {
+      "page": 39,
+      "note": "Yellow caller and green callee assembly boxes; dark-red register names."
+    },
+    {
+      "page": 41,
+      "note": "Register-role colors: pink return, lavender arguments, yellow caller-saved temporaries."
+    },
+    {
+      "page": 42,
+      "note": "Callee-saved registers green; rbp lavender; rsp pink."
+    },
+    {
+      "page": 46,
+      "note": "Yellow C panel beside unboxed Courier assembly."
+    },
+    {
+      "page": 47,
+      "note": "Yellow C panel with red highlighted statements; red assembly instructions; maroon/pink register table."
+    },
+    {
+      "page": 54,
+      "note": "Closing stack-frame diagram with lavender saved/local regions and gray optional regions."
+    }
+  ]
+}
