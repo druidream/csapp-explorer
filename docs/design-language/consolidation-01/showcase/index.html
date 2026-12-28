@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSAPP Design Language Foundation</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #000000;
+      --header: #990000;
+      --navy: #000066;
+      --navy-07: #262699;
+      --link: #009999;
+      --muted-02: #a6a6a6;
+      --muted-07: #7f7f7f;
+      --emph: #c00000;
+      --hot: #ff0000;
+      --panel: #f2f2f2;
+      --yellow-02: #ffff99;
+      --yellow-07: #f6f5bd;
+      --green-02: #cdf1c5;
+      --green-07: #d5f1cf;
+      --pink: #f1c7c7;
+      --lav-02: #d1d1f0;
+      --lav-07: #d6d6f4;
+      --lav-17: #adadeb;
+      --gray-17: #d9d9d9;
+      --sans: Calibri, Carlito, "Segoe UI", sans-serif;
+      --mono: "Courier New", Courier, monospace;
+      --word: "Times New Roman", Times, serif;
+      --gill: "Gill Sans", "Gill Sans MT", sans-serif;
+      --narrow: "Arial Narrow", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e8e8e8;
+      color: var(--ink);
+      font: 16px/1.45 var(--sans);
+    }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 72px; }
+    h1, h2, h3 { font-weight: 700; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    h2 { font-size: 22px; margin: 36px 0 12px; }
+    h3 { font-size: 16px; margin: 20px 0 8px; }
+    p.lead, .note { max-width: 74ch; }
+    .note { color: #333; font-size: 14px; }
+    .kicker { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      border: 1px solid #bbb;
+      padding: 1px 6px;
+      margin-right: 4px;
+      background: #fff;
+    }
+    .slide {
+      width: min(100%, 720px);
+      aspect-ratio: 4 / 3;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px #bbb;
+      margin: 12px 0 8px;
+    }
+    .bar {
+      height: 18px;
+      background: var(--header);
+      color: #fff;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 0 10px;
+      font: 700 12px/1 var(--word);
+    }
+    .bar.gill { font-family: var(--gill); font-weight: 400; }
+    .slide-body { padding: 18px 28px 36px; }
+    .slide h3.title { font-size: 28px; margin: 8px 0 16px; }
+    .footer {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+    }
+    .footer .num { font-weight: 700; }
+    .footer .narrow { font-family: var(--narrow); font-weight: 700; }
+    ul.lvl1 { list-style: none; padding: 0; margin: 0; }
+    ul.lvl1 > li { margin: 0 0 8px; font-size: 20px; font-weight: 700; }
+    ul.lvl1 > li::before, ul.lvl2 > li::before {
+      content: "";
+      display: inline-block;
+      width: 0.55em;
+      height: 0.55em;
+      background: var(--header);
+      margin-right: 0.45em;
+      vertical-align: 0.05em;
+    }
+    ul.lvl2 { list-style: none; padding: 4px 0 0 1.2em; }
+    ul.lvl2 > li { font-size: 16px; font-weight: 400; margin: 3px 0; }
+    ul.lvl2 > li::before { width: 0.42em; height: 0.42em; }
+    .muted02 { color: var(--muted-02); }
+    .muted07 { color: var(--muted-07); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+    .swatch { background: #fff; border: 1px solid #ccc; }
+    .swatch .chip { height: 52px; }
+    .swatch .meta { padding: 8px; font-size: 12px; }
+    .swatch code, code { font-family: var(--mono); }
+    .family { margin: 0 0 18px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .mini {
+      min-width: 120px;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 8px;
+      font-size: 12px;
+    }
+    .mini .chip { height: 36px; margin-bottom: 6px; border: 1px solid #ddd; }
+    .combo { display: grid; grid-template-columns: 180px 1fr; gap: 8px; align-items: start; margin: 8px 0; }
+    .sample { padding: 8px 10px; border: 1px solid #ddd; background: #fff; }
+    .panel { background: var(--panel); padding: 10px 14px; font: 700 15px/1.45 var(--mono); color: var(--navy); }
+    .yellow02 { background: var(--yellow-02); }
+    .yellow07 { background: var(--yellow-07); }
+    .green02 { background: var(--green-02); }
+    .green07 { background: var(--green-07); }
+    .pink { background: var(--pink); }
+    .lav02 { background: var(--lav-02); }
+    .lav07 { background: var(--lav-07); }
+    .lav17 { background: var(--lav-17); }
+    .gray17 { background: var(--gray-17); }
+    .hot { color: var(--hot); }
+    .navy { color: var(--navy); }
+    .navy07 { color: var(--navy-07); }
+    .mem, .pte { display: flex; gap: 0; }
+    .mem div, .pte div { text-align: center; }
+    .cell { border: 1.5px solid var(--navy); font: 700 14px/28px var(--mono); height: 28px; min-width: 52px; padding: 0 6px; }
+    .addr { color: var(--navy); font: 700 12px var(--mono); margin-bottom: 4px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .type-row { display: grid; grid-template-columns: 180px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid #ddd; }
+    .stack { display: grid; gap: 4px; max-width: 220px; }
+    .stack div { border: 1px solid #000; padding: 6px 8px; text-align: center; font-size: 13px; }
+    @media (max-width: 640px) {
+      .slide { aspect-ratio: auto; min-height: 460px; }
+      .slide-body { padding-bottom: 48px; }
+      .slide h3.title { font-size: 24px; }
+      .combo, .type-row, .pair { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">Consolidation 01 · foundation, not a redesign</p>
+    <h1>CSAPP Design Language Foundation</h1>
+    <p class="lead">Independent showcase of color and typography consolidated from lectures 02, 07, and 17. Specimens use original short examples. Lecture slides are not reproduced.</p>
+    <p class="note"><span class="tag">Observed</span> measured in source lectures. <span class="tag">Induced</span> research grouping. <span class="tag">Suggested</span> later-design advice, not a rule. Calibri and some lecture faces may be missing; CSS stacks keep extracted names first.</p>
+
+    <h2>Visual Identity</h2>
+    <p class="note"><span class="tag">Observed</span> White 4:3 canvas, maroon header, white wordmark, Calibri hierarchy, maroon bullets, footer. Variants stay visible.</p>
+    <div class="slide" aria-label="Identity specimen with lecture 02 and 17 chrome">
+      <div class="bar">Carnegie Mellon</div>
+      <div class="slide-body">
+        <h3 class="title">Specimen title, 36 pt bold</h3>
+        <ul class="lvl1">
+          <li>Level-1 item, Calibri Bold
+            <ul class="lvl2">
+              <li>Level-2 item, Calibri regular</li>
+              <li class="muted02">Lecture 02 dimmed item, #A6A6A6</li>
+              <li class="muted07">Lecture 07/17 dimmed item, #7F7F7F</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="footer"><span>Footer citation, Calibri 10 pt</span><span class="num">1</span></div>
+    </div>
+    <div class="pair">
+      <div>
+        <h3>Wordmark variants</h3>
+        <div class="sample" style="background:#990000;color:#fff;font:700 12px Times New Roman, Times, serif">02 / 17 · Times New Roman Bold</div>
+        <div class="sample" style="background:#990000;color:#fff;font:12px Gill Sans, Gill Sans MT, sans-serif;margin-top:8px">07 · Gill Sans on most header pages</div>
+      </div>
+      <div>
+        <h3>Page-number variants</h3>
+        <div class="sample" style="font-weight:700">02 · Calibri Bold 10 pt · 12</div>
+        <div class="sample narrow" style="font-family:Arial Narrow, Arial, sans-serif;font-weight:700;margin-top:8px">07 / 17 · Arial Narrow Bold 10 pt · 12</div>
+      </div>
+    </div>
+    <p class="note"><span class="tag">Observed</span> Lecture 07 omits the header on seven figure pages. Lecture 17 numbers the title slide; lecture 07 does not.</p>
+
+    <h2>Shared Visual Vocabulary</h2>
+    <p class="note"><span class="tag">Induced</span> Families group nearby fills. Each hex remains a separate observed value. Reuse is not a fixed meaning.</p>
+
+    <div class="family">
+      <h3>Identity and text colors</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:#ffffff;border-bottom:1px solid #ddd"></div><div class="meta"><strong>Ground</strong><br><code>#FFFFFF</code></div></div>
+        <div class="swatch"><div class="chip" style="background:#000000"></div><div class="meta"><strong>Ink</strong><br><code>#000000</code></div></div>
+        <div class="swatch"><div class="chip" style="background:#990000"></div><div class="meta"><strong>Header / bullet</strong><br><code>#990000</code></div></div>
+        <div class="swatch"><div class="chip" style="background:#000066"></div><div class="meta"><strong>Navy 02 / 17</strong><br><code>#000066</code></div></div>
+        <div class="swatch"><div class="chip" style="background:#262699"></div><div class="meta"><strong>Navy 07</strong><br><code>#262699</code><br>kept separate</div></div>
+        <div class="swatch"><div class="chip" style="background:#c00000"></div><div class="meta"><strong>Emphasis</strong><br><code>#C00000</code></div></div>
+        <div class="swatch"><div class="chip" style="background:#ff0000"></div><div class="meta"><strong>Highlight red</strong><br><code>#FF0000</code></div></div>
+        <div class="swatch"><div class="chip" style="background:#009999"></div><div class="meta"><strong>Link, lecture 02</strong><br><code>#009999</code><br>unverified elsewhere</div></div>
+        <div class="swatch"><div class="chip" style="background:#7f7f7f"></div><div class="meta"><strong>Agenda 07 / 17</strong><br><code>#7F7F7F</code></div></div>
+        <div class="swatch"><div class="chip" style="background:#a6a6a6"></div><div class="meta"><strong>Agenda 02</strong><br><code>#A6A6A6</code></div></div>
+        <div class="swatch"><div class="chip" style="background:#595959"></div><div class="meta"><strong>Diagram label 17</strong><br><code>#595959</code></div></div>
+        <div class="swatch"><div class="chip" style="background:#003300"></div><div class="meta"><strong>Memory label 17</strong><br><code>#003300</code></div></div>
+      </div>
+    </div>
+
+    <div class="family">
+      <h3>Pale green family</h3>
+      <div class="row">
+        <div class="mini"><div class="chip" style="background:#cdf1c5"></div><code>#CDF1C5</code><br>02, 07</div>
+        <div class="mini"><div class="chip" style="background:#d5f1cf"></div><code>#D5F1CF</code><br>07, 17</div>
+        <div class="mini"><div class="chip" style="background:#ccffcc"></div><code>#CCFFCC</code><br>07</div>
+        <div class="mini"><div class="chip" style="background:#dbf2da"></div><code>#DBF2DA</code><br>17</div>
+      </div>
+    </div>
+    <div class="family">
+      <h3>Pale pink family</h3>
+      <div class="row">
+        <div class="mini"><div class="chip" style="background:#f1c7c7"></div><code>#F1C7C7</code><br>02, 07, 17</div>
+        <div class="mini"><div class="chip" style="background:#efbfbf"></div><code>#EFBFBF</code><br>02</div>
+        <div class="mini"><div class="chip" style="background:#decbcb"></div><code>#DECBCB</code><br>07</div>
+        <div class="mini"><div class="chip" style="background:#f6d2d2"></div><code>#F6D2D2</code><br>17</div>
+      </div>
+    </div>
+    <div class="family">
+      <h3>Pale yellow family</h3>
+      <div class="row">
+        <div class="mini"><div class="chip" style="background:#ffff99"></div><code>#FFFF99</code><br>02</div>
+        <div class="mini"><div class="chip" style="background:#f6f5bd"></div><code>#F6F5BD</code><br>07, 17</div>
+        <div class="mini"><div class="chip" style="background:#fffeb2"></div><code>#FFFEB2</code><br>07</div>
+      </div>
+    </div>
+    <div class="family">
+      <h3>Lavender variants, not merged</h3>
+      <div class="row">
+        <div class="mini"><div class="chip" style="background:#d1d1f0"></div><code>#D1D1F0</code><br>pale 02, 07</div>
+        <div class="mini"><div class="chip" style="background:#d6d6f4"></div><code>#D6D6F4</code><br>pale 07</div>
+        <div class="mini"><div class="chip" style="background:#d6d6f5"></div><code>#D6D6F5</code><br>pale 17</div>
+        <div class="mini"><div class="chip" style="background:#adadeb"></div><code>#ADADEB</code><br>saturated 17</div>
+      </div>
+    </div>
+    <div class="family">
+      <h3>Light gray fills</h3>
+      <div class="row">
+        <div class="mini"><div class="chip" style="background:#f2f2f2"></div><code>#F2F2F2</code><br>02, 07, 17</div>
+        <div class="mini"><div class="chip" style="background:#f5f5f5"></div><code>#F5F5F5</code><br>17</div>
+        <div class="mini"><div class="chip" style="background:#d9d9d9"></div><code>#D9D9D9</code><br>07, 17</div>
+        <div class="mini"><div class="chip" style="background:#c0c0c0"></div><code>#C0C0C0</code><br>02, 17</div>
+      </div>
+    </div>
+
+    <h2>Contextual Encoding</h2>
+    <p class="note"><span class="tag">Observed</span> The same vocabulary binds to different teaching objects. These specimens are lecture-local.</p>
+
+    <h3>Lecture 02 · memory row and code panel</h3>
+    <div class="mem">
+      <div><div class="addr">0x100</div><div class="cell yellow02">01</div></div>
+      <div><div class="addr">0x101</div><div class="cell yellow02">23</div></div>
+      <div><div class="addr">0x102</div><div class="cell yellow02">45</div></div>
+    </div>
+    <div class="panel" style="margin-top:10px">unsigned x = 0xA5;<br>x = x &amp; 0x0F;</div>
+    <div class="row" style="margin-top:10px">
+      <div class="mini green02">map + <code>#CDF1C5</code></div>
+      <div class="mini pink">map − <code>#F1C7C7</code></div>
+    </div>
+
+    <h3>Lecture 07 · caller / callee listings</h3>
+    <div class="pair">
+      <div class="sample yellow07" style="font:700 14px/1.4 Courier New, monospace">caller / C<br>long t = mult2(x, y);</div>
+      <div class="sample green07" style="font:700 14px/1.4 Courier New, monospace">callee / asm<br><span class="hot">movq %rdi, %rax</span></div>
+    </div>
+    <div class="stack" style="margin-top:10px">
+      <div class="lav07">saved / local</div>
+      <div class="gray17">optional region</div>
+    </div>
+
+    <h3>Lecture 17 · page table and permissions</h3>
+    <div class="pte">
+      <div><div class="addr">PTE 0</div><div class="cell gray17 navy">null</div></div>
+      <div><div class="addr">PTE 1</div><div class="cell lav17 navy">VP 2</div></div>
+      <div><div class="addr">PTE 2</div><div class="cell lav17 navy">VP 7</div></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div class="mini green07">Yes <code>#D5F1CF</code></div>
+      <div class="mini pink">No <code>#F1C7C7</code></div>
+      <div class="mini lav17">mapped <code>#ADADEB</code></div>
+    </div>
+    <p class="note">Lecture 17 page-table labels use <span class="navy">#000066</span>. Lecture 07 stack labels use <span class="navy07">#262699</span>. Both stay available.</p>
+
+    <h2>Typography</h2>
+    <div class="type-row"><div>Title</div><div style="font-size:36px;font-weight:700">Virtual memory concepts</div></div>
+    <div class="type-row"><div>Level 1</div><div style="font-size:24px;font-weight:700">Address spaces</div></div>
+    <div class="type-row"><div>Level 2</div><div style="font-size:20px">A process sees a linear array</div></div>
+    <div class="type-row"><div>Defined term, 17</div><div style="font-size:20px;font-weight:700;font-style:italic;color:#c00000">page table</div></div>
+    <div class="type-row"><div>Listing, 02 / 07</div><div style="font:700 18px Courier New, monospace">movq %rdi, %rax</div></div>
+    <div class="type-row"><div>Diagram label, 17</div><div style="font-size:16px;font-weight:700;color:#595959">Physical memory (DRAM)</div></div>
+    <div class="type-row"><div>Footer</div><div style="font-size:10px">Citation line and page number</div></div>
+    <p class="note"><span class="tag">Observed</span> Lecture 02 PPTX Monaco runs render as Courier New Bold in PDF. Lecture 02 links render as underlined <code>#009999</code>. Lectures 07 and 17 theme values remain unverified.</p>
+
+    <h2>Boundaries</h2>
+    <p class="note"><span class="tag">Suggested</span> Keep original hexes and variants. Do not bind green to success, lavender to stack, or one navy to every lecture. Do not treat this showcase as a production UI kit. See DESIGN_LANGUAGE.md, data/colors.json, data/typography.json, and data/evidence_index.json.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "status": "consolidation-01",
+  "purpose": "Trace foundation claims to earlier research records. Downstream consumers do not need to read those records.",
+  "sources": {
+    "extraction_01": {
+      "lecture": "02",
+      "topic": "Bits, Bytes, and Integers",
+      "pptx_sha256": "5993f8be42a38fc9db407d191802b88cde8ee32e6207838fc2ccebf843f32dcc",
+      "pdf_sha256": "d6f5445730020fe6e6d02e9d52179bd91687a456b76be325e35f78160b5f5ba3",
+      "pages": 65,
+      "records": [
+        "docs/design-language/extraction-01/DESIGN_LANGUAGE.md",
+        "docs/design-language/extraction-01/EXTRACTION_REPORT.md",
+        "docs/design-language/extraction-01/data/tokens.json",
+        "docs/design-language/extraction-01/data/pdf_statistics.json",
+        "docs/design-language/extraction-01/data/pptx_declared.json"
+      ]
+    },
+    "validation_01": {
+      "lecture": "07",
+      "topic": "Machine-Level Procedures",
+      "pdf_sha256": "8c666a4c5dc3239375d484b97ad1e52fd405d241044209a745fb7d3f3cdfa1d0",
+      "pages": 54,
+      "records": [
+        "docs/design-language/validation-01/VALIDATION_REPORT.md",
+        "docs/design-language/validation-01/data/pdf_statistics.json",
+        "docs/design-language/validation-01/data/page_chrome.json",
+        "docs/design-language/validation-01/data/comparison.json"
+      ]
+    },
+    "validation_02": {
+      "lecture": "17",
+      "topic": "Virtual Memory: Concepts",
+      "pdf_sha256": "e2a4b91655e4c057958119efc1d4a30c70aec2791f9f7554a618987a19a289b4",
+      "pages": 39,
+      "records": [
+        "docs/design-language/validation-02/VALIDATION_REPORT.md",
+        "docs/design-language/validation-02/THREE_LECTURE_FINDINGS.md",
+        "docs/design-language/validation-02/data/pdf_statistics.json",
+        "docs/design-language/validation-02/data/page_chrome.json",
+        "docs/design-language/validation-02/data/comparison.json",
+        "docs/design-language/validation-02/data/hypotheses.json",
+        "docs/design-language/validation-02/data/color_family_distances.json"
+      ]
+    }
+  },
+  "claims": [
+    {"id": "canvas-4x3-white", "label": "observed", "coverage": ["02", "07", "17"], "evidence": ["extraction-01", "validation-01", "validation-02"]},
+    {"id": "header-990000-default", "label": "observed", "coverage": ["02", "07", "17"], "evidence": ["extraction-01", "validation-01", "validation-02"]},
+    {"id": "header-coverage-variant", "label": "observed", "coverage": ["07"], "evidence": ["validation-01/data/page_chrome.json"]},
+    {"id": "wordmark-face-variants", "label": "observed", "coverage": ["02", "07", "17"], "evidence": ["extraction-01", "validation-01/data/page_chrome.json", "validation-02/data/page_chrome.json"]},
+    {"id": "page-number-face-variants", "label": "observed", "coverage": ["02", "07", "17"], "evidence": ["extraction-01", "validation-01/data/page_chrome.json", "validation-02/data/page_chrome.json"]},
+    {"id": "calibri-hierarchy", "label": "observed", "coverage": ["02", "07", "17"], "evidence": ["extraction-01/data/pdf_statistics.json", "validation-01/data/pdf_statistics.json", "validation-02/data/pdf_statistics.json"]},
+    {"id": "navy-000066", "label": "observed", "coverage": ["02", "17"], "evidence": ["extraction-01", "validation-02"]},
+    {"id": "navy-262699", "label": "observed", "coverage": ["07"], "evidence": ["validation-01"]},
+    {"id": "navy-pair-unmerged", "label": "induced", "evidence": ["validation-02/data/color_family_distances.json"]},
+    {"id": "pale-fill-families", "label": "induced", "evidence": ["validation-02/data/color_family_distances.json", "validation-02/data/hypotheses.json"]},
+    {"id": "contextual-encoding", "label": "observed", "coverage": ["02", "07", "17"], "evidence": ["extraction-01/DESIGN_LANGUAGE.md", "validation-01/VALIDATION_REPORT.md", "validation-02/VALIDATION_REPORT.md"]},
+    {"id": "hyperlink-009999", "label": "observed", "coverage": ["02"], "unverified_elsewhere": true, "evidence": ["extraction-01"]},
+    {"id": "monaco-substitution", "label": "observed", "coverage": ["02"], "unverified_elsewhere": true, "evidence": ["extraction-01"]},
+    {"id": "theme-07-17", "label": "unverified", "evidence": ["validation-01", "validation-02"]},
+    {"id": "visual-identity-hypothesis", "label": "induced", "result": "partially supported", "evidence": ["validation-02/data/hypotheses.json"]},
+    {"id": "shared-vocabulary-hypothesis", "label": "induced", "result": "supported", "evidence": ["validation-02/data/hypotheses.json"]},
+    {"id": "color-families-hypothesis", "label": "induced", "result": "partially supported", "evidence": ["validation-02/data/hypotheses.json"]}
+  ]
+}

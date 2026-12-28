@@ -1,0 +1,147 @@
+{
+  "status": "consolidation-01",
+  "scope": "Color from lectures 02, 07, and 17",
+  "label_legend": {
+    "observed": "Measured in one or more source lectures",
+    "induced": "Research grouping or cross-lecture reading",
+    "suggested": "Downstream advice, not a rule"
+  },
+  "identity": {
+    "ground": {"hex": "FFFFFF", "coverage": ["02", "07", "17"], "label": "observed"},
+    "ink": {"hex": "000000", "coverage": ["02", "07", "17"], "label": "observed"},
+    "header": {"hex": "990000", "coverage": ["02", "07", "17"], "label": "observed", "note": "Default chrome; lecture 07 omits it on 7 pages"},
+    "inverse_wordmark": {"hex": "FFFFFF", "coverage": ["02", "07", "17"], "label": "observed"}
+  },
+  "text_colors": [
+    {"hex": "FFFFFF", "coverage": ["02", "07", "17"], "uses": ["ground", "inverse header text"]},
+    {"hex": "000000", "coverage": ["02", "07", "17"], "uses": ["primary text", "most rules"]},
+    {"hex": "990000", "coverage": ["02", "07", "17"], "uses": ["header", "bullets", "some terms and table headers"]},
+    {"hex": "000066", "coverage": ["02", "17"], "uses": ["hex tables", "listings", "addresses", "diagram rules", "lecture 17 PTE values"]},
+    {"hex": "262699", "coverage": ["07"], "uses": ["stack-diagram labels"]},
+    {"hex": "009999", "coverage": ["02"], "uses": ["hyperlinks"], "unverified_elsewhere": true},
+    {"hex": "C00000", "coverage": ["02", "07", "17"], "uses": ["emphasis", "lecture 02 callout fill", "lecture 17 italic terms"]},
+    {"hex": "CC0000", "coverage": ["02"], "uses": ["annotation arrows", "changed bits"]},
+    {"hex": "FF0000", "coverage": ["02", "07", "17"], "uses": ["sparse marks on 02 and 17", "major lecture 07 highlight"]},
+    {"hex": "980002", "coverage": ["02", "07"], "uses": ["dark-red arrows or labels"]},
+    {"hex": "800000", "coverage": ["02"], "uses": ["local dark red"]},
+    {"hex": "7F7F7F", "coverage": ["02", "07", "17"], "uses": ["dimmed agenda", "some diagram labels"]},
+    {"hex": "A6A6A6", "coverage": ["02", "07"], "uses": ["dimmed agenda"], "note": "dominant on 02; rare on 07"},
+    {"hex": "C0C0C0", "coverage": ["02", "17"], "uses": ["secondary dimmed agenda", "some fills"]},
+    {"hex": "A5A5A5", "coverage": ["07"], "uses": ["inactive call-chain text"]},
+    {"hex": "595959", "coverage": ["17"], "uses": ["page-table captions", "italic diagram titles"]},
+    {"hex": "909090", "coverage": ["02"], "uses": ["example labels"]},
+    {"hex": "BFBFBF", "coverage": ["02"], "uses": ["local gray text"]},
+    {"hex": "003300", "coverage": ["17"], "uses": ["main-memory diagram labels"]},
+    {"hex": "008000", "coverage": ["07"], "uses": ["data-flow arrows"]}
+  ],
+  "families": [
+    {
+      "id": "pale-green",
+      "label": "induced",
+      "members": [
+        {"hex": "CDF1C5", "coverage": ["02", "07"]},
+        {"hex": "D5F1CF", "coverage": ["07", "17"]},
+        {"hex": "CCFFCC", "coverage": ["07"]},
+        {"hex": "DBF2DA", "coverage": ["17"]},
+        {"hex": "A8E799", "coverage": ["02"]}
+      ]
+    },
+    {
+      "id": "pale-pink",
+      "label": "induced",
+      "members": [
+        {"hex": "F1C7C7", "coverage": ["02", "07", "17"]},
+        {"hex": "EFBFBF", "coverage": ["02"]},
+        {"hex": "DECBCB", "coverage": ["07"]},
+        {"hex": "EFE7E7", "coverage": ["07"]},
+        {"hex": "F6D2D2", "coverage": ["17"]},
+        {"hex": "FFCCCC", "coverage": ["07"]},
+        {"hex": "FFB8B8", "coverage": ["07"]},
+        {"hex": "FF9999", "coverage": ["02"]}
+      ]
+    },
+    {
+      "id": "pale-yellow",
+      "label": "induced",
+      "members": [
+        {"hex": "FFFF99", "coverage": ["02"]},
+        {"hex": "F6F5BD", "coverage": ["07", "17"]},
+        {"hex": "FFFEB2", "coverage": ["07"]}
+      ]
+    },
+    {
+      "id": "pale-lavender",
+      "label": "induced",
+      "members": [
+        {"hex": "D1D1F0", "coverage": ["02", "07"]},
+        {"hex": "D6D6F4", "coverage": ["07"]},
+        {"hex": "CBCCF3", "coverage": ["07"]},
+        {"hex": "D6D6F5", "coverage": ["17"]},
+        {"hex": "DEDFF5", "coverage": ["17"]},
+        {"hex": "A3A3E0", "coverage": ["02"]},
+        {"hex": "A2A2E1", "coverage": ["02"]}
+      ]
+    },
+    {
+      "id": "saturated-lavender",
+      "label": "induced",
+      "members": [
+        {"hex": "ADADEB", "coverage": ["17"]},
+        {"hex": "8484E0", "coverage": ["07"]}
+      ],
+      "note": "ADADEB is kept separate from pale lavender; RGB distance to D1D1F0 is about 51"
+    },
+    {
+      "id": "light-gray-fill",
+      "label": "induced",
+      "members": [
+        {"hex": "F2F2F2", "coverage": ["02", "07", "17"]},
+        {"hex": "F5F5F5", "coverage": ["17"]},
+        {"hex": "EBEBEB", "coverage": ["17"]},
+        {"hex": "E6E6E6", "coverage": ["17"]},
+        {"hex": "D9D9D9", "coverage": ["07", "17"]},
+        {"hex": "D8D8D8", "coverage": ["07"]},
+        {"hex": "C0C0C0", "coverage": ["02", "17"]},
+        {"hex": "BFBFBF", "coverage": ["02", "17"]}
+      ]
+    }
+  ],
+  "unmerged_pairs": [
+    {"a": "000066", "b": "262699", "rgb_distance": 74.1, "reason": "navy neighborhood of use, not nearby hexes"},
+    {"a": "ADADEB", "b": "D1D1F0", "rgb_distance": 51.2, "reason": "lecture 17 lavender workhorse is farther from pale lavender"},
+    {"a": "7F7F7F", "b": "A6A6A6", "rgb_distance": 67.5, "reason": "both dimming grays, not nearby hexes"},
+    {"a": "D6D6F4", "b": "D6D6F5", "rgb_distance": 1.0, "reason": "kept separate; may be exporter rounding"}
+  ],
+  "local_colors": [
+    {"hex": "FFC000", "coverage": ["02"], "uses": ["warning banner"]},
+    {"hex": "00FF99", "coverage": ["02"], "uses": ["analog bands"]},
+    {"hex": "00CCFF", "coverage": ["02"], "uses": ["isolated cells"]},
+    {"hex": "8DBA84", "coverage": ["17"], "uses": ["local green diagram accent"]}
+  ],
+  "declared_unused_theme_lecture_02": {
+    "accent2": "333399",
+    "accent5": "CAAAAA",
+    "accent6": "2D2D8A",
+    "folHlink": "99CC00"
+  },
+  "contextual_encodings": [
+    {"lecture": "02", "id": "hex-table", "colors": ["000066"], "type": "Courier New Bold"},
+    {"lecture": "02", "id": "memory-row", "colors": ["000066", "FFFF99"]},
+    {"lecture": "02", "id": "code-panel", "colors": ["F2F2F2", "000066", "000000"]},
+    {"lecture": "02", "id": "mapping-columns", "colors": ["CDF1C5", "F1C7C7"]},
+    {"lecture": "02", "id": "sign-carry", "colors": ["EFBFBF"]},
+    {"lecture": "07", "id": "caller-callee-panels", "colors": ["F6F5BD", "D5F1CF", "CCFFCC"]},
+    {"lecture": "07", "id": "current-instruction", "colors": ["FF0000"]},
+    {"lecture": "07", "id": "stack-frame", "colors": ["D6D6F4", "CBCCF3", "D1D1F0", "F2F2F2"]},
+    {"lecture": "07", "id": "register-roles", "colors": ["F1C7C7", "D1D1F0", "F6F5BD", "D5F1CF"]},
+    {"lecture": "17", "id": "cached-mapped-pages", "colors": ["ADADEB"]},
+    {"lecture": "17", "id": "page-table", "colors": ["000066", "D9D9D9", "F1C7C7"]},
+    {"lecture": "17", "id": "permissions", "colors": ["D5F1CF", "F1C7C7"]},
+    {"lecture": "17", "id": "address-space", "colors": ["F1C7C7", "D5F1CF", "ADADEB", "F6F5BD", "F2F2F2"]}
+  ],
+  "notes": [
+    "Family membership is induced. Member hexes remain distinct observed values.",
+    "Reuse of a family is not a fixed semantic role.",
+    "Do not treat this file as a production token set."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "status": "consolidation-01",
+  "scope": "Typography from lectures 02, 07, and 17",
+  "label_legend": {
+    "observed": "Measured in one or more source lectures",
+    "induced": "Research grouping or cross-lecture reading",
+    "suggested": "Downstream advice, not a rule"
+  },
+  "hierarchy": [
+    {"role": "title", "face": "Calibri Bold", "size_pt": 36, "weight": "bold", "color": "000000", "coverage": ["02", "07", "17"], "label": "observed"},
+    {"role": "level_1", "face": "Calibri Bold", "size_pt": 24, "weight": "bold", "color": "000000", "coverage": ["02", "07", "17"], "label": "observed"},
+    {"role": "level_2", "face": "Calibri", "size_pt": 20, "weight": "regular", "color": "000000", "coverage": ["02", "07", "17"], "label": "observed"},
+    {"role": "footer", "face": "Calibri", "size_pt": 10, "weight": "regular", "color": "000000", "coverage": ["02", "07", "17"], "label": "observed"},
+    {"role": "dimmed_agenda", "face": "Calibri or Calibri Bold", "size_pt": "matches level", "color": "lecture gray", "coverage": ["02", "07", "17"], "label": "observed"}
+  ],
+  "roles": [
+    {"role": "outline_body", "faces": ["Calibri", "Calibri Bold"], "coverage": ["02", "07", "17"]},
+    {"role": "defined_terms_diagram_labels", "faces": ["Calibri Bold Italic", "Calibri Italic"], "coverage": ["02", "07", "17"], "note": "especially frequent on lecture 17"},
+    {"role": "code_listings", "faces": ["Courier New Bold", "Courier New"], "coverage": ["02", "07", "17"], "note": "dominant on 02 and 07; rare on 17"},
+    {"role": "wordmark", "faces": ["Times New Roman Bold", "Gill Sans", "Times New Roman"], "coverage": ["02", "07", "17"]},
+    {"role": "page_number", "faces": ["Calibri Bold", "Arial Narrow Bold"], "coverage": ["02", "07", "17"]},
+    {"role": "bullets", "faces": ["Wingdings", "Wingdings 2"], "coverage": ["02", "07", "17"], "note": "PDF may also paint Helvetica substitutes"},
+    {"role": "figure_table", "faces": ["Calibri", "Courier New", "Courier New Bold"], "sizes_pt": [14, 16, 18], "coverage": ["02", "07", "17"]}
+  ],
+  "chrome_variants": {
+    "wordmark": {
+      "02": "Times New Roman Bold 12 pt white",
+      "07": "Page 1 Times New Roman 12 pt white; other header pages Gill Sans 12 pt white",
+      "17": "Times New Roman Bold 12 pt white"
+    },
+    "page_number": {
+      "02": "Calibri Bold about 10 pt black",
+      "07": "Arial Narrow Bold 10 pt black on pages 2-54; absent on page 1",
+      "17": "Arial Narrow Bold 10 pt black on pages 1-39"
+    },
+    "header_coverage": {
+      "02": "65/65",
+      "07": "47/54",
+      "17": "39/39"
+    }
+  },
+  "source_versus_rendered": [
+    {"item": "lecture_02_monaco", "source": "PPTX operator runs on slides 14-17", "rendered": "PDF Courier New Bold"},
+    {"item": "lecture_02_hyperlinks", "source": "theme hlink 009999", "rendered": "PDF 009999 underlined links"},
+    {"item": "bullets", "source": "Wingdings families", "rendered": "PDF may also record Helvetica substitutes"},
+    {"item": "lecture_02_footer_size", "source": "about 10 pt", "rendered": "PDF about 9.96 pt"},
+    {"item": "lecture_02_body_size", "source": "20 pt", "rendered": "PDF about 20.04 pt"},
+    {"item": "lectures_07_17_chrome_faces", "source": "unverified authored faces", "rendered": "PDF painted names as listed in chrome_variants"}
+  ],
+  "declared_lecture_02": {
+    "content_master_major_latin": "Calibri Bold",
+    "content_master_minor_latin": "Calibri Bold"
+  },
+  "notes": [
+    "Lectures 07 and 17 have no theme parse in this foundation.",
+    "Painted PDF names may be authored or substituted.",
+    "Do not treat this file as a production type token set."
+  ]
+}
