@@ -1,0 +1,370 @@
+{
+  "cases": 48,
+  "groups": {
+    "global font stack": [
+      "explorations/cache/",
+      "explorations/control-flow/",
+      "explorations/floating-point/",
+      "explorations/integer/",
+      "explorations/memory-layout/",
+      "explorations/stack-frame/",
+      "home",
+      "lectures/"
+    ],
+    "global case transform": [
+      "explorations/cache/",
+      "explorations/control-flow/",
+      "explorations/floating-point/",
+      "explorations/integer/",
+      "explorations/memory-layout/",
+      "explorations/stack-frame/",
+      "home",
+      "lectures/"
+    ],
+    "heading line-height/tracking": [
+      "explorations/cache/",
+      "explorations/control-flow/",
+      "explorations/floating-point/",
+      "explorations/integer/",
+      "explorations/memory-layout/",
+      "explorations/stack-frame/",
+      "home",
+      "lectures/"
+    ],
+    "home title size": [
+      "home"
+    ],
+    "diagram font role": [
+      "explorations/control-flow/",
+      "home"
+    ],
+    "home diagram small labels": [
+      "home"
+    ],
+    "home SVG geometry": [
+      "home"
+    ],
+    "stack step marker wrap": [
+      "explorations/stack-frame/"
+    ],
+    "memory table header wrap": [
+      "explorations/memory-layout/"
+    ],
+    "control-flow node labels": [
+      "explorations/control-flow/"
+    ],
+    "control-flow edge labels": [
+      "explorations/control-flow/"
+    ]
+  },
+  "examples": {
+    "global font stack": {
+      "en": [
+        "Calibri, Carlito, \"Segoe UI\", system-ui, sans-serif"
+      ],
+      "ja": [
+        "\"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans CJK JP\", system-ui, sans-serif"
+      ],
+      "route": "home",
+      "width": 1440
+    },
+    "global case transform": {
+      "en": [
+        "uppercase"
+      ],
+      "ja": [
+        "none"
+      ],
+      "route": "home",
+      "width": 1440
+    },
+    "heading line-height/tracking": {
+      "en": [
+        "63.84px",
+        "-2.128px"
+      ],
+      "ja": [
+        "64.192px",
+        "-1.36px"
+      ],
+      "route": "home",
+      "width": 1440
+    },
+    "home title size": {
+      "en": [
+        "60.8px"
+      ],
+      "ja": [
+        "54.4px"
+      ],
+      "route": "home",
+      "width": 1440
+    },
+    "diagram font role": {
+      "en": [
+        "Calibri, Carlito, \"Segoe UI\", system-ui, sans-serif"
+      ],
+      "ja": [
+        "\"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans CJK JP\", sans-serif"
+      ],
+      "route": "home",
+      "width": 1440
+    },
+    "home diagram small labels": {
+      "en": [
+        "12px"
+      ],
+      "ja": [
+        "13px"
+      ],
+      "route": "home",
+      "width": 1440
+    },
+    "home SVG geometry": {
+      "en": [
+        [
+          "65",
+          "132",
+          null,
+          null
+        ],
+        [
+          "209",
+          "121",
+          null,
+          "light"
+        ],
+        [
+          "209",
+          "143",
+          "12",
+          "light"
+        ],
+        [
+          "355",
+          "119",
+          "14",
+          null
+        ],
+        [
+          "355",
+          "141",
+          "14",
+          null
+        ],
+        [
+          "333",
+          "236",
+          "14",
+          null
+        ],
+        [
+          "20",
+          "46",
+          null,
+          "small"
+        ],
+        [
+          "20",
+          "238",
+          null,
+          "small"
+        ],
+        [
+          "20",
+          "257",
+          null,
+          "small"
+        ]
+      ],
+      "ja": [
+        [
+          "65",
+          "132",
+          null,
+          null
+        ],
+        [
+          "209",
+          "121",
+          null,
+          "light"
+        ],
+        [
+          "209",
+          "143",
+          "12",
+          "light"
+        ],
+        [
+          "355",
+          "132",
+          "14",
+          null
+        ],
+        [
+          "333",
+          "236",
+          "14",
+          null
+        ],
+        [
+          "20",
+          "46",
+          null,
+          "small"
+        ],
+        [
+          "20",
+          "238",
+          null,
+          "small"
+        ],
+        [
+          "20",
+          "257",
+          null,
+          "small"
+        ]
+      ]
+    },
+    "stack step marker wrap": {
+      "en": [
+        "normal"
+      ],
+      "ja": [
+        "nowrap"
+      ],
+      "route": "explorations/stack-frame/",
+      "width": 1440
+    },
+    "memory table header wrap": {
+      "en": [
+        "normal"
+      ],
+      "ja": [
+        "anywhere"
+      ],
+      "route": "explorations/memory-layout/",
+      "width": 1440
+    },
+    "control-flow node labels": {
+      "en": [
+        "17px"
+      ],
+      "ja": [
+        "16px"
+      ],
+      "route": "explorations/control-flow/",
+      "width": 1440
+    },
+    "control-flow edge labels": {
+      "en": [
+        "16px"
+      ],
+      "ja": [
+        "14px"
+      ],
+      "route": "explorations/control-flow/",
+      "width": 390
+    }
+  },
+  "changed_properties": {
+    "fontFamily": 9273,
+    "textTransform": 768,
+    "fontSize": 60,
+    "lineHeight": 296,
+    "letterSpacing": 324,
+    "maxWidth": 114,
+    "whiteSpace": 72,
+    "overflowWrap": 30
+  },
+  "actual_pairs": [
+    {
+      "width": 1440,
+      "home_header": {
+        ".wordmark": {
+          "en": {
+            "fontFamily": "Calibri, Carlito, \"Segoe UI\", system-ui, sans-serif",
+            "fontSize": "20.32px",
+            "fontWeight": "700",
+            "lineHeight": "24.384px",
+            "letterSpacing": "-0.24384px",
+            "width": 148.06,
+            "height": 24.38
+          },
+          "ja": {
+            "fontFamily": "\"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans CJK JP\", system-ui, sans-serif",
+            "fontSize": "20.32px",
+            "fontWeight": "700",
+            "lineHeight": "24.384px",
+            "letterSpacing": "-0.24384px",
+            "width": 173.48,
+            "height": 25
+          }
+        },
+        "h1": {
+          "en": {
+            "fontFamily": "Calibri, Carlito, \"Segoe UI\", system-ui, sans-serif",
+            "fontSize": "60.8px",
+            "fontWeight": "700",
+            "lineHeight": "63.84px",
+            "letterSpacing": "-2.128px",
+            "width": 655.83,
+            "height": 127.66
+          },
+          "ja": {
+            "fontFamily": "\"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans CJK JP\", system-ui, sans-serif",
+            "fontSize": "54.4px",
+            "fontWeight": "700",
+            "lineHeight": "64.192px",
+            "letterSpacing": "-1.36px",
+            "width": 655.83,
+            "height": 128.38
+          }
+        },
+        "h2": {
+          "en": {
+            "fontFamily": "Calibri, Carlito, \"Segoe UI\", system-ui, sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "lineHeight": "37.76px",
+            "letterSpacing": "-0.64px",
+            "width": 1248,
+            "height": 37.75
+          },
+          "ja": {
+            "fontFamily": "\"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans CJK JP\", system-ui, sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "lineHeight": "38.08px",
+            "letterSpacing": "-0.8px",
+            "width": 1248,
+            "height": 38.08
+          }
+        },
+        ".nav": {
+          "en": {
+            "fontFamily": "Calibri, Carlito, \"Segoe UI\", system-ui, sans-serif",
+            "fontSize": "16.64px",
+            "fontWeight": "400",
+            "lineHeight": "25.792px",
+            "letterSpacing": "normal",
+            "width": 210.61,
+            "height": 44
+          },
+          "ja": {
+            "fontFamily": "\"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans CJK JP\", system-ui, sans-serif",
+            "fontSize": "16.64px",
+            "fontWeight": "400",
+            "lineHeight": "25.792px",
+            "letterSpacing": "normal",
+            "width": 199.48,
+            "height": 44
+          }
+        }
+      }
+    }
+  ],
+  "errors": []
+}

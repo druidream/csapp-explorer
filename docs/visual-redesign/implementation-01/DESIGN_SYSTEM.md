@@ -19,9 +19,9 @@ not the redesigned site.
 | Active instruction | #C00000, with text/border also indicating state |
 | Focus | 3px #262699 outline; #FFFF99 on the maroon masthead |
 
-Typography is Calibri, Carlito, Segoe UI, then system sans, with Japanese
-native sans fallbacks. Courier New / Liberation Mono / Menlo for machine
-data. No bundled or downloaded fonts. Responsive heading scale, line length
+Typography uses one shared Calibri, Carlito, Segoe UI, Hiragino Sans,
+Yu Gothic, Noto Sans CJK JP, system sans chain for both editions. Shared
+Courier New / Liberation Mono / Menlo with CJK fallback for machine data. No bundled or downloaded fonts. Responsive heading scale, line length
 and rectangular diagrams replace slide point sizes and 4:3 canvas. The
 full-width maroon masthead identifies the site, not CMU. Global navigation
 and responsive breakpoints remain those of the existing site.
@@ -86,3 +86,12 @@ After isolation, the 36-test product suite (including the new boundary
 check), 14 research tests against restored evidence, and 19 relay tests
 were run independently. The published product CSS is byte-identical to the
 48-combination browser-verified revision.
+
+## Language-neutral layout
+
+Locale selects text and accessible labels only. Use the same component
+geometry, font fallback chain, typography scale, breakpoints, and diagram
+coordinates in every edition. Natural text wrapping is allowed; avoid
+locale-specific CSS selectors and localized SVG layout variants. See the
+[Language Parity 01 audit](../language-parity-01/REPORT.md) and the
+product layout regression tests.

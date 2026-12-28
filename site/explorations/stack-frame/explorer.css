@@ -63,7 +63,7 @@
 .asm-lines{border-color:#b7b8b8}
 .asm-line{border-bottom-color:#b7b8b8}
 .asm-line code{font-size:.9rem;color:#000;font-weight:600}
-.asm-next{color:#595959;font:700 .72rem var(--sans);flex-basis:2.25rem}
+.asm-next{color:#595959;font:700 .72rem var(--sans);flex-basis:2.25rem;white-space:nowrap}
 .asm-line.just-ran{background:#fff9}
 .asm-line[aria-current=step]{background:white;border-left-color:#c00000}
 .asm-line[aria-current=step] code,.asm-line[aria-current=step] .asm-next{color:#c00000;font-weight:700}

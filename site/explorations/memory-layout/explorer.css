@@ -78,7 +78,7 @@
 .byte-tail{background:repeating-linear-gradient(-45deg,#fff 0 3px,#d9d9d9 3px 5px);border-color:#747b91}
 .cell-offset{color:var(--navy);font-size:.68rem}
 .byte-key{color:var(--navy);font-size:.79rem}
-.members thead th{background:#990000;color:white;padding:.4rem .22rem}
+.members thead th{background:#990000;color:white;padding:.4rem .22rem;overflow-wrap:anywhere}
 .members .num{color:var(--navy);font-size:.85rem}
 .members tbody th{color:#000}
 .memory-notes pre{background:#f2f2f2;color:var(--navy);font-size:.9rem}

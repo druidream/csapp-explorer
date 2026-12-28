@@ -1,0 +1,94 @@
+{
+  "cases": 48,
+  "groups": {},
+  "examples": {},
+  "changed_properties": {},
+  "actual_pairs": [
+    {
+      "width": 1440,
+      "home_header": {
+        ".wordmark": {
+          "en": {
+            "fontFamily": "Calibri, Carlito, \"Segoe UI\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans CJK JP\", system-ui, sans-serif",
+            "fontSize": "20.32px",
+            "fontWeight": "700",
+            "lineHeight": "24.384px",
+            "letterSpacing": "-0.24384px",
+            "width": 148.06,
+            "height": 24.38
+          },
+          "ja": {
+            "fontFamily": "Calibri, Carlito, \"Segoe UI\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans CJK JP\", system-ui, sans-serif",
+            "fontSize": "20.32px",
+            "fontWeight": "700",
+            "lineHeight": "24.384px",
+            "letterSpacing": "-0.24384px",
+            "width": 148.06,
+            "height": 24.38
+          }
+        },
+        "h1": {
+          "en": {
+            "fontFamily": "Calibri, Carlito, \"Segoe UI\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans CJK JP\", system-ui, sans-serif",
+            "fontSize": "60.8px",
+            "fontWeight": "700",
+            "lineHeight": "68.096px",
+            "letterSpacing": "-2.128px",
+            "width": 655.83,
+            "height": 136.16
+          },
+          "ja": {
+            "fontFamily": "Calibri, Carlito, \"Segoe UI\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans CJK JP\", system-ui, sans-serif",
+            "fontSize": "60.8px",
+            "fontWeight": "700",
+            "lineHeight": "68.096px",
+            "letterSpacing": "-2.128px",
+            "width": 655.83,
+            "height": 136.16
+          }
+        },
+        "h2": {
+          "en": {
+            "fontFamily": "Calibri, Carlito, \"Segoe UI\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans CJK JP\", system-ui, sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "lineHeight": "37.76px",
+            "letterSpacing": "-0.64px",
+            "width": 1248,
+            "height": 37.75
+          },
+          "ja": {
+            "fontFamily": "Calibri, Carlito, \"Segoe UI\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans CJK JP\", system-ui, sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "lineHeight": "37.76px",
+            "letterSpacing": "-0.64px",
+            "width": 1248,
+            "height": 37.75
+          }
+        },
+        ".nav": {
+          "en": {
+            "fontFamily": "Calibri, Carlito, \"Segoe UI\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans CJK JP\", system-ui, sans-serif",
+            "fontSize": "16.64px",
+            "fontWeight": "400",
+            "lineHeight": "25.792px",
+            "letterSpacing": "normal",
+            "width": 283.19,
+            "height": 44
+          },
+          "ja": {
+            "fontFamily": "Calibri, Carlito, \"Segoe UI\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans CJK JP\", system-ui, sans-serif",
+            "fontSize": "16.64px",
+            "fontWeight": "400",
+            "lineHeight": "25.792px",
+            "letterSpacing": "normal",
+            "width": 283.19,
+            "height": 44
+          }
+        }
+      }
+    }
+  ],
+  "errors": []
+}
