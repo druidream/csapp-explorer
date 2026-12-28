@@ -58,7 +58,9 @@ Showcase. No backend, dependency or host changes.
 
 ## Verification and rollback
 
-Run the existing 49-test suite and the optional browser check in this folder.
+Run the 36-test product suite and the optional browser check in this folder.
+The 14 earlier research tests are preserved in the separate evidence archive
+workflow (see [Research Archive](../../design-language/RESEARCH_ARCHIVE.md)).
 Serve `site/` at the existing project prefix or pass the public Pages URL:
 
 ```sh
@@ -74,8 +76,13 @@ tree before promoting main, then dispatches the Pages workflow for that SHA.
 Rollback would be a separately authorized ordinary revert of the release,
 never a force push; the existing baseline remains in Git history.
 
-Local verification: 49 existing tests passed and Chromium 143.0.7499.0
+Local verification before evidence isolation: 49 existing tests passed and Chromium 143.0.7499.0
 passed 48 page/edition/viewport combinations (1440, 390, 320 px), real
 controls in all six Explorers, lecture search, keyboard focus, no horizontal
 overflow or page errors, and both legacy Cache redirects. Rendered desktop
 and phone states inspected. Physical Safari and VoiceOver are not verified.
+
+After isolation, the 36-test product suite (including the new boundary
+check), 14 research tests against restored evidence, and 19 relay tests
+were run independently. The published product CSS is byte-identical to the
+48-combination browser-verified revision.
