@@ -122,3 +122,29 @@ fieldset legend {
   .readings > div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .integer-plate { padding: .85rem; }
 }
+
+/* L02: local mapping and sign grammar; bit=1 is not "changed". */
+.integer-plate .plate-intro h2{font-size:1.85rem}
+.nibble{background:#fff;border-color:#9fa6b8}
+.nibble legend,.weight-legend abbr{color:var(--navy)}
+.bit-cell.sign-bit{background:#efbfbf}
+.bit-button{color:var(--navy);border-color:#747b91;border-radius:2px;font-size:1.4rem}
+.bit-button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sign-bit .bit-button[aria-pressed=true]{background:#990000;color:#fff}
+.bit-weight{color:var(--navy);font-size:.72rem}
+.sign-bit .bit-weight:last-child,.msb-key,.sign-bit .bit-index{color:#990000}
+.readings{border-color:#a6a9b6}
+.readings dd{color:var(--navy);font-size:clamp(.96rem,2vw,1.15rem)}
+.readings > div:nth-child(3){background:#cdf1c5}
+.readings > div:nth-child(4){background:#f1c7c7}
+#signed{color:#990000}
+.readings dt{font-family:var(--sans);color:#333;font-size:.75rem}
+.action-band button{font-family:var(--mono);border-color:#818796;border-radius:2px}
+.action-band button:hover{background:#f2f2f2;color:var(--navy)}
+.step-control button{background:var(--accent);color:#fff;border-color:var(--accent)}
+.step-control button:hover{background:#800000;color:white}
+.reading-notes{border-top-color:var(--accent);padding-top:.75rem}
+.transition{background:#ffff99;border-left-color:#c00000;color:#000}
+.contrast-note{line-height:1.5}
+
+.action-band button{min-height:2.75rem}

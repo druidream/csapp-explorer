@@ -1,19 +1,11 @@
 :root {
-  color-scheme: light;
-  --paper: #f8f5ed;
-  --panel: #f0eadc;
-  --ink: #251e17;
-  --muted: #635749;
-  --line: #c9bdab;
-  --accent: #9c3f29;
-  --link: #752a19;
-  --fill: #e5d8c0;
-  --on-accent: #fffaf3;
-  --serif: Georgia, "Times New Roman", serif;
-  --mono: ui-monospace, Menlo, "DejaVu Sans Mono", monospace;
-  font: 100%/1.55 system-ui, sans-serif;
-  background: var(--paper);
-  color: var(--ink);
+  color-scheme:light; background:var(--paper); color:var(--ink);
+  --paper:#ffffff; --panel:#f2f2f2; --ink:#000000; --muted:#595959;
+  --line:#c9cbd1; --accent:#990000; --link:#006e70; --fill:#e7e8ee; --on-accent:#ffffff;
+  --navy:#000066; --navy-07:#262699; --emphasis:#c00000;
+  --sans:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;
+  --serif:var(--sans); --mono:"Courier New","Liberation Mono",Menlo,monospace;
+  font-family:var(--sans); font-size:100%; line-height:1.55;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -144,3 +136,85 @@ html[lang="ja"] .flow-figure text { font-size: 16px; }
 html[lang="ja"] .flow-figure .edge-label { font-size: 14px; }
 html[lang="ja"] .members thead th { overflow-wrap: anywhere; }
 html[lang="ja"] .asm-next { white-space: nowrap; }
+
+/* Lecture Companion — approved shared visual identity. */
+html[lang="ja"] { --sans:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",system-ui,sans-serif;--serif:var(--sans);--mono:"Courier New",Menlo,"Noto Sans Mono CJK JP",monospace;font-family:var(--sans) }
+body { font-family:var(--sans); font-size:1.04rem }
+h1,h2,h3,.lecture-name {font-family:var(--sans); font-weight:700; letter-spacing:-.018em}
+h1 {font-size:clamp(2.45rem,4.5vw,3.8rem);line-height:1.05;letter-spacing:-.035em}
+h2 {font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.18;letter-spacing:-.02em}
+h3 {font-size:1.1rem;line-height:1.35}
+code,pre,kbd,samp{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--navy)}
+a {color:var(--link);text-decoration-thickness:1px;text-underline-offset:.17em}
+:focus-visible {outline:3px solid var(--navy-07);outline-offset:3px}
+.shell {width:min(78rem,calc(100% - 5rem))}
+.masthead {
+  min-height:3.85rem; background:var(--accent); color:white; border:0;
+  box-shadow:0 0 0 100vmax var(--accent);clip-path:inset(0 -100vmax);
+}
+.wordmark {color:#fff;font:700 1.27rem/1.2 var(--sans);letter-spacing:-.012em}
+.wordmark span {color:#fff;font-size:.84rem;opacity:.93}
+.nav a,.nav a[aria-current=page],.languages,.languages [aria-current]{color:white}
+.nav a {font-weight:600}
+.nav a[aria-current=page]{text-decoration:underline 2px #fff;text-underline-offset:.3em}
+.languages{border-color:#fff8}
+.masthead :focus-visible{outline-color:#ffff99;outline-offset:2px}
+.label,.figure-id,.badge,.number,.topic {
+  font-family:var(--sans);font-size:.76rem;font-weight:700;letter-spacing:.045em
+}
+.label--accent {border:0;padding-left:0;display:flex;align-items:center;gap:.55rem;color:var(--accent)}
+.label--accent::before {content:"";display:inline-block;width:.54rem;height:.54rem;background:var(--accent);flex:0 0 auto}
+.lede{font-size:1.1rem;line-height:1.55;max-width:52ch;color:#333}
+.hero {padding:clamp(2.3rem,5vw,4.3rem) 0;gap:clamp(1.4rem,4vw,3.4rem);border-bottom:1px solid var(--line)}
+.hero-copy > * + * {margin-top:1rem}
+.cta {background:var(--accent);color:white;border-radius:2px;padding:.64rem 1rem;font-weight:700;font-size:.95rem}
+.cta:hover{background:#800000;color:#fff}
+.plate {background:#fff;outline:none;border:1px solid var(--line);border-radius:2px;padding:1.15rem}
+.plate-head {border-bottom:2px solid var(--navy);padding:.15rem .1rem .48rem;color:var(--navy)}
+.plate-head .figure-id {color:var(--navy);font-family:var(--mono);font-weight:700;font-size:.76rem}
+.plate-caption {border-top:1px solid var(--line);font-size:.88rem;color:#595959;padding:.7rem .1rem .1rem}
+.diagram{font-family:var(--sans)}
+.diagram text{fill:var(--navy);font-weight:700}
+.diagram .small{fill:#595959;font-family:var(--mono);font-size:12px}
+.diagram .outline{fill:#f2f2f2;stroke:var(--navy)}
+.diagram .hot{fill:#adadeb;stroke:var(--navy);vector-effect:non-scaling-stroke}
+.diagram .light{fill:var(--navy)}
+.diagram .wire{stroke:var(--navy);stroke-width:1.7}
+.diagram .marker{fill:var(--navy)}
+.band{padding:1.85rem 0 2rem}
+.chapter-card{border-top:3px solid var(--accent);padding:.8rem .2rem .2rem}
+.chapter-card p:not(.label),.reference p:not(.label){color:#333;font-size:.96rem}
+.chapter-card .label{color:var(--muted);font-size:.76rem}
+.reference{padding:1.2rem 0}
+.reference .cta{background:white;color:var(--accent);border:1px solid var(--accent)}
+.reference .cta:hover{background:#990000;color:#fff}
+.badge{color:var(--navy);border-color:var(--navy);background:#f2f2f2}
+.title-band{padding:1.7rem 0 1.25rem;gap:.7rem 1.2rem;border-color:var(--line)}
+.title-band h1,html[lang=ja] .title-band h1{font-size:clamp(2.15rem,4vw,3.2rem);margin:.32rem 0 .48rem;line-height:1.12}
+html[lang=ja] .hero h1{font-size:clamp(2.35rem,4.2vw,3.4rem);line-height:1.18}
+.title-band .label{color:var(--accent)}
+.crumb{font-size:.9rem}
+.footer{color:#595959;font-size:.85rem;border-top:1px solid var(--line)}
+.lecture-sources a{font-size:.88rem;text-decoration:underline}
+.question{background:#f2f2f2;border-color:var(--accent)}
+.metric strong{font-family:var(--mono);color:var(--navy)}
+button,input,select{accent-color:var(--accent)}
+/* Shared swatches are values, not universal semantic roles. */
+
+
+/* Additional shared components: lecture index and keyboard focus. */
+.filter-rail button[aria-pressed="true"] {color:var(--accent)}
+.search-controls input {background:var(--paper)}
+.lecture-name {font-size:1rem;line-height:1.35}
+.lecture .number {color:var(--navy);font-family:var(--mono)}
+.lecture:target {background:var(--panel)}
+@media(max-width:55rem){.shell{width:calc(100% - 3rem)}}
+@media(max-width:40rem){
+  .shell{width:calc(100% - 2rem)}
+  .masthead{padding-top:.65rem;padding-bottom:.1rem;min-height:auto}
+  .wordmark{font-size:1.22rem}.nav a{font-size:.87rem}
+  h1,html[lang=ja] .hero h1{font-size:clamp(2.05rem,8.7vw,2.75rem);line-height:1.12}
+  .title-band h1,html[lang=ja] .title-band h1{font-size:clamp(2rem,7.9vw,2.6rem);line-height:1.16}
+  .hero{padding:1.75rem 0 1.6rem}
+  .plate{padding:.82rem}.plate-head .figure-id{font-size:.7rem}
+}

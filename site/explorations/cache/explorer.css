@@ -77,3 +77,17 @@
 .comparison-hint { margin-top:.4rem; }
 @media(max-width:35rem) { .mapping { grid-template-columns:minmax(0,1fr); } }
 .matrix thead td:first-child { width:1.6rem; border:0; background:transparent; }
+
+/* Lecture Companion: tag/index/offset and current access are local cache encodings. */
+.cache-plate h2 {font-size:1.85rem}
+.cache-plate button,.selectors select {border-radius:2px}
+.address-bits span {color:var(--navy);border-color:#939bb5}
+.address-bits .bit-tag {background:#f6f5bd;border-bottom-color:#817446}
+.address-bits .bit-index {background:#d5f1cf;border-bottom-color:#006e70}
+.address-bits .bit-offset {background:#d6d6f4;border-bottom-color:var(--navy-07)}
+.address-values dd,.counts dd {font-family:var(--mono);color:var(--navy)}
+.trace-strip .trace-done {background:#d6d6f4}
+.matrix .cell-read {background:#e7e8ee}
+.matrix .cell-current {border-color:var(--emphasis);background:#adadeb;color:var(--navy)}
+#lines .active-label {color:var(--accent)}
+.hit-gauge span {background:var(--navy)}

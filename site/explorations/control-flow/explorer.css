@@ -53,3 +53,18 @@
   .flow-figure .edge-label { font-size:16px; }
   .flow-figure text { font-size:20px; }
 }
+
+/* Lecture Companion: current instruction and changed machine state are distinct. */
+.control-plate h2 {font-size:1.85rem}
+.control-buttons button,.control-inputs select {border-radius:2px}
+.flow-figure rect {fill:#f2f2f2;stroke:var(--navy)}
+.flow-figure text {fill:var(--navy);font-family:var(--sans)}
+.flow-figure .flow-active rect {fill:#f6f5bd;stroke:var(--emphasis)}
+.flow-figure .edge-label {fill:var(--muted)}
+.edge.visited {stroke:var(--navy)}
+.edge.recent {stroke:var(--emphasis)}
+.execution-note {background:var(--panel);border-color:var(--emphasis)}
+#instruction code {color:var(--emphasis)}
+.state-changed {background:#f1c7c7}
+.change-mark {color:var(--accent)}
+.listing li[aria-current="step"] {border-left-color:var(--emphasis);background:#f6f5bd;color:var(--emphasis)}

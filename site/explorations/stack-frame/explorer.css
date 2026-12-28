@@ -49,3 +49,43 @@
   .stack-plate { padding: .82rem; }
   .step-controls button { font-size: .78rem; }
 }
+
+/* L07: caller/callee are distinct. Next and Changed are explicit text states. */
+.stack-plate{padding:1.15rem}
+.stack-plate .plate-intro h2{font-size:1.85rem}
+.step-summary{background:#f2f2f2;border-left-color:#c00000}
+.step-summary .figure-id{color:var(--navy-07)}
+.listing-panel .asm-function{padding:.42rem .48rem .45rem;border:1px solid #c9cbd1}
+.listing-panel .asm-function:nth-child(1){background:#f6f5bd}
+.listing-panel .asm-function:nth-child(2){background:#d5f1cf}
+.listing-panel .asm-function:nth-child(3){background:#f2f2f2}
+.asm-function h4{color:var(--navy-07);font-size:.88rem}
+.asm-lines{border-color:#b7b8b8}
+.asm-line{border-bottom-color:#b7b8b8}
+.asm-line code{font-size:.9rem;color:#000;font-weight:600}
+.asm-next{color:#595959;font:700 .72rem var(--sans);flex-basis:2.25rem}
+.asm-line.just-ran{background:#fff9}
+.asm-line[aria-current=step]{background:white;border-left-color:#c00000}
+.asm-line[aria-current=step] code,.asm-line[aria-current=step] .asm-next{color:#c00000;font-weight:700}
+.register{border-color:#b9bec8;background:#f2f2f2}
+.register dt{color:var(--navy-07);font-size:.77rem}
+.register dd{color:var(--navy-07);font-size:.87rem}
+.register.changed{background:#f1c7c7}
+.changed-marker{color:#990000;font-family:var(--sans);font-size:.74rem}
+.stack-table{font-size:.88rem}
+.stack-table thead th{background:#990000;color:white;font-family:var(--sans);font-size:.8rem;font-weight:700}
+.stack-table tbody tr{background:#d6d6f4}
+.stack-table tbody th{color:var(--navy-07)}
+.stack-table tr.inactive{background:#f2f2f2;color:#595959}
+.stack-table tr.changed{background:#f1c7c7}
+.stack-table .pointer th{box-shadow:inset 3px 0 #c00000;color:#990000}
+.stack-table td code{color:var(--navy-07)}
+.word-note{color:#45454c;font-size:.78rem}
+.stack-table tr.inactive .word-note{color:#595959}
+.stack-notes li::marker{color:var(--accent)}
+.step-controls button{min-height:2.75rem}
+.step-controls #forward{background:var(--accent);color:#fff}
+.step-controls #forward[aria-disabled=true]{background:#f2f2f2;color:#595959}
+.step-controls button[aria-disabled=true]{color:#595959}
+
+@media(max-width:40rem){.stack-plate{padding:.82rem}.asm-line code{font-size:.84rem}.register dd{font-size:.8rem}.stack-table{font-size:.81rem}.word-note{font-size:.74rem}}

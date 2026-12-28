@@ -61,3 +61,31 @@
 }
 .memory-controls { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin-top: .5rem; }
 .memory-controls fieldset { margin: .2rem 0; }
+
+/* L08: proposed local assignments, not a claim about lecture 17's semantics. */
+.memory-plate h2{font-size:1.85rem}
+.measurements{background:#f2f2f2;border-left-color:var(--navy)}
+.measurements dt{color:#595959;font-family:var(--sans);font-size:.75rem}
+.measurements dd{font:700 1.2rem/1.4 var(--mono);color:var(--navy)}
+.byte-figure{background:#fff;border-color:#c9cbd1}
+.array-item h3{color:var(--navy)}
+.array-item + .array-item{border-left-color:var(--navy)}
+.byte-cell{background:#f6f5bd;color:var(--navy);border-color:#939bb5}
+.byte-cell[data-field="value"],.byte-cell[data-field="total"]{background:#d5f1cf}
+.byte-cell[data-field="count"],.byte-cell[data-field="rate"]{background:#f1c7c7}
+.byte-cell[data-field="flags"]{background:#d6d6f4}
+.byte-internal{background:#f2f2f2;border-style:dashed;border-color:#747b91}
+.byte-tail{background:repeating-linear-gradient(-45deg,#fff 0 3px,#d9d9d9 3px 5px);border-color:#747b91}
+.cell-offset{color:var(--navy);font-size:.68rem}
+.byte-key{color:var(--navy);font-size:.79rem}
+.members thead th{background:#990000;color:white;padding:.4rem .22rem}
+.members .num{color:var(--navy);font-size:.85rem}
+.members tbody th{color:#000}
+.memory-notes pre{background:#f2f2f2;color:var(--navy);font-size:.9rem}
+.memory-result{background:#f2f2f2;border-color:var(--accent)}
+.memory-controls button[aria-pressed=true]{color:#fff;background:var(--accent)}
+.move button,.memory-controls button{border-color:#747b91;border-radius:2px}
+.move button[aria-disabled=true]{color:#595959}
+
+.move button,.memory-controls button{min-height:2.75rem}
+@media(max-width:35rem){.array-item + .array-item{border-left:0;border-top:1px dashed var(--navy)}}

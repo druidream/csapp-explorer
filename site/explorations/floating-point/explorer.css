@@ -117,3 +117,23 @@ fieldset legend { font-size: .83rem; font-weight: 750; margin-bottom: .3rem; pad
   .viewport-ticks { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .viewport-ticks span:nth-child(2), .viewport-ticks span:nth-child(4) { display: none; }
 }
+
+/* Lecture Companion: field identity is local to binary16. */
+.float-plate .plate-intro h2 {font-size:1.85rem}
+.exact {font-family:var(--mono);color:var(--navy)}
+.current {background:var(--panel)}
+.field.sign {background:#efbfbf;border-color:#990000}
+.field.exponent {background:#f6f5bd;border-top-color:#817446}
+.field.fraction {background:#d5f1cf;border-top-color:#006e70}
+.field.sign legend {color:var(--accent)}
+.field.exponent legend,.field.fraction legend {color:var(--navy)}
+.bit-toggle {color:var(--navy);border-color:#747b91;border-radius:2px}
+.bit-toggle[aria-pressed="true"] {background:var(--navy)}
+.sign .bit-toggle[aria-pressed="true"] {background:var(--accent)}
+.line-normal {stroke:var(--navy)}
+.line-subnormal {stroke:#006e70}
+.line-cursor,.line-brackets {stroke:var(--emphasis)}
+.samples strong,.gaps dd {color:var(--navy)}
+.transition {background:#ffff99;border-color:var(--emphasis);color:var(--ink)}
+.view-controls button,.step-control button,.preset-controls button {border-radius:2px}
+@media(max-width:45rem){.float-plate{padding:.82rem}}
